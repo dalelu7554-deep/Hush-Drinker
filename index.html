@@ -1700,6 +1700,132 @@
       cursor: pointer;
     }
 
+    /* Official Store Social / Booking / Landmarks Hub */
+    .social-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .social-action-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #FFFFFF;
+      border: 1.5px solid rgba(118, 100, 88, 0.16);
+      box-shadow: 0 3px 10px rgba(56, 36, 20, 0.05);
+      transition: all 0.18s ease;
+    }
+
+    .social-action-btn:hover {
+      border-color: var(--terracotta);
+      background: #FFF6EB;
+      transform: translateY(-1px);
+    }
+
+    .social-action-btn.primary-call {
+      background: linear-gradient(135deg, #E27A3E, #C95B2B);
+      color: #FFFBF4;
+      border-color: transparent;
+    }
+
+    .social-action-btn.primary-call:hover {
+      background: linear-gradient(135deg, #EC864A, #D36434);
+      color: #FFFBF4;
+    }
+
+    .landmark-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .landmark-card {
+      text-align: left;
+      font-family: inherit;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(118, 100, 88, 0.14);
+      border-radius: 13px;
+      padding: 8px 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .landmark-card:hover {
+      border-color: var(--terracotta);
+      background: #FFF7EC;
+      transform: translateY(-1px);
+    }
+
+    .landmark-top {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .landmark-dist {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--terracotta);
+      background: #FFF1DF;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .landmark-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .drawer-quick-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .drawer-mini-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid rgba(118, 100, 88, 0.2);
+      color: var(--ink) !important;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none !important;
+      transition: all 0.16s ease;
+    }
+
+    .drawer-mini-link:hover {
+      border-color: var(--terracotta);
+      background: #FFF2E0;
+      color: var(--terracotta) !important;
+    }
+
+    @media (max-width: 520px) {
+      .social-links-grid, .landmark-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 768px) {
       .brand-column { max-width: calc(100vw - 32px); }
       .live-status-dock {
@@ -2028,24 +2154,36 @@
 
   <!-- Store Info Modal -->
   <div class="modal-backdrop" id="info-modal">
-    <div class="modal-card">
+    <div class="modal-card modal-wide">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <h2 data-i18n="infoTitle">📍 關於 HUSH 微醺島</h2>
+        <h2 data-i18n="infoTitle">📍 Hush Drinker Kaohsiung 完整指南</h2>
         <button class="drawer-close" id="info-close">✕</button>
       </div>
-      <p class="modal-sub" data-i18n="infoSub">致敬「HEART 政策島」六角微縮概念，把高雄鹽埕最溫暖的深夜無酒單酒吧化為一座可探索的黏土模型島嶼。</p>
-      <div class="store-card" style="margin-top:0;" data-i18n-html="infoStoreHtml">
-        <strong>🏠 店名</strong>：Hush.Drinker 小聲點酒館<br />
-        <strong>📍 地址</strong>：高雄市鹽埕區五福四路 11 號（近愛河、高流、捷運鹽埕埔站）<br />
-        <strong>📞 訂位電話</strong>：07-561-7808（座位精巧，假日建議先訂位）<br />
-        <strong>🕰️ 營業時間</strong>：週日～四 19:00–02:00｜週五、六 19:00–03:00（週三公休）<br />
-        <strong>🍗 特色政策</strong>：無固定酒單客製調酒・開放攜帶外食・全店禁菸溫馨氛圍<br />
-        <a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ 開啟 Google Maps 導航</a>
+      <p class="modal-sub" data-i18n="infoSub">高雄鹽埕五福四路 11 號・無酒單客製調酒 × 歡迎外食 × 全店禁菸的深夜避風港。</p>
+
+      <div class="social-links-grid">
+        <a class="social-action-btn primary-call" href="tel:+88675617808">
+          <span>📞</span><span data-i18n="linkCallBook">電話訂位 07-561-7808</span>
+        </a>
+        <a class="social-action-btn" href="https://www.instagram.com/hush.drinker/" target="_blank" rel="noopener">
+          <span>📸</span><span>Instagram @hush.drinker</span>
+        </a>
+        <a class="social-action-btn" href="https://www.facebook.com/hush.drinker/" target="_blank" rel="noopener">
+          <span>📘</span><span data-i18n="linkFbPage">Facebook 粉專／私訊訂位</span>
+        </a>
+        <a class="social-action-btn" href="https://www.google.com/maps/search/?api=1&query=Hush.Drinker+%E5%B0%8F%E8%81%B2%E9%BB%9E%E9%85%92%E9%A4%A8+%E9%AB%98%E9%9B%84%E5%B8%82%E9%B9%BD%E5%9F%95%E5%8D%80%E4%BA%94%E7%A6%8F%E5%9B%9B%E8%B7%AF11%E8%99%9F" target="_blank" rel="noopener">
+          <span>🗺️</span><span data-i18n="linkGoogleMaps">Google Maps 導航</span>
+        </a>
       </div>
-      <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);line-height:1.6;" data-i18n-html="shortcutsHtml">
-        <strong>快捷鍵操作：</strong><br />
-        <code>← / →</code> 切換島嶼・<code>L</code> 切換協作線・<code>R</code> 重設鏡頭・<code>Esc</code> 關閉視窗
+
+      <div class="store-card" style="margin-top:0;" data-i18n-html="infoStoreHtml"></div>
+
+      <div class="section-heading" style="margin:14px 0 6px;">
+        <span data-i18n="infoLandmarksTitle">周邊必訪地標＆外食攻略（點擊飛往 3D 島嶼）</span>
       </div>
+      <div class="landmark-grid" id="info-landmarks-grid"></div>
+
+      <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);line-height:1.6;" data-i18n-html="shortcutsHtml"></div>
     </div>
   </div>
 
@@ -4522,6 +4660,103 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       Object.assign(I18N[lang].ui, EXTRA_I18N_V5[lang]);
     });
 
+    // ==================== VERIFIED HUSH DRINKER KAOHSIUNG GUIDE & LANDMARKS (4 LANGS) ====================
+    const EXTRA_I18N_V6 = {
+      'zh-TW': {
+        ui: {
+          brandTag: 'Hush Drinker Kaohsiung・小聲點',
+          infoTitle: '📍 Hush Drinker Kaohsiung 完整指南',
+          infoSub: '高雄鹽埕五福四路 11 號・無酒單客製調酒 × 歡迎外食 × 全店禁菸的深夜避風港。',
+          linkCallBook: '電話訂位 07-561-7808',
+          linkFbPage: 'Facebook 粉專／私訊訂位',
+          linkGoogleMaps: 'Google Maps 導航',
+          infoLandmarksTitle: '周邊必訪地標＆外食攻略（點擊飛往 3D 島嶼）',
+          storeCardHtml: '<strong>Hush.Drinker 小聲點酒館（Hush Drinker Kaohsiung）</strong><br />📍 高雄市鹽埕區五福四路 11 號｜🚇 捷運鹽埕埔 O2 / 🚊 輕軌真愛碼頭 C11<br />🕰️ 日～四 19:00–02:00｜五、六 19:00–03:00（週三公休）｜參考低消 $250 起<br /><div class="drawer-quick-links"><a class="drawer-mini-link" href="tel:+88675617808">📞 07-561-7808 訂位</a><a class="drawer-mini-link" href="https://www.instagram.com/hush.drinker/" target="_blank" rel="noopener">📸 IG @hush.drinker</a><a class="drawer-mini-link" href="https://www.facebook.com/hush.drinker/" target="_blank" rel="noopener">📘 FB 粉專</a><a class="drawer-mini-link" href="https://www.google.com/maps/search/?api=1&query=Hush.Drinker+%E5%B0%8F%E8%81%B2%E9%BB%9E%E9%85%92%E9%A4%A8+%E9%AB%98%E9%9B%84%E5%B8%82%E9%B9%BD%E5%9F%95%E5%8D%80%E4%BA%94%E7%A6%8F%E5%9B%9B%E8%B7%AF11%E8%99%9F" target="_blank" rel="noopener">🗺️ Google 地圖</a></div>',
+          infoStoreHtml: '<strong>🏠 店名</strong>：Hush.Drinker 小聲點酒館（Hush Drinker Kaohsiung）<br /><strong>📍 地址</strong>：高雄市鹽埕區五福四路 11 號（近愛河高雄橋頭）<br /><strong>🚇 雙軌交通</strong>：高雄捷運橘線 O2 鹽埕埔站（步行約 5–6 分）／輕軌 C11 真愛碼頭站（步行約 5 分）<br /><strong>📞 訂位方式</strong>：無 inline 系統；座位精巧建議來電 07-561-7808 或透過 FB／IG 私訊預約<br /><strong>🕰️ 營業時間</strong>：週日～四 19:00–02:00｜週五、六 19:00–03:00（週三公休，最新變動以粉專公告為準）<br /><strong>💰 消費與規定</strong>：參考低消約 $250 起、客製特調約 $250–$350；供應鮮果茶酒／無酒精 Mocktail／深夜咖啡；<strong>歡迎自帶外食與外送</strong>（恕不提供外帶酒開瓶）；全店室內禁菸',
+          shortcutsHtml: '<strong>快捷鍵操作：</strong><br /><code>← / →</code> 切換島嶼・<code>L</code> 切換協作線・<code>M</code> 沙發音樂・<code>R</code> 重設鏡頭・<code>Esc</code> 關閉視窗'
+        },
+        landmarks: [
+          { islandId: 'love-river', title: '🌊 愛河水岸＆高雄橋', dist: '步行 2 分', sub: '酒館轉角即達愛河散步步道與愛之船夜景' },
+          { islandId: 'kpmc', title: '🎵 高流＆真愛碼頭 C11', dist: '步行 5 分', sub: '高雄流行音樂中心、輕軌站與駁二大義倉庫群' },
+          { islandId: 'byof', title: '🍗 鴨肉珍＆鹽埕宵夜街', dist: '步行 4–6 分', sub: '買完鴨肉飯、滷味、鹽酥雞直接帶進小聲點配特調' },
+          { islandId: 'mrt-yancheng', title: '🚇 捷運鹽埕埔 O2＆奶茶街', dist: '步行 5–6 分', sub: '橘線返家超方便，鄰近新樂街雙妃等老字號奶茶' },
+          { islandId: 'bar-justin', title: '🗝️ 五福四路酒吧一條街', dist: '0.25–0.35 km', sub: 'Just In 入吧、藍世界 Focus PUB、鸚鵡螺步行可達' },
+          { islandId: 'bar-lilgaz', title: '☎️ 跨愛河前金微醺圈', dist: '0.9–1.5 km', sub: 'LIL GAZ、窗吧 Thang-á-bar、無聲的所在續攤首選' }
+        ]
+      },
+      en: {
+        ui: {
+          brandTag: 'Hush Drinker Kaohsiung',
+          infoTitle: '📍 Hush Drinker Kaohsiung Complete Guide',
+          infoSub: 'No. 11 Wufu 4th Rd, Yancheng, Kaohsiung · Bespoke No-Menu Cocktails × Outside Food Welcome × Smoke-Free.',
+          linkCallBook: 'Call to Reserve 07-561-7808',
+          linkFbPage: 'Facebook Page / Message',
+          linkGoogleMaps: 'Open Google Maps',
+          infoLandmarksTitle: 'Nearby Landmarks & Yancheng Food Guide (Click to fly in 3D)',
+          storeCardHtml: '<strong>Hush Drinker Kaohsiung (小聲點酒館)</strong><br />📍 No. 11, Wufu 4th Rd, Yancheng Dist. | 🚇 MRT O2 Yanchengpu / 🚊 LRT C11 Love Pier<br />🕰️ Sun–Thu 19:00–02:00 | Fri–Sat 19:00–03:00 (Closed Wed) | Ref. min. ~NT$250<br /><div class="drawer-quick-links"><a class="drawer-mini-link" href="tel:+88675617808">📞 07-561-7808</a><a class="drawer-mini-link" href="https://www.instagram.com/hush.drinker/" target="_blank" rel="noopener">📸 @hush.drinker</a><a class="drawer-mini-link" href="https://www.facebook.com/hush.drinker/" target="_blank" rel="noopener">📘 Facebook</a><a class="drawer-mini-link" href="https://www.google.com/maps/search/?api=1&query=Hush.Drinker+%E5%B0%8F%E8%81%B2%E9%BB%9E%E9%85%92%E9%A4%A8+%E9%AB%98%E9%9B%84%E5%B8%82%E9%B9%BD%E5%9F%95%E5%8D%80%E4%BA%94%E7%A6%8F%E5%9B%9B%E8%B7%AF11%E8%99%9F" target="_blank" rel="noopener">🗺️ Maps</a></div>',
+          infoStoreHtml: '<strong>🏠 Name</strong>: Hush Drinker Kaohsiung (Hush.Drinker 小聲點酒館)<br /><strong>📍 Address</strong>: No. 11, Wufu 4th Rd, Yancheng Dist., Kaohsiung (right by Love River Bridge)<br /><strong>🚇 Transit</strong>: MRT Orange Line O2 Yanchengpu (5–6 min walk) / LRT C11 Love Pier (5 min walk)<br /><strong>📞 Reservations</strong>: No inline system—intimate seating, please call 07-561-7808 or DM via FB / IG<br /><strong>🕰️ Hours</strong>: Sun–Thu 19:00–02:00 | Fri–Sat 19:00–03:00 (Closed Wed; check IG/FB for holiday updates)<br /><strong>💰 House Policy</strong>: Ref. min. spend ~NT$250, custom cocktails ~NT$250–$350; fresh fruit & tea cocktails, mocktails, late-night coffee; <strong>outside food & delivery warmly welcome</strong> (no outside alcohol/corkage); 100% smoke-free indoors',
+          shortcutsHtml: '<strong>Shortcuts:</strong><br /><code>← / →</code> Switch Islands · <code>L</code> Synergy Lines · <code>M</code> Lounge Music · <code>R</code> Reset View · <code>Esc</code> Close'
+        },
+        landmarks: [
+          { islandId: 'love-river', title: '🌊 Love River & Kaohsiung Bridge', dist: '2 min walk', sub: 'Steps away from riverside promenade & Love Boat night views' },
+          { islandId: 'kpmc', title: '🎵 KPMC & Love Pier LRT C11', dist: '5 min walk', sub: 'Kaohsiung Music Center, Light Rail & Pier-2 Art Center' },
+          { islandId: 'byof', title: '🍗 Duck Zhen & Yancheng Snacks', dist: '4–6 min walk', sub: 'Grab local duck rice, luwei or fried chicken to pair inside' },
+          { islandId: 'mrt-yancheng', title: '🚇 MRT O2 & Milk Tea Street', dist: '5–6 min walk', sub: 'Easy MRT return right beside Xinle Milk Tea Street' },
+          { islandId: 'bar-justin', title: '🗝️ Wufu 4th Rd Bar Strip', dist: '0.25–0.35 km', sub: 'Walk to Just In, Focus PUB & Nautilus Bistro in minutes' },
+          { islandId: 'bar-lilgaz', title: '☎️ Qianjin East-Bank Bars', dist: '0.9–1.5 km', sub: 'Cross Love River to LIL GAZ, Thang-á-bar & Voice-over' }
+        ]
+      },
+      ja: {
+        ui: {
+          brandTag: 'Hush Drinker Kaohsiung・小聲點',
+          infoTitle: '📍 Hush Drinker Kaohsiung 完全ガイド',
+          infoSub: '高雄市塩埕区五福四路 11 号・メニューなしカスタム調酒 × 外食持ち込み自由 × 完全禁煙。',
+          linkCallBook: '電話予約 07-561-7808',
+          linkFbPage: 'Facebook 公式／DM予約',
+          linkGoogleMaps: 'Google マップで開く',
+          infoLandmarksTitle: '周辺スポット＆夜食ガイド（クリックで3D島へ移動）',
+          storeCardHtml: '<strong>Hush Drinker Kaohsiung（小聲點酒館）</strong><br />📍 高雄市塩埕区五福四路 11 号｜🚇 MRT塩埕埔 O2 / 🚊 軽軌・真愛碼頭 C11<br />🕰️ 日～木 19:00–02:00｜金土 19:00–03:00（水曜定休）｜ミニマム目安 NT$250〜<br /><div class="drawer-quick-links"><a class="drawer-mini-link" href="tel:+88675617808">📞 07-561-7808</a><a class="drawer-mini-link" href="https://www.instagram.com/hush.drinker/" target="_blank" rel="noopener">📸 @hush.drinker</a><a class="drawer-mini-link" href="https://www.facebook.com/hush.drinker/" target="_blank" rel="noopener">📘 Facebook</a><a class="drawer-mini-link" href="https://www.google.com/maps/search/?api=1&query=Hush.Drinker+%E5%B0%8F%E8%81%B2%E9%BB%9E%E9%85%92%E9%A4%A8+%E9%AB%98%E9%9B%84%E5%B8%82%E9%B9%BD%E5%9F%95%E5%8D%80%E4%BA%94%E7%A6%8F%E5%9B%9B%E8%B7%AF11%E8%99%9F" target="_blank" rel="noopener">🗺️ 地図</a></div>',
+          infoStoreHtml: '<strong>🏠 店名</strong>：Hush Drinker Kaohsiung（Hush.Drinker 小聲點酒館）<br /><strong>📍 住所</strong>：高雄市塩埕区五福四路 11 号（愛河・高雄橋たもと）<br /><strong>🚇 アクセス</strong>：MRTオレンジ線 O2 塩埕埔駅（徒歩5〜6分）／軽軌 C11 真愛碼頭駅（徒歩5分）<br /><strong>📞 予約方法</strong>：inline 非対応。席数が少ないため 07-561-7808 または FB／IG のDM予約推奨<br /><strong>🕰️ 営業時間</strong>：日〜木 19:00–02:00｜金・土 19:00–03:00（水曜定休・最新情報は公式SNS参照）<br /><strong>💰 利用案内</strong>：ミニマム目安 NT$250〜、特製カクテル約 NT$250〜$350。果茶カクテル・モクテル・深夜コーヒーあり。<strong>フード持ち込み＆デリバリー歓迎</strong>（酒類持込不可）・店内完全禁煙',
+          shortcutsHtml: '<strong>ショートカット：</strong><br /><code>← / →</code> 島切替・<code>L</code> 連携線・<code>M</code> ラウンジ音楽・<code>R</code> 視点リセット・<code>Esc</code> 閉じる'
+        },
+        landmarks: [
+          { islandId: 'love-river', title: '🌊 愛河＆高雄橋', dist: '徒歩 2 分', sub: 'お店のすぐ角が愛河プロムナードと愛之船の夜景' },
+          { islandId: 'kpmc', title: '🎵 高流＆真愛碼頭 C11', dist: '徒歩 5 分', sub: '高雄流行音楽中心・軽軌駅・駁二芸術特区へ好アクセス' },
+          { islandId: 'byof', title: '🍗 鴨肉珍＆塩埕グルメ街', dist: '徒歩 4–6 分', sub: '鴨肉飯・滷味・鹽酥雞を買ってそのまま持ち込みOK' },
+          { islandId: 'mrt-yancheng', title: '🚇 MRT塩埕埔 O2＆ミルクティー通り', dist: '徒歩 5–6 分', sub: '帰宅に便利なMRT駅と新楽街の老舗ミルクティー街' },
+          { islandId: 'bar-justin', title: '🗝️ 五福四路バーストリート', dist: '0.25–0.35 km', sub: 'Just In・藍世界・鸚鵡螺まで歩いて3〜4分' },
+          { islandId: 'bar-lilgaz', title: '☎️ 愛河対岸・前金バー圏', dist: '0.9–1.5 km', sub: 'LIL GAZ・窗吧・無聲的所在へのはしご酒ルート' }
+        ]
+      },
+      ko: {
+        ui: {
+          brandTag: 'Hush Drinker Kaohsiung · 소성점',
+          infoTitle: '📍 Hush Drinker Kaohsiung 완벽 가이드',
+          infoSub: '가오슝 옌청구 우푸4로 11호 · 메뉴 없는 맞춤 칵테일 × 외부음식 환영 × 실내 전면 금연.',
+          linkCallBook: '전화 예약 07-561-7808',
+          linkFbPage: 'Facebook 페이지 / DM 예약',
+          linkGoogleMaps: 'Google 지도 길찾기',
+          infoLandmarksTitle: '주변 명소 & 야식 가이드 (클릭 시 3D 섬으로 이동)',
+          storeCardHtml: '<strong>Hush Drinker Kaohsiung (소성점 주관 / 小聲點酒館)</strong><br />📍 가오슝시 옌청구 우푸4로 11호｜🚇 MRT 옌청푸 O2 / 🚊 경전철 진아이부두 C11<br />🕰️ 일~목 19:00–02:00｜금·토 19:00–03:00 (수 휴무)｜참고 미니멈 NT$250~<br /><div class="drawer-quick-links"><a class="drawer-mini-link" href="tel:+88675617808">📞 07-561-7808</a><a class="drawer-mini-link" href="https://www.instagram.com/hush.drinker/" target="_blank" rel="noopener">📸 @hush.drinker</a><a class="drawer-mini-link" href="https://www.facebook.com/hush.drinker/" target="_blank" rel="noopener">📘 Facebook</a><a class="drawer-mini-link" href="https://www.google.com/maps/search/?api=1&query=Hush.Drinker+%E5%B0%8F%E8%81%B2%E9%BB%9E%E9%85%92%E9%A4%A8+%E9%AB%98%E9%9B%84%E5%B8%82%E9%B9%BD%E5%9F%95%E5%8D%80%E4%BA%94%E7%A6%8F%E5%9B%9B%E8%B7%AF11%E8%99%9F" target="_blank" rel="noopener">🗺️ 지도</a></div>',
+          infoStoreHtml: '<strong>🏠 매장명</strong>: Hush Drinker Kaohsiung (Hush.Drinker 小聲點酒館)<br /><strong>📍 주소</strong>: 가오슝시 옌청구 우푸4로 11호 (아이허 가오슝 다리 인근)<br /><strong>🚇 대중교통</strong>: MRT 오렌지선 O2 옌청푸역 (도보 5~6분) / 경전철 C11 진아이부두역 (도보 5분)<br /><strong>📞 예약 안내</strong>: inline 미지원 · 좌석이 아담해 07-561-7808 전화 또는 FB/IG DM 사전 예약 추천<br /><strong>🕰️ 영업시간</strong>: 일~목 19:00–02:00｜금·토 19:00–03:00 (수요일 휴무 · 변동 시 SNS 공지)<br /><strong>💰 이용 안내</strong>: 참고 미니멈 NT$250~, 맞춤 칵테일 약 NT$250~350 · 과일·티 칵테일/목테일/심야 커피 · <strong>외부 음식 & 배달 반입 환영</strong> (외부 주류 반입 불가) · 실내 전면 금연',
+          shortcutsHtml: '<strong>단축키:</strong><br /><code>← / →</code> 섬 이동 · <code>L</code> 연결선 · <code>M</code> 라운지 음악 · <code>R</code> 시점 리셋 · <code>Esc</code> 닫기'
+        },
+        landmarks: [
+          { islandId: 'love-river', title: '🌊 아이허 강변 & 가오슝 다리', dist: '도보 2분', sub: '매장 바로 코너를 돌면 아이허 산책로와 유람선 야경' },
+          { islandId: 'kpmc', title: '🎵 KPMC & 진아이부두 C11', dist: '도보 5분', sub: '가오슝 유행음악센터, 경전철역, 보얼예술특구 도보 연결' },
+          { islandId: 'byof', title: '🍗 야러우전 & 옌청 야식 골목', dist: '도보 4–6분', sub: '오리덮밥·루웨이·닭튀김을 사서 바로 매장으로 반입 가능' },
+          { islandId: 'mrt-yancheng', title: '🚇 MRT 옌청푸 O2 & 밀크티 거리', dist: '도보 5–6분', sub: '편리한 귀가 동선과 신러제 원조 밀크티 거리 인접' },
+          { islandId: 'bar-justin', title: '🗝️ 우푸4로 바 스트리트', dist: '0.25–0.35 km', sub: 'Just In, 블루월드 Focus PUB, 노틸러스 도보 3~4분' },
+          { islandId: 'bar-lilgaz', title: '☎️ 아이허 건너 첸진 바 존', dist: '0.9–1.5 km', sub: 'LIL GAZ, 창바 Thang-á-bar, 무성의 소재 2차 추천' }
+        ]
+      }
+    };
+
+    Object.keys(EXTRA_I18N_V6).forEach((lang) => {
+      Object.assign(I18N[lang].ui, EXTRA_I18N_V6[lang].ui);
+      I18N[lang].landmarks = EXTRA_I18N_V6[lang].landmarks;
+    });
+
     function getFigureTypeLabel(figType) {
       const ui = getUI();
       const map = {
@@ -6657,7 +6892,30 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       });
 
       const infoModal = document.getElementById('info-modal');
-      document.getElementById('btn-info').addEventListener('click', () => infoModal.classList.add('open'));
+      function renderInfoLandmarks() {
+        const list = (I18N[currentLang] && I18N[currentLang].landmarks) || I18N['zh-TW'].landmarks;
+        const grid = document.getElementById('info-landmarks-grid');
+        if (!grid) return;
+        grid.innerHTML = list.map((lm) => `
+          <button type="button" class="landmark-card" data-lm-island="${lm.islandId}">
+            <div class="landmark-top">
+              <span>${lm.title}</span>
+              <span class="landmark-dist">${lm.dist}</span>
+            </div>
+            <div class="landmark-sub">${lm.sub}</div>
+          </button>
+        `).join('');
+        grid.querySelectorAll('[data-lm-island]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            infoModal.classList.remove('open');
+            selectIsland(btn.dataset.lmIsland);
+          });
+        });
+      }
+      document.getElementById('btn-info').addEventListener('click', () => {
+        renderInfoLandmarks();
+        infoModal.classList.add('open');
+      });
       document.getElementById('info-close').addEventListener('click', () => infoModal.classList.remove('open'));
       infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); });
 
@@ -6743,6 +7001,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         if (rosterModal.classList.contains('open')) renderRosterModal();
         if (activeCrawlTrackId) renderCrawlBanner(activeCrawlTrackId);
         if (typeof updateMusicUi === 'function') updateMusicUi();
+        if (typeof renderInfoLandmarks === 'function') renderInfoLandmarks();
       }
 
       // ==================== 3D PUB CRAWL TRACK + AUTH + CLOUD SYNC ====================
