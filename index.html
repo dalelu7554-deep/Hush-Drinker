@@ -1725,10 +1725,10 @@
   <footer class="hud-bottom">
     <div class="filter-dock">
       <div class="stats-strip">
-        <span data-i18n-html="statIslands">🏝️ <strong>12</strong> 座黏土六角島</span>
-        <span data-i18n-html="statHighlights">📋 <strong>48</strong> 項酒館亮點</span>
-        <span data-i18n-html="statCollabs">🔗 <strong>16</strong> 條微醺協作線</span>
-        <span data-i18n="statLocation">📍 高雄鹽埕・五福四路 11 號</span>
+        <span data-i18n-html="statIslands">🏝️ <strong>18</strong> 座黏土六角島</span>
+        <span data-i18n-html="statHighlights">📋 <strong>72</strong> 項酒館亮點</span>
+        <span data-i18n-html="statCollabs">🔗 <strong>22</strong> 條微醺協作線</span>
+        <span data-i18n="statLocation">📍 高雄愛河・鹽埕 2km 微醺圈</span>
       </div>
 
       <div class="pillar-bar" id="pillar-bar" role="tablist">
@@ -1744,6 +1744,9 @@
         </button>
         <button class="pillar-chip" data-pillar="H2">
           <span class="pillar-letter" style="background:#4E89AE;">H</span><span data-i18n="pillarH2">港都鹽埕</span>
+        </button>
+        <button class="pillar-chip" data-pillar="B">
+          <span class="pillar-letter" style="background:#A65C7A;">B</span><span data-i18n="pillarB">2km 鄰居酒吧</span>
         </button>
       </div>
     </div>
@@ -2178,7 +2181,8 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       H1: { code: 'H', name: '職人客製', color: '#D96B38', hex: 0xD96B38 },
       U:  { code: 'U', name: '舒心場域', color: '#6E9E88', hex: 0x6E9E88 },
       S:  { code: 'S', name: '共食共感', color: '#D8963A', hex: 0xD8963A },
-      H2: { code: 'H', name: '港都鹽埕', color: '#4E89AE', hex: 0x4E89AE }
+      H2: { code: 'H', name: '港都鹽埕', color: '#4E89AE', hex: 0x4E89AE },
+      B:  { code: 'B', name: '2km 鄰居酒吧', color: '#A65C7A', hex: 0xA65C7A }
     };
 
     const ISLANDS = [
@@ -2421,10 +2425,131 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           { title: '一鍵導航與訂位資訊', desc: '鎖定五福四路 11 號（07-561-7808），把這座微醺坐標收進你的高雄口袋名單。' }
         ],
         mascotLine: '搭橘線到鹽埕埔站走過來就到，安心喝、平安回家 🚇'
+      },
+      // ===== 6 REAL BARS WITHIN 2KM OF HUSH.DRINKER =====
+      {
+        id: 'bar-justin',
+        num: '13',
+        q: 2, r: 0,
+        pillar: 'B',
+        emoji: '🗝️',
+        title: 'Just In 入吧',
+        subtitle: '距小聲點 0.25 km・五福四路 84 號',
+        clayColor: 0xCFA0B2,
+        rimColor: 0xAC798E,
+        elevation: 0.26,
+        quote: '離小聲點走路只要 3 分鐘！白天是法式甜點店，入夜推開機關隱藏門，立刻走進迷人的 Speakeasy 秘境。',
+        policies: [
+          { title: '法式甜點店隱藏門機關', desc: '位於鹽埕區五福四路 84 號，夜晚 20:00 後穿過法式甜點店機關門進入神秘酒吧空間。' },
+          { title: '遊戲能力值圖表選酒', desc: '獨創像 RPG 數值雷達的風味圖表溝通，輕鬆挑出酸度、甜度與酒感最合拍的創意調酒。' },
+          { title: '職人手作法式甜點配酒', desc: '能直接在酒吧裡吃到高水準法式甜點與塔類，堪稱鹽埕約會續攤的夢幻組合。' },
+          { title: '五福四路微醺散步必訪', desc: '與小聲點同在五福四路上相距僅約 250 公尺，週末跑吧第一站或第二站都超順路。' }
+        ],
+        mascotLine: '往五福四路散步 3 分鐘就是 Just In 入吧，記得找隱藏門喔 🗝️'
+      },
+      {
+        id: 'bar-focus',
+        num: '14',
+        q: 2, r: 1,
+        pillar: 'B',
+        emoji: '🍺',
+        title: '藍世界 Focus PUB',
+        subtitle: '距小聲點 0.28 km・五福四路 88 號',
+        clayColor: 0x8BA8C7,
+        rimColor: 0x6785A6,
+        elevation: 0.24,
+        quote: '鹽埕開業超過 30 年的傳奇美式復古酒吧！保留美軍俱樂部與老台式混搭靈魂，啤酒配熱騰騰宵夜超有人情味。',
+        policies: [
+          { title: '鹽埕 30 年經典傳奇老店', desc: '坐落五福四路 88 號，見證老鹽埕港都夜生活，充滿懷舊木質與美式復古氛圍。' },
+          { title: '被酒吧耽誤的宵夜食堂', desc: '除了冰涼啤酒與經典調酒，店內滷味、煎餃與牛肉麵等熱食更是老饕口耳相傳的必點。' },
+          { title: '超濃人情味熱鬧聚會', desc: '不拘束、親切接地氣的氛圍，最適合三五好友高聲歡笑、體驗最道地的高雄夜晚。' },
+          { title: '五福四路酒吧一條街', desc: '緊鄰 Just In 入吧與小聲點酒館，走路 3 分鐘就能完成鹽埕新舊酒吧世代巡禮。' }
+        ],
+        mascotLine: '想感受 30 年老鹽埕人情味？藍世界啤酒配煎餃超對味 🍺'
+      },
+      {
+        id: 'bar-nautilus',
+        num: '15',
+        q: 1, r: -2,
+        pillar: 'B',
+        emoji: '⚓',
+        title: '鸚鵡螺餐酒館',
+        subtitle: '距小聲點 0.35 km・五福四路 117 號',
+        clayColor: 0x8CAAB0,
+        rimColor: 0x69888E,
+        elevation: 0.25,
+        quote: '以《海底兩萬哩》潛水艇為靈感的金屬工業風老屋餐酒館，十餘管拉霸精釀生啤配多汁漢堡超滿足！',
+        policies: [
+          { title: '海底兩萬哩潛水艇美學', desc: '位於五福四路 117 號，老屋改建融合黃銅齒輪、舷窗與金屬潛艇工業風，拍照超吸睛。' },
+          { title: '十餘管拉霸精釀生啤牆', desc: '供應超過十支現拉精釀生啤與上百款瓶裝精釀，是鹽埕精釀啤酒迷的天堂。' },
+          { title: '人氣墨魚麵與漢堡餐點', desc: '正餐實力堅強，很適合先在鸚鵡螺吃飽配精釀，再散步 4 分鐘去小聲點喝客製調酒。' },
+          { title: '輕鬆零壓力的微醺餐酒', desc: '從小聲點步行約 350 公尺即達，適合當作鹽埕微醺夜的暖胃開場第一站。' }
+        ],
+        mascotLine: '先去鸚鵡螺潛水艇吃漢堡喝拉霸精釀，再散步回小聲點續攤 ⚓'
+      },
+      {
+        id: 'bar-lilgaz',
+        num: '16',
+        q: -2, r: 0,
+        pillar: 'B',
+        emoji: '☎️',
+        title: 'LIL GAZ 地下酒吧',
+        subtitle: '距小聲點 0.9 km・五福三路 50 號 B1',
+        clayColor: 0xD4938E,
+        rimColor: 0xB3716C,
+        elevation: 0.26,
+        quote: '跨過愛河高雄橋就到！承襲高雄經典電話亭 Speakeasy 名店 BAR GAZ 血統的地下室創意調酒吧。',
+        policies: [
+          { title: '跨愛河 900 公尺微醺續攤', desc: '位於前金區五福三路 50 號 B1，從小聲點走過愛河五福橋散步約 11 分鐘即達。' },
+          { title: '隱密地下室 Speakeasy', desc: '藏身地下一樓的低調神秘空間，延續 BAR GAZ 團隊極具口碑的創意調酒功力。' },
+          { title: '精緻層次創意酒單', desc: '擅長風味解構與細膩調酒結構，適合喜歡探索高雄不同調酒流派的跑吧愛好者。' },
+          { title: '愛河東西岸跑吧橋樑', desc: '把鹽埕區與前金區串連成一條完整的「五福路微醺軸線」，走路就能跨區喝！' }
+        ],
+        mascotLine: '走過愛河五福橋不到 1 公里就是 LIL GAZ，跨岸跑吧超順路 ☎️'
+      },
+      {
+        id: 'bar-thanga',
+        num: '17',
+        q: -3, r: 1,
+        pillar: 'B',
+        emoji: '🪟',
+        title: '窗吧 Thang-á-bar',
+        subtitle: '距小聲點 1.1 km・中華四路 300 號',
+        clayColor: 0x99BFB3,
+        rimColor: 0x739C8F,
+        elevation: 0.24,
+        quote: '滿滿 60–70 年代台灣鐵窗花與復古木百葉，把台灣老時光與台味食材濃縮進每一杯微醺調酒！',
+        policies: [
+          { title: '台灣 60–70 年代老窗花美學', desc: '位於前金區中華四路 300 號 1 樓，懷舊鐵窗花與暖黃老屋光影讓人瞬間穿越時空。' },
+          { title: '在地台味靈魂特調', desc: '巧用台灣記憶風味與本土素材入酒，每一杯都藏著令人會心一笑的台式彩蛋。' },
+          { title: '愛河東岸文青微醺圈', desc: '距離小聲點約 1.1 公里，跨過愛河散步或短程計程車即可輕鬆銜接續攤。' },
+          { title: '溫暖老宅故事氛圍', desc: '跟小聲點一樣不走冰冷高壓路線，帶給旅人滿滿高雄老城的親切溫度。' }
+        ],
+        mascotLine: '過愛河去窗吧看台灣老窗花，台味創意調酒超有故事感 🪟'
+      },
+      {
+        id: 'bar-voiceover',
+        num: '18',
+        q: -3, r: 2,
+        pillar: 'B',
+        emoji: '🎞️',
+        title: '無聲的所在',
+        subtitle: '距小聲點 1.5 km・中華三路 158 號',
+        clayColor: 0xC6A998,
+        rimColor: 0xA48775,
+        elevation: 0.25,
+        quote: '以電影與黑膠音樂為靈魂的高雄老宅名店！「小聲點」配「無聲的所在」，簡直是港都最浪漫的深夜續攤片單。',
+        policies: [
+          { title: '電影與音樂主題老宅酒吧', desc: '位於前金區中華三路 158 號，以經典電影與音樂為靈感打造迷人微醺故事空間。' },
+          { title: '距小聲點約 1.5 公里生活圈', desc: '從鹽埕過愛河約 5 分鐘車程即達，穩穩落在 2 公里微醺跑吧黃金半徑內。' },
+          { title: '「小聲點 × 無聲」雙館彩蛋', desc: '店名互相呼應的兩間高雄口碑老宅吧，一晚連跑兩家堪稱文青酒客最高儀式感！' },
+          { title: '慢節奏深夜電影感', desc: '溫潤老宅與精心選樂讓人卸下防備，非常適合獨酌或跟懂你的朋友深聊到深夜。' }
+        ],
+        mascotLine: '喝完「小聲點」再去 1.5 公里外的「無聲的所在」，根本最浪漫跑吧片單 🎞️'
       }
     ];
 
-    // 16 Curated Collaboration Lines (協作線)
+    // 22 Curated Collaboration Lines (協作線)
     const COLLABS = [
       { from: 'center', to: 'bespoke', label: '吧台即興風味對談', desc: '坐在核心吧台與調酒師面對面聊口味，即時微調每一杯無酒單特調的酸甜與酒感。' },
       { from: 'center', to: 'vessels', label: '驚喜器皿出杯儀式', desc: '吧台後方藏著各式茶壺、酒甕與奇想酒杯，每次出杯都為整桌帶來驚呼與話題。' },
@@ -2441,7 +2566,13 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       { from: 'love-river', to: 'byof', label: '鹽埕散步順買宵夜', desc: '傍晚逛完愛河一路穿梭鹽埕老街順手打包名店小吃，拎進小聲點展開完美夜晚。' },
       { from: 'love-river', to: 'kpmc', label: '港灣水岸夜景廊帶', desc: '從高流蜂巢燈光沿著愛河水岸漫步至五福四路，串聯高雄最迷人的夜間藝文散步線。' },
       { from: 'kpmc', to: 'center', label: '演唱會微醺續攤基地', desc: '高流聽完 Live 或逛完駁二，步行幾分鐘就能坐進小聲點，用一杯客製酒延續餘韻。' },
-      { from: 'mrt-yancheng', to: 'center', label: '橘線出站直達微醺門扉', desc: '捷運鹽埕埔站輕鬆步行即達五福四路 11 號，無論平日小酌或週末聚會都零交通壓力。' }
+      { from: 'mrt-yancheng', to: 'center', label: '橘線出站直達微醺門扉', desc: '捷運鹽埕埔站輕鬆步行即達五福四路 11 號，無論平日小酌或週末聚會都零交通壓力。' },
+      { from: 'center', to: 'bar-justin', label: '五福四路 3 分鐘甜點秘境線', desc: '從小聲點無酒單特調散步 250 公尺至 Just In 入吧，推開隱藏門再配一份法式甜點！' },
+      { from: 'bar-justin', to: 'bar-focus', label: '鹽埕新舊酒吧世代交會', desc: '五福四路 84 號與 88 號僅隔幾步，一晚同時感受摩登 Speakeasy 與 30 年傳奇老酒館。' },
+      { from: 'bar-nautilus', to: 'center', label: '精釀暖胃 → 客製調酒續攤', desc: '先在鸚鵡螺餐酒館大口吃漢堡配拉霸精釀，再走 4 分鐘到小聲點喝一杯茶香調酒收尾。' },
+      { from: 'love-river', to: 'bar-lilgaz', label: '跨過高雄橋五福微醺軸線', desc: '沿五福路走過愛河夜景，不到 1 公里就能鑽進前金地下室名店 LIL GAZ 續杯！' },
+      { from: 'bar-lilgaz', to: 'bar-thanga', label: '前金雙風格老宅跑吧', desc: '從地下 Speakeasy 散步到滿室台灣老窗花的窗吧，一次收藏高雄前金兩種經典魅力。' },
+      { from: 'bar-thanga', to: 'bar-voiceover', label: '老窗花 × 電影老宅深夜片單', desc: '沿中華路串起窗吧與無聲的所在，與鹽埕小聲點共構 2 公里內最迷人的高雄老宅酒吧網。' }
     ];
 
     // ==================== MULTI-LANGUAGE I18N (zh-TW / en / ja / ko) ====================
@@ -3292,6 +3423,14 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         capacity: 18,
         baseBooked: 9,
         trackColor: 0x62C3A5
+      },
+      {
+        id: 'run-2km-bars',
+        code: 'R4',
+        route: ['center', 'bar-justin', 'bar-focus', 'bar-lilgaz', 'bar-thanga'],
+        capacity: 22,
+        baseBooked: 15,
+        trackColor: 0xD96B9B
       }
     ];
 
@@ -3813,6 +3952,340 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       Object.assign(I18N[lang].ui, EXTRA_I18N_V3[lang]);
     });
 
+    // ==================== 2KM NEARBY BARS & LOVE RIVER 4-LANG I18N ====================
+    const EXTRA_I18N_V4 = {
+      'zh-TW': {
+        ui: {
+          brandDesc: '愛河水岸全景 × 周邊 2 公里真實酒吧｜18 座黏土六角島 × 22 條協作線',
+          loaderSub: '18 座六角黏土小島 × 愛河水岸 × 2km 真實酒吧圈',
+          statIslands: '🏝️ <strong>18</strong> 座黏土六角島',
+          statHighlights: '📋 <strong>72</strong> 項酒館亮點',
+          statCollabs: '🔗 <strong>22</strong> 條微醺協作線',
+          statLocation: '📍 高雄愛河・鹽埕 2km 微醺圈',
+          pillarB: '2km 鄰居酒吧'
+        },
+        crawlEvents: {
+          'run-2km-bars': {
+            badge: '🍸 真實 2km 跑吧',
+            title: '愛河 2 公里真實酒吧大縱走',
+            schedule: '每月最後週六 20:00｜小聲點 → 五福四路 → 跨愛河前金酒吧圈',
+            desc: '一口氣串連小聲點、Just In 入吧、藍世界、LIL GAZ 與窗吧 5 間 2 公里內真實高雄人氣酒吧！'
+          }
+        }
+      },
+      en: {
+        ui: {
+          brandDesc: 'Love River Panorama × 6 Real Bars within 2 km | 18 Clay Islands × 22 Links',
+          loaderSub: '18 Clay Hex Islands × Love River × 2 km Bar Hopping Map',
+          statIslands: '🏝️ <strong>18</strong> Clay Hex Islands',
+          statHighlights: '📋 <strong>72</strong> Bar Highlights',
+          statCollabs: '🔗 <strong>22</strong> Synergy Lines',
+          statLocation: '📍 Love River · Yancheng 2 km Bar District',
+          pillarB: '2km Neighbor Bars'
+        },
+        crawlEvents: {
+          'run-2km-bars': {
+            badge: '🍸 Real 2km Bar Hop',
+            title: 'Love River 2 km Real Bar-Hopping Crawl',
+            schedule: 'Last Saturday 20:00 | Hush.Drinker → Wufu Rd → Across Love River',
+            desc: 'Hop across 5 real Kaohsiung favorites within 2 km: Hush.Drinker, Just In, Focus PUB, LIL GAZ & Thang-á-bar!'
+          }
+        },
+        islands: {
+          'bar-justin': {
+            title: 'Just In Speakeasy',
+            subtitle: '0.25 km from Hush · No. 84 Wufu 4th Rd',
+            quote: 'Just a 3-minute stroll down Wufu 4th Road—a refined French patisserie by day that unlocks a secret speakeasy door after 8 PM.',
+            policies: [
+              { title: 'Hidden Patisserie Secret Door', desc: 'Located at No. 84 Wufu 4th Rd—step through the hidden mechanism inside a French dessert shop after 20:00.' },
+              { title: 'RPG Stat-Chart Drink Menu', desc: 'Fun radar-chart flavor stats make choosing your ideal sweet, sour, and spirit balance super intuitive.' },
+              { title: 'Artisanal French Desserts', desc: 'Pair craft cocktails with patisserie-grade tarts and sweets—a dream date-night stop in Yancheng.' },
+              { title: '3-Minute Neighbor to Hush', desc: 'Only 250 m along Wufu 4th Rd from Hush.Drinker, making a two-stop Yancheng evening effortless.' }
+            ],
+            mascotLine: 'Walk 3 minutes down Wufu 4th Rd to Just In—don’t miss the hidden pastry-shop door! 🗝️'
+          },
+          'bar-focus': {
+            title: 'Focus PUB (藍世界)',
+            subtitle: '0.28 km from Hush · No. 88 Wufu 4th Rd',
+            quote: 'A 30+ year Yancheng legend blending retro American-club nostalgia with warm Taiwanese hospitality and killer late-night eats.',
+            policies: [
+              { title: '30-Year Yancheng Icon', desc: 'At No. 88 Wufu 4th Rd, preserving decades of Kaohsiung harbor pub culture and warm timber charm.' },
+              { title: 'Legendary Late-Night Kitchen', desc: 'Famous not just for cold beers, but for piping-hot dumplings, braised snacks, and beef noodle soup.' },
+              { title: 'Lively Local Camaraderie', desc: 'Unpretentious, welcoming energy ideal for laughing out loud with friends like a true Kaohsiung local.' },
+              { title: 'Wufu 4th Rd Bar Strip', desc: 'Right beside Just In and 3 minutes from Hush.Drinker—experience old and new Yancheng in one walk.' }
+            ],
+            mascotLine: 'Craving 30-year old-school Yancheng soul? Cold beer & pan-fried dumplings at Focus PUB! 🍺'
+          },
+          'bar-nautilus': {
+            title: 'Nautilus Bistro (鸚鵡螺)',
+            subtitle: '0.35 km from Hush · No. 117 Wufu 4th Rd',
+            quote: 'A steampunk submarine-themed heritage bistro inspired by 20,000 Leagues Under the Sea, packed with craft beer taps and juicy burgers.',
+            policies: [
+              { title: 'Submarine Industrial Decor', desc: 'At No. 117 Wufu 4th Rd—brass gears, portholes, and vintage metalwork transform a classic Yancheng townhouse.' },
+              { title: '10+ Craft Beer Taps & Bottles', desc: 'Over a dozen rotating draft taps plus 100+ bottled craft beers make it a Yancheng beer-lover’s haven.' },
+              { title: 'Hearty Bistro Dinner Stop', desc: 'Squid-ink pasta and juicy burgers make it the ideal first stop before strolling 4 minutes to Hush.Drinker.' },
+              { title: 'Walkable 350 m Neighbor', desc: 'Just a 4-minute walk from Hush.Drinker along Wufu 4th Road.' }
+            ],
+            mascotLine: 'Start with craft draft beer & burgers at Nautilus submarine, then stroll back to Hush! ⚓'
+          },
+          'bar-lilgaz': {
+            title: 'LIL GAZ Basement Bar',
+            subtitle: '0.9 km from Hush · B1, No. 50 Wufu 3rd Rd',
+            quote: 'Just across the Love River bridge—a stylish basement speakeasy carrying the creative cocktail pedigree of Kaohsiung’s famed BAR GAZ.',
+            policies: [
+              { title: 'Cross Love River in 11 Mins', desc: 'At B1, No. 50 Wufu 3rd Rd in Qianjin Dist.—less than 1 km from Hush.Drinker right across Kaohsiung Bridge.' },
+              { title: 'Intimate B1 Speakeasy Vibe', desc: 'Tucked below street level with moody lighting and refined creative mixology from the BAR GAZ family.' },
+              { title: 'Inventive Flavor Craft', desc: 'Known for layered, imaginative house signatures perfect for serious cocktail explorers.' },
+              { title: 'East-West Love River Link', desc: 'Bridges Yancheng and Qianjin into one seamless Wufu Road cocktail corridor.' }
+            ],
+            mascotLine: 'Walk across Love River bridge under 1 km and duck downstairs into LIL GAZ! ☎️'
+          },
+          'bar-thanga': {
+            title: 'Thang-á-bar (窗吧)',
+            subtitle: '1.1 km from Hush · No. 300 Zhonghua 4th Rd',
+            quote: 'Vintage 1960s–70s Taiwanese iron window grilles and warm nostalgia poured straight into creative local-inspired cocktails.',
+            policies: [
+              { title: '1960s Taiwanese Window Grilles', desc: 'At No. 300 Zhonghua 4th Rd—iconic vintage iron window patterns and retro wooden shutters glow warmly at night.' },
+              { title: 'Taiwanese Nostalgia Cocktails', desc: 'Playful local ingredients and childhood flavor memories reimagined into balanced craft drinks.' },
+              { title: 'East Bank Cocktail Circuit', desc: 'About 1.1 km from Hush.Drinker across Love River—an easy riverside stroll or 3-minute ride.' },
+              { title: 'Warm Heritage Storytelling', desc: 'Shares Hush.Drinker’s approachable, heartfelt Kaohsiung old-town spirit.' }
+            ],
+            mascotLine: 'Cross Love River to admire vintage Taiwanese window grilles and nostalgic pours at Thang-á-bar! 🪟'
+          },
+          'bar-voiceover': {
+            title: 'Voice-over (無聲的所在)',
+            subtitle: '1.5 km from Hush · No. 158 Zhonghua 3rd Rd',
+            quote: 'A beloved cinema-and-music heritage bar—pairing "Hush Drinker" with "Voice-over" is Kaohsiung’s most poetic late-night double feature.',
+            policies: [
+              { title: 'Cinema & Music Old House', desc: 'At No. 158 Zhonghua 3rd Rd—inspired by classic films, vinyl records, and atmospheric storytelling.' },
+              { title: 'Within the 2 km Bar Radius', desc: 'Only 1.5 km from Hush.Drinker—a 5-minute taxi ride across Love River.' },
+              { title: '"Hush" × "Voice-over" Pairing', desc: 'Two quietly iconic Kaohsiung bars whose names echo each other for an unforgettable indie night out.' },
+              { title: 'Slow-Paced Midnight Cinema', desc: 'Warm timber and curated soundtracks built for solo thinkers and deep late-night talks.' }
+            ],
+            mascotLine: 'Hush Drinker + Voice-over (1.5 km away)—Kaohsiung’s most poetic cinema bar double feature! 🎞️'
+          }
+        },
+        collabs: [
+          { label: '3-Min Wufu Patisserie Link', desc: 'Stroll 250 m from Hush.Drinker to Just In for hidden-door cocktails and French tarts.' },
+          { label: 'Old & New Yancheng Icons', desc: 'No. 84 & No. 88 Wufu 4th Rd sit steps apart—contrast modern speakeasy with a 30-year pub legend.' },
+          { label: 'Craft Beer Dinner → Hush Cap', desc: 'Fuel up on draft beers & burgers at Nautilus, then walk 4 minutes to Hush for bespoke tea cocktails.' },
+          { label: 'Cross-River Wufu Corridor', desc: 'Walk across illuminated Kaohsiung Bridge under 1 km straight to LIL GAZ basement speakeasy.' },
+          { label: 'Qianjin Twin Heritage Hop', desc: 'Move from LIL GAZ’s hidden basement to Thang-á-bar’s glowing 1960s Taiwanese window grilles.' },
+          { label: 'Window Grilles × Cinema Night', desc: 'Follow Zhonghua Rd from Thang-á-bar to Voice-over to complete the 2 km Kaohsiung bar constellation.' }
+        ]
+      },
+      ja: {
+        ui: {
+          brandDesc: '愛河パノラマ夜景 × 半径 2km の実在人気バー｜18 のクレイ島 × 22 連携線',
+          loaderSub: '18 の六角クレイ島 × 愛河の風景 × 周辺 2km バーマップ',
+          statIslands: '🏝️ <strong>18</strong> のクレイ六角島',
+          statHighlights: '📋 <strong>72</strong> の魅力ポイント',
+          statCollabs: '🔗 <strong>22</strong> 本の連携ライン',
+          statLocation: '📍 高雄愛河・塩埕 2km ほろ酔い圏',
+          pillarB: '2km 近隣バー'
+        },
+        crawlEvents: {
+          'run-2km-bars': {
+            badge: '🍸 実在 2km はしご酒',
+            title: '愛河 2km 実在バー大縦走ラン',
+            schedule: '毎月最終土曜 20:00｜小聲點 → 五福四路 → 愛河対岸・前金エリア',
+            desc: '小聲點・Just In 入吧・藍世界・LIL GAZ・窗吧の半径 2km 実在名店 5 軒を巡る夢のはしご酒ルート！'
+          }
+        },
+        islands: {
+          'bar-justin': {
+            title: 'Just In 入吧',
+            subtitle: '小聲點から 0.25km・五福四路 84 号',
+            quote: '小聲點から歩いてわずか3分！昼は本格フランス菓子店、夜8時以降は隠し扉の奥に広がるスピークイージー。',
+            policies: [
+              { title: 'パティスリーの秘密の隠し扉', desc: '五福四路 84 号。夜20時以降は洋菓子店内の仕掛け扉から非日常のバー空間へ。' },
+              { title: '能力値チャートで直感オーダー', desc: 'ゲームのステータス図のような風味チャートで、好みの甘酸っぱさや強さを楽しく選択。' },
+              { title: '本格フランス菓子とカクテル', desc: 'パティシエ仕立てのタルトやスイーツとお酒を同時に楽しめる塩埕デートの名店。' },
+              { title: '五福四路・徒歩3分のご近所', desc: '小聲點から約250mの超至近距離で、1軒目・2軒目のはしごに最高。' }
+            ],
+            mascotLine: '五福四路を歩いて3分で Just In 入吧！ケーキ屋の隠し扉を見つけてね 🗝️'
+          },
+          'bar-focus': {
+            title: '藍世界 Focus PUB',
+            subtitle: '小聲點から 0.28km・五福四路 88 号',
+            quote: '塩埕で30年以上愛される伝説のアメリカンレトロパブ！ビールと一緒に絶品の焼き餃子や牛肉麺が味わえる。',
+            policies: [
+              { title: '創業30年超の塩埕レジェンド', desc: '五福四路 88 号。港町・塩埕の夜を見守り続けてきた老舗アメリカン×台湾レトロ空間。' },
+              { title: '夜食メニューが名物の実力派', desc: 'キンキンのビールに加え、滷味・焼き餃子・牛肉麺など熱々の夜食が大人気。' },
+              { title: '人情味あふれる賑やかな夜', desc: '気取らず仲間と笑い合える温かい空気感で、ローカルな高雄の夜を満喫できます。' },
+              { title: '五福四路バーストリート連携', desc: 'Just In のすぐ隣、小聲點からも徒歩3分で新旧の塩埕バーをはしご可能。' }
+            ],
+            mascotLine: '30年続く塩埕の人情パブなら藍世界！ビールと焼き餃子が最高だよ 🍺'
+          },
+          'bar-nautilus': {
+            title: '鸚鵡螺餐酒館',
+            subtitle: '小聲點から 0.35km・五福四路 117 号',
+            quote: '『海底二万里』の潜水艦をテーマにしたインダストリアル老宅ビストロ。10種以上のクラフト生ビールと絶品バーガー！',
+            policies: [
+              { title: '潜水艦スチームパンク老宅', desc: '五福四路 117 号。真鍮の舷窓や金属装飾が映える、古民家リノベの個性派空間。' },
+              { title: '10タップ超のクラフト生ビール', desc: '生タップ十数種＋ボトル100種以上が揃う、塩埕クラフトビール好きの聖地。' },
+              { title: 'しっかり食事できる1軒目', desc: 'イカスミパスタや肉汁バーガーで腹ごしらえしてから、徒歩4分で小聲點へ行くのが鉄板。' },
+              { title: '小聲點から徒歩350m圏内', desc: '同じ五福四路沿いでアクセス抜群の頼れるご近所ビストロ。' }
+            ],
+            mascotLine: '鸚鵡螺の潜水艦でバーガーとクラフトビールを楽しんだら、小聲點へ戻っておいで ⚓'
+          },
+          'bar-lilgaz': {
+            title: 'LIL GAZ 地下バー',
+            subtitle: '小聲點から 0.9km・五福三路 50 号 B1',
+            quote: '愛河の高雄橋を渡ってすぐ！高雄の名門電話ボックスバー BAR GAZ 系列の隠れ家地下スピークイージー。',
+            policies: [
+              { title: '愛河を渡って900mの好立地', desc: '前金区五福三路 50 号 B1。小聲點から愛河の橋を歩いて約11分で到着。' },
+              { title: '大人の地下スピークイージー', desc: '地下1階に佇むムーディな空間で、BAR GAZ 譲りの繊細な創作カクテルを堪能。' },
+              { title: '洗練された創作シグネチャー', desc: '計算された香りのレイヤーが光り、高雄バー巡りのハイライトにぴったり。' },
+              { title: '五福路・愛河東西バー回廊', desc: '塩埕と前金を1本でつなぐ、徒歩で楽しめる高雄ナイトウォークの要衝。' }
+            ],
+            mascotLine: '愛河の橋を渡って1km未満で LIL GAZ！地下の隠れ家へはしごしよう ☎️'
+          },
+          'bar-thanga': {
+            title: '窗吧 Thang-á-bar',
+            subtitle: '小聲點から 1.1km・中華四路 300 号',
+            quote: '1960〜70年代の台湾レトロ鉄窓花と木製鎧戸が彩る空間で、台湾の記憶を閉じ込めた創作カクテルを味わう。',
+            policies: [
+              { title: 'レトロ台湾「老窗花」の美学', desc: '前金区中華四路 300 号 1F。懐かしの花模様の鉄格子と柔らかな灯りに包まれます。' },
+              { title: '台湾モチーフの遊び心カクテル', desc: '台湾ローカル食材や懐かしい味を洗練された一杯に昇華した名物メニュー。' },
+              { title: '愛河東岸のカルチャー圏', desc: '小聲點から約1.1km。愛河散歩の延長やワンメーターのタクシーで気軽に移動。' },
+              { title: '温かみある老宅ホスピタリティ', desc: '小聲點と同じく気さくで心地よい高雄らしい温もりが魅力。' }
+            ],
+            mascotLine: '愛河を渡って窗吧のレトロ鉄窓花を見に行こう！台湾味カクテルが絶品だよ 🪟'
+          },
+          'bar-voiceover': {
+            title: '無聲的所在',
+            subtitle: '小聲點から 1.5km・中華三路 158 号',
+            quote: '映画と音楽がテーマの高雄名門老宅バー。「小聲點」から「無聲的所在」へのはしごは高雄で一番ロマンチックな夜。',
+            policies: [
+              { title: '映画とレコードの老宅バー', desc: '前金区中華三路 158 号。名作映画や音楽への愛が息づく物語豊かな空間。' },
+              { title: '半径2km圏内の黄金ルート', desc: '小聲點から約1.5km・車で約5分。2km ほろ酔い圏の締めに最適。' },
+              { title: '「小聲點 × 無聲」の粋な共演', desc: '店名が呼応する2軒を一晩で巡る、カルチャー好き垂涎の高雄ダブルフィーチャー。' },
+              { title: 'ゆったり浸る深夜シネマ感', desc: 'ひとり飲みでも親友との語らいでも、映画の余韻のように穏やかに過ごせます。' }
+            ],
+            mascotLine: '「小聲點」のあとは1.5km先の「無聲的所在」へ——最高にロマンチックな2本立て 🎞️'
+          }
+        },
+        collabs: [
+          { label: '五福四路・徒歩3分スイーツ連携', desc: '小聲點から250m歩いて Just In 入吧へ。隠し扉の先で特製酒とフランス菓子を堪能。' },
+          { label: '塩埕・新旧バー世代クロス', desc: '84号と88号は目と鼻の先！モダンな隠れ家と30年老舗パブを一晩で体験。' },
+          { label: 'クラフトビール食事 → 小聲點〆', desc: '鸚鵡螺でバーガー＆生ビールを楽しんだあと、徒歩4分で小聲點のお茶カクテルへ。' },
+          { label: '愛河・高雄橋クロスバー軸線', desc: 'ライトアップされた愛河を渡って1km未満、前金の地下バー LIL GAZ へ直結。' },
+          { label: '前金・2大スタイル老宅はしご', desc: '地下スピークイージーの LIL GAZ からレトロ鉄窓花の窗吧へ、前金の名店を連覇。' },
+          { label: '老窗花 × 映画老宅ナイト', desc: '中華路沿いに窗吧と無聲的所在をつなぎ、塩埕小聲點と2km圏のバー銀河を形成。' }
+        ]
+      },
+      ko: {
+        ui: {
+          brandDesc: '아이허 강변 파노라마 × 반경 2km 실제 인기 바｜18개 클레이 섬 × 22개 연결선',
+          loaderSub: '18개 육각 클레이 섬 × 아이허 강변 × 2km 바 호핑 맵',
+          statIslands: '🏝️ <strong>18</strong>개 클레이 육각 섬',
+          statHighlights: '📋 <strong>72</strong>개 바 하이라이트',
+          statCollabs: '🔗 <strong>22</strong>개 시너지 연결선',
+          statLocation: '📍 가오슝 아이허 · 옌청 2km 바 존',
+          pillarB: '2km 이웃 바'
+        },
+        crawlEvents: {
+          'run-2km-bars': {
+            badge: '🍸 실제 2km 바 호핑',
+            title: '아이허 2km 실제 인기 바 종주 술런',
+            schedule: '매월 마지막 토요일 20:00｜소성점 → 우푸4로 → 아이허 건너 첸진 바 존',
+            desc: '소성점·Just In·블루월드 Focus PUB·LIL GAZ·창바까지 반경 2km 실제 가오슝 명소 5곳을 한 번에 순회!'
+          }
+        },
+        islands: {
+          'bar-justin': {
+            title: 'Just In 입바 (入吧)',
+            subtitle: '소성점에서 0.25km · 우푸4로 84호',
+            quote: '소성점에서 도보 3분! 낮에는 프렌치 디저트 숍, 밤 8시 이후엔 비밀 문을 열면 펼쳐지는 스피크이지 바.',
+            policies: [
+              { title: '디저트 숍 속 숨겨진 비밀 문', desc: '우푸4로 84호 위치. 밤 20시 이후 프렌치 디저트 매장 안 장치 문을 열고 입장하는 매력.' },
+              { title: '게임 스탯 차트 칵테일 주문', desc: 'RPG 능력치 레이더 차트로 산미·당도·도수를 직관적이고 재미있게 고를 수 있습니다.' },
+              { title: '하이엔드 프렌치 디저트 페어링', desc: '수준급 타르트와 디저트를 칵테일과 함께 즐길 수 있는 옌청 데이트 필수 코스.' },
+              { title: '우푸4로 도보 3분 초근접', desc: '소성점에서 불과 250m 거리로 1차·2차 바 호핑 동선이 완벽합니다.' }
+            ],
+            mascotLine: '우푸4로로 3분만 걸어가면 Just In! 디저트 가게 안 비밀 문을 찾아보세요 🗝️'
+          },
+          'bar-focus': {
+            title: '블루월드 Focus PUB',
+            subtitle: '소성점에서 0.28km · 우푸4로 88호',
+            quote: '옌청에서 30년 넘게 사랑받은 전설의 아메리칸 레트로 펍! 시원한 맥주와 군만두·우육면 야식이 일품입니다.',
+            policies: [
+              { title: '30년 역사의 옌청 터줏대감', desc: '우푸4로 88호. 가오슝 항구의 밤을 지켜온 아메리칸 클럽 & 대만 레트로 감성.' },
+              { title: '야식 맛집으로 유명한 펍', desc: '맥주뿐 아니라 루웨이, 군만두, 우육면 등 따끈한 요리 메뉴가 단골들의 최애.' },
+              { title: '정겨운 로컬 분위기', desc: '격식 없이 친구들과 호탕하게 웃으며 진짜 가오슝 밤문화를 느낄 수 있습니다.' },
+              { title: '우푸4로 바 스트리트 연결', desc: 'Just In 바로 옆, 소성점에서 도보 3분으로 신구 옌청 바를 한 번에 경험!' }
+            ],
+            mascotLine: '30년 옌청 로컬 감성을 느끼고 싶다면 블루월드에서 맥주에 군만두 한 접시! 🍺'
+          },
+          'bar-nautilus': {
+            title: '노틸러스 비스트로 (鸚鵡螺)',
+            subtitle: '소성점에서 0.35km · 우푸4로 117호',
+            quote: '《해저 2만 리》 잠수함을 테마로 한 스팀펑크 노택 비스트로! 10여 종 생크래프트 맥주와 육즙 버거가 가득.',
+            policies: [
+              { title: '잠수함 인더스트리얼 인테리어', desc: '우푸4로 117호. 황동 현창과 메탈 장식이 돋보이는 개성 만점 노택 개조 공간.' },
+              { title: '10+ 탭 크래프트 생맥주', desc: '십여 개의 드래프트 탭과 100종 이상 병맥주를 갖춘 옌청 맥덕 성지.' },
+              { title: '든든한 1차 저녁 식사', desc: '먹물 파스타와 버거로 배를 채우고 도보 4분 거리 소성점으로 2차 가기 딱 좋아요.' },
+              { title: '소성점에서 도보 350m', desc: '같은 우푸4로 라인에 있어 저녁부터 심야까지 끊김 없이 이어집니다.' }
+            ],
+            mascotLine: '노틸러스 잠수함에서 수제맥주와 버거로 1차하고, 소성점으로 2차 오세요 ⚓'
+          },
+          'bar-lilgaz': {
+            title: 'LIL GAZ 지하 바',
+            subtitle: '소성점에서 0.9km · 우푸3로 50호 B1',
+            quote: '아이허 가오슝 다리만 건너면 도착! 가오슝 전설의 공중전화부스 바 BAR GAZ 계보를 잇는 지하 스피크이지.',
+            policies: [
+              { title: '아이허 다리 건너 900m', desc: '첸진구 우푸3로 50호 B1. 소성점에서 아이허 야경을 보며 도보 약 11분 거리.' },
+              { title: '은밀한 지하 B1 스피크이지', desc: '차분하고 감각적인 지하 공간에서 BAR GAZ 팀의 창의적인 칵테일을 경험합니다.' },
+              { title: '섬세한 창작 시그니처', desc: '입체적인 풍미 설계로 가오슝 칵테일 마니아들이 꼭 들르는 명소.' },
+              { title: '아이허 동서 바 호핑 교두보', desc: '옌청과 첸진을 우푸로 한 줄로 잇는 도보 바 호핑의 핵심 거점.' }
+            ],
+            mascotLine: '아이허 다리만 건너면 1km도 안 되는 곳에 LIL GAZ가 숨어 있어요! ☎️'
+          },
+          'bar-thanga': {
+            title: '창바 Thang-á-bar (窗吧)',
+            subtitle: '소성점에서 1.1km · 중화4로 300호',
+            quote: '60~70년대 대만 레트로 철제 꽃창살(라오촹화)과 옛 감성을 창의적인 대만식 칵테일에 녹여낸 바.',
+            policies: [
+              { title: '대만 60~70년대 레트로 창살', desc: '첸진구 중화4로 300호 1층. 정겨운 철창 문양과 나무 셔터가 시간 여행을 선사합니다.' },
+              { title: '대만 로컬 감성 칵테일', desc: '대만 전통 식재료와 추억의 맛을 위트 있게 재해석한 시그니처 한 잔.' },
+              { title: '아이허 동쪽 1.1km 감성권', desc: '소성점에서 강을 건너 산책하거나 택시 3분이면 닿는 편안한 거리.' },
+              { title: '따뜻한 노택 스토리텔링', desc: '소성점처럼 다정하고 부담 없는 가오슝 구도심의 온기를 품고 있습니다.' }
+            ],
+            mascotLine: '아이허 건너 창바에서 대만 레트로 꽃창살과 로컬 칵테일 한 잔 어때요? 🪟'
+          },
+          'bar-voiceover': {
+            title: '무성의 소재 (無聲的所在)',
+            subtitle: '소성점에서 1.5km · 중화3로 158호',
+            quote: '영화와 바이닐 음악을 테마로 한 가오슝 대표 노택 바! "소성점"에서 "무성의 소재"로 이어지는 낭만적 심야 코스.',
+            policies: [
+              { title: '영화 & 음악 테마 노택 바', desc: '첸진구 중화3로 158호. 고전 영화와 음악의 여운이 깃든 감성 아지트.' },
+              { title: '반경 2km 황금 바 호핑권', desc: '소성점에서 약 1.5km, 차량 5분 거리로 2km 심야 투어 피날레에 제격.' },
+              { title: '"소성점 × 무성" 감성 페어링', desc: '이름부터 통하는 두 노택 바를 하룻밤에 잇는 가오슝 최고의 인디 바 코스!' },
+              { title: '여유로운 심야 영화관 무드', desc: '혼술이나 깊은 대화에 어울리는 차분한 선곡과 따뜻한 나무 인테리어.' }
+            ],
+            mascotLine: '"소성점" 다음엔 1.5km 거리의 "무성의 소재"로—가오슝에서 가장 낭만적인 2차 코스예요 🎞️'
+          }
+        },
+        collabs: [
+          { label: '우푸4로 3분 디저트 비밀문', desc: '소성점에서 250m 걸어 Just In 비밀 문을 열고 프렌치 디저트와 칵테일을 즐기세요.' },
+          { label: '옌청 신구 바 세대 교차', desc: '우푸4로 84호와 88호는 몇 걸음 차이! 모던 스피크이지와 30년 레전드 펍을 한 번에.' },
+          { label: '수제맥주 1차 → 소성점 2차', desc: '노틸러스에서 버거와 드래프트 맥주로 든든히 채운 뒤 도보 4분 소성점에서 티 칵테일 마무리.' },
+          { label: '아이허 다리 건너 우푸 바 축선', desc: '아이허 야경 다리를 건너 1km 이내 첸진 지하 명소 LIL GAZ로 바로 이어집니다.' },
+          { label: '첸진 투톱 노택 바 호핑', desc: '지하 스피크이지 LIL GAZ에서 대만 꽃창살 감성 창바로 이어지는 첸진 핵심 코스.' },
+          { label: '꽃창살 × 영화 노택 심야 코스', desc: '중화로를 따라 창바와 무성의 소재를 연결해 소성점과 2km 바 은하수를 완성합니다.' }
+        ]
+      }
+    };
+
+    Object.keys(EXTRA_I18N_V4).forEach((lang) => {
+      const pack = EXTRA_I18N_V4[lang];
+      Object.assign(I18N[lang].ui, pack.ui);
+      if (pack.crawlEvents) Object.assign(I18N[lang].crawlEvents, pack.crawlEvents);
+      if (pack.islands && I18N[lang].islands) Object.assign(I18N[lang].islands, pack.islands);
+      if (pack.collabs && I18N[lang].collabs) I18N[lang].collabs.push(...pack.collabs);
+    });
+
     function getFigureTypeLabel(figType) {
       const ui = getUI();
       const map = {
@@ -3860,7 +4333,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
 
     function getPillarName(pillarKey) {
       const ui = getUI();
-      const map = { H1: ui.pillarH1, U: ui.pillarU, S: ui.pillarS, H2: ui.pillarH2 };
+      const map = { H1: ui.pillarH1, U: ui.pillarU, S: ui.pillarS, H2: ui.pillarH2, B: ui.pillarB };
       return map[pillarKey] || PILLARS[pillarKey].name;
     }
 
@@ -4154,7 +4627,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       sunLight.shadow.mapSize.height = 2048;
       sunLight.shadow.camera.near = 2;
       sunLight.shadow.camera.far = 55;
-      const dShadow = 13.5;
+      const dShadow = 18.5;
       sunLight.shadow.camera.left = -dShadow;
       sunLight.shadow.camera.right = dShadow;
       sunLight.shadow.camera.top = dShadow;
@@ -4248,10 +4721,202 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         decorGroup.add(bg);
         boats.push(bg);
       }
-      addClayBoat(-7.8, 5.4, 0.6);
-      addClayBoat(-5.5, 7.6, -0.4);
-      addClayBoat(6.8, 5.8, -1.1);
-      addClayBoat(-7.2, -4.6, 1.3);
+      addClayBoat(-11.2, -5.8, 0.6);
+      addClayBoat(9.8, -5.2, -0.8);
+      addClayBoat(11.4, 3.6, -1.3);
+
+      // ==================== 3D LOVE RIVER PANORAMA SCENERY (愛河全景＋高雄地標) ====================
+      const loveRiverGroup = new THREE.Group();
+      scene.add(loveRiverGroup);
+
+      function addClayPalm(parent, x, y, z, scale = 1) {
+        const pg = new THREE.Group();
+        const trunkMat = clayMat(0x9E714B);
+        for (let i = 0; i < 4; i++) {
+          const seg = new THREE.Mesh(
+            new THREE.CylinderGeometry((0.065 - i * 0.008) * scale, (0.08 - i * 0.008) * scale, 0.24 * scale, 8),
+            trunkMat
+          );
+          seg.position.set(Math.sin(i * 0.35) * 0.06 * scale, (0.12 + i * 0.21) * scale, 0);
+          seg.rotation.z = -0.1 * i;
+          seg.castShadow = true;
+          pg.add(seg);
+        }
+        const frondMat = clayMat(0x639E67);
+        for (let f = 0; f < 6; f++) {
+          const ang = (f / 6) * Math.PI * 2;
+          const frond = new THREE.Mesh(new THREE.SphereGeometry(0.16 * scale, 10, 8), frondMat);
+          frond.scale.set(2.1, 0.28, 0.55);
+          frond.position.set(
+            (0.08 + Math.cos(ang) * 0.24) * scale,
+            0.90 * scale,
+            Math.sin(ang) * 0.24 * scale
+          );
+          frond.rotation.y = -ang;
+          frond.rotation.z = -0.35;
+          frond.castShadow = true;
+          pg.add(frond);
+        }
+        pg.position.set(x, y, z);
+        parent.add(pg);
+        return pg;
+      }
+
+      // 1. Shimmering Love River Cruise Channel Ribbon (愛河主河道流光帶)
+      const loveRiverCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-13.8, -0.46, -2.5),
+        new THREE.Vector3(-11.4, -0.46, 3.8),
+        new THREE.Vector3(-6.2, -0.46, 8.6),
+        new THREE.Vector3(1.5, -0.46, 9.6),
+        new THREE.Vector3(10.8, -0.46, 7.8)
+      ]);
+      const riverBandGeo = new THREE.TubeGeometry(loveRiverCurve, 80, 0.68, 8, false);
+      riverBandGeo.scale(1, 0.08, 1);
+      const riverBandMat = new THREE.MeshStandardMaterial({
+        color: 0x5EAAC9,
+        emissive: 0x1D5C7A,
+        emissiveIntensity: 0.35,
+        roughness: 0.28,
+        metalness: 0.12
+      });
+      const riverBand = new THREE.Mesh(riverBandGeo, riverBandMat);
+      riverBand.position.y = -0.44;
+      loveRiverGroup.add(riverBand);
+
+      // 2. Curved Cream Stone Love River Promenade Embankment (愛河河畔散步堤岸)
+      const bankCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-14.6, -0.25, 0.5),
+        new THREE.Vector3(-12.6, -0.25, 6.4),
+        new THREE.Vector3(-7.0, -0.25, 10.6),
+        new THREE.Vector3(1.6, -0.25, 11.4),
+        new THREE.Vector3(9.2, -0.25, 9.8)
+      ]);
+      const bankGeo = new THREE.TubeGeometry(bankCurve, 64, 0.95, 10, false);
+      bankGeo.scale(1, 0.42, 1);
+      const bankMesh = new THREE.Mesh(bankGeo, clayMat(0xEDE0CC));
+      bankMesh.position.y = -0.24;
+      bankMesh.receiveShadow = true;
+      bankMesh.castShadow = true;
+      loveRiverGroup.add(bankMesh);
+
+      // Warm streetlamps & swaying clay palm trees along Love River promenade
+      for (let i = 0; i < 8; i++) {
+        const u = 0.08 + (i / 7) * 0.84;
+        const pt = bankCurve.getPointAt(u);
+        addStreetLamp(loveRiverGroup, pt.x, -0.05, pt.z, 0.95);
+        if (i % 2 === 0) {
+          addClayPalm(loveRiverGroup, pt.x + (pt.x < 0 ? -0.45 : 0.45), -0.08, pt.z + 0.45, 1.05 + (i % 3) * 0.12);
+        }
+      }
+
+      // 3. Classic Kaohsiung Love River "LOVE" Heart Sculpture (愛河河畔愛心裝置)
+      const heartGroup = new THREE.Group();
+      const heartMat = clayMat(0xE86A7A, { roughness: 0.55 });
+      const heartPedestal = createRoundedBox(1.15, 0.24, 0.76, 0.08, clayMat(0xFFF6EB));
+      heartGroup.add(heartPedestal);
+      const hShape = new THREE.Shape();
+      hShape.moveTo(0, 0.18);
+      hShape.bezierCurveTo(0, 0.42, -0.38, 0.46, -0.38, 0.20);
+      hShape.bezierCurveTo(-0.38, -0.04, 0, -0.18, 0, -0.36);
+      hShape.bezierCurveTo(0, -0.18, 0.38, -0.04, 0.38, 0.20);
+      hShape.bezierCurveTo(0.38, 0.46, 0, 0.42, 0, 0.18);
+      const heartGeo = new THREE.ExtrudeGeometry(hShape, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 3 });
+      const heartMesh = new THREE.Mesh(heartGeo, heartMat);
+      heartMesh.position.set(0, 0.62, -0.08);
+      heartMesh.castShadow = true;
+      heartGroup.add(heartMesh);
+      const heartPt = new THREE.PointLight(0xFF7B93, TIME_PRESETS.day.lampInt * 0.9, 5, 1.8);
+      heartPt.position.set(0, 0.75, 0.3);
+      heartGroup.add(heartPt);
+      lampLights.push(heartPt);
+      heartGroup.position.set(-7.2, -0.06, 10.4);
+      heartGroup.rotation.y = 0.52;
+      loveRiverGroup.add(heartGroup);
+
+      // 4. Landmark Arched Kaohsiung Bridge over Love River (高雄橋／五福橋跨河雙拱橋)
+      const bridgeGroup = new THREE.Group();
+      const deck = createRoundedBox(3.4, 0.18, 0.92, 0.06, clayMat(0xF2E5D2));
+      deck.position.y = 0.58;
+      bridgeGroup.add(deck);
+      [-0.42, 0.42].forEach((bz) => {
+        const arch = new THREE.Mesh(new THREE.TorusGeometry(1.38, 0.10, 10, 26, Math.PI), clayMat(0xFFF8EE));
+        arch.position.set(0, 0.58, bz);
+        arch.scale.set(1, 0.68, 1);
+        arch.castShadow = true;
+        bridgeGroup.add(arch);
+        // Glowing golden bridge string lights
+        for (let k = 1; k <= 5; k++) {
+          const ang = (k / 6) * Math.PI;
+          const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), makeLampGlow(0xFFE094));
+          bulb.position.set(Math.cos(ang) * 1.38, 0.58 + Math.sin(ang) * 1.38 * 0.68, bz);
+          bridgeGroup.add(bulb);
+        }
+      });
+      [-1.55, 1.55].forEach((px) => {
+        const pier = createRoundedBox(0.38, 1.05, 1.0, 0.06, clayMat(0xD8C5AE));
+        pier.position.set(px, 0.06, 0);
+        bridgeGroup.add(pier);
+      });
+      const brPt = new THREE.PointLight(0xFFC266, TIME_PRESETS.day.lampInt, 7, 1.7);
+      brPt.position.set(0, 1.35, 0);
+      bridgeGroup.add(brPt);
+      lampLights.push(brPt);
+      bridgeGroup.position.set(-10.5, -0.45, 5.2);
+      bridgeGroup.rotation.y = 0.46;
+      loveRiverGroup.add(bridgeGroup);
+
+      // 5. Miniature Kaohsiung 85 Sky Tower across the Southern Bay (高雄 85 大樓遠景彩蛋)
+      const sky85Group = new THREE.Group();
+      const headland = new THREE.Mesh(new THREE.CylinderGeometry(1.45, 1.7, 0.45, 8), clayMat(0xD7C8B4));
+      headland.position.y = -0.25;
+      headland.receiveShadow = true;
+      sky85Group.add(headland);
+      const tMat = clayMat(0xB8CFE0, { roughness: 0.5 });
+      const tGlass = makeLampGlow(0x9CE4FF);
+      // Iconic twin shoulders + central arch gap + spire of Kaohsiung 85 Sky Tower!
+      [-0.36, 0.36].forEach((lx) => {
+        const leg = createRoundedBox(0.42, 1.45, 0.46, 0.04, tMat);
+        leg.position.set(lx, 0, 0);
+        sky85Group.add(leg);
+      });
+      const upper = createRoundedBox(0.76, 1.65, 0.48, 0.05, tMat);
+      upper.position.set(0, 1.35, 0);
+      sky85Group.add(upper);
+      const crown85 = createRoundedBox(0.48, 0.42, 0.38, 0.04, tMat);
+      crown85.position.set(0, 2.95, 0);
+      sky85Group.add(crown85);
+      const winBand = createRoundedBox(0.62, 1.35, 0.50, 0.02, tGlass);
+      winBand.position.set(0, 1.48, 0);
+      sky85Group.add(winBand);
+      const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.04, 0.72, 8), clayMat(0xFFF6EB));
+      spire.position.set(0, 3.65, 0);
+      sky85Group.add(spire);
+      const beacon85 = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), makeLampGlow(0xFF7B7B));
+      beacon85.position.set(0, 4.02, 0);
+      sky85Group.add(beacon85);
+      sky85Group.position.set(8.6, 0.0, 9.6);
+      sky85Group.rotation.y = -0.35;
+      loveRiverGroup.add(sky85Group);
+
+      // 6. Two Animated Clay Love Boats gliding continuously along Love River (雙艘遊河愛之船)
+      const loveBoats = [];
+      for (let b = 0; b < 2; b++) {
+        const lb = new THREE.Group();
+        const hull = createRoundedBox(0.72, 0.16, 0.32, 0.10, clayMat(0xFFFDF8));
+        lb.add(hull);
+        const stripe = createRoundedBox(0.66, 0.05, 0.34, 0.02, clayMat(b === 0 ? 0xE86A7A : 0x5299C9));
+        stripe.position.y = 0.09;
+        lb.add(stripe);
+        const canopy = createRoundedBox(0.46, 0.06, 0.28, 0.03, clayMat(0x3E6B89));
+        canopy.position.set(-0.03, 0.27, 0);
+        lb.add(canopy);
+        const cabinGlow = createRoundedBox(0.38, 0.11, 0.22, 0.03, makeLampGlow(0xFFE6A3));
+        cabinGlow.position.set(-0.03, 0.15, 0);
+        lb.add(cabinGlow);
+        lb.userData = { offset: b * 0.5, dir: b === 0 ? 1 : -1 };
+        loveRiverGroup.add(lb);
+        loveBoats.push(lb);
+      }
 
       // ==================== BUILD 12 HEX ISLANDS & CUSTOM 3D CLAY MODELS ====================
       const islandMeshes = []; // clickable hit targets
@@ -4925,6 +5590,196 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
             g.add(badge);
             break;
           }
+
+          // ===== 6 REAL BARS WITHIN 2KM OF HUSH.DRINKER =====
+          case 'bar-justin': {
+            // Just In 入吧 (五福四路 84 號): French pastry vitrine + secret Speakeasy golden keyhole arch + macaron cake
+            const base = createRoundedBox(1.56, 0.10, 1.18, 0.10, clayMat(0xF5E6D8));
+            g.add(base);
+            // Secret Speakeasy dark navy-plum doorway wall
+            const wall = createRoundedBox(1.26, 1.02, 0.22, 0.06, clayMat(0x3D314A));
+            wall.position.set(0, 0.08, -0.35);
+            g.add(wall);
+            const door = createRoundedBox(0.46, 0.78, 0.25, 0.05, clayMat(0x8E5640));
+            door.position.set(0, 0.08, -0.34);
+            g.add(door);
+            const keyhole = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), makeLampGlow(0xFFD875));
+            keyhole.position.set(0.14, 0.48, -0.20);
+            g.add(keyhole);
+            // French dessert macaron tower on front counter!
+            const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.26, 0.14, 16), clayMat(0xFFF7EB));
+            stand.position.set(-0.36, 0.16, 0.32);
+            g.add(stand);
+            [0xF2A6B8, 0xF7DF9C, 0xA8D5BA].forEach((mc, i) => {
+              const mac = new THREE.Mesh(new THREE.CylinderGeometry(0.18 - i * 0.03, 0.18 - i * 0.03, 0.09, 14), clayMat(mc));
+              mac.position.set(-0.36, 0.27 + i * 0.095, 0.32);
+              mac.castShadow = true;
+              g.add(mac);
+            });
+            // Glowing brass table lamp + cocktail coupe
+            const coupe = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.04, 0.28, 12), clayMat(0xE882A0, { roughness: 0.3 }));
+            coupe.position.set(0.42, 0.24, 0.34);
+            coupe.castShadow = true;
+            g.add(coupe);
+            const signGlow = createRoundedBox(0.76, 0.16, 0.06, 0.03, makeLampGlow(0xFFCB88));
+            signGlow.position.set(0, 1.12, -0.32);
+            g.add(signGlow);
+            break;
+          }
+
+          case 'bar-focus': {
+            // 藍世界啤酒屋 Focus PUB (五福四路 88 號): 30-yr retro blue-wood saloon + giant foamy beer mug + vintage neon
+            const saloon = createRoundedBox(1.42, 0.88, 0.72, 0.08, clayMat(0x3D6288));
+            saloon.position.set(0, 0.04, -0.26);
+            g.add(saloon);
+            const roof = createRoundedBox(1.56, 0.14, 0.88, 0.05, clayMat(0x8C5338));
+            roof.position.set(0, 0.90, -0.26);
+            g.add(roof);
+            const neon = createRoundedBox(0.96, 0.18, 0.08, 0.04, makeLampGlow(0x7CE0FF));
+            neon.position.set(0, 1.06, -0.18);
+            g.add(neon);
+            // Giant foamy golden beer stein in front!
+            const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.22, 0.56, 16), clayMat(0xF0AD3C, { roughness: 0.32 }));
+            mug.position.set(0.36, 0.30, 0.44);
+            mug.castShadow = true;
+            g.add(mug);
+            const foam = new THREE.Mesh(new THREE.SphereGeometry(0.25, 12, 10), clayMat(0xFFFDF8));
+            foam.scale.set(1, 0.55, 1);
+            foam.position.set(0.36, 0.60, 0.44);
+            g.add(foam);
+            const mH = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.036, 8, 14), clayMat(0xFFF5E0));
+            mH.position.set(0.58, 0.32, 0.44);
+            g.add(mH);
+            // Retro supper dumpling bowl on left
+            const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.14, 0.16, 14), clayMat(0xE86A4A));
+            bowl.position.set(-0.42, 0.10, 0.46);
+            bowl.castShadow = true;
+            g.add(bowl);
+            break;
+          }
+
+          case 'bar-nautilus': {
+            // 鸚鵡螺餐酒館 Nautilus (五福四路 117 號): Steampunk submarine hull + brass portholes + periscope + craft beer tap
+            const sub = createCapsule(0.34, 1.48, clayMat(0x526B7A));
+            sub.rotation.z = Math.PI / 2;
+            sub.position.set(0, 0.38, -0.05);
+            g.add(sub);
+            // Brass conning tower & periscope
+            const tower = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.25, 0.44, 14), clayMat(0xC98D42));
+            tower.position.set(-0.08, 0.80, -0.05);
+            tower.castShadow = true;
+            g.add(tower);
+            const peri = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.38, 8), clayMat(0xE2B25C));
+            peri.position.set(-0.08, 1.16, -0.05);
+            g.add(peri);
+            const periEye = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), makeLampGlow(0xFFE08C));
+            periEye.position.set(0.02, 1.32, -0.05);
+            g.add(periEye);
+            // Glowing brass portholes
+            [-0.36, 0, 0.36].forEach((px) => {
+              const port = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.08, 14), makeLampGlow(0xFFD57A));
+              port.rotation.x = Math.PI / 2;
+              port.position.set(px, 0.38, 0.32);
+              g.add(port);
+            });
+            // Spinning rear brass propeller
+            const prop = new THREE.Group();
+            prop.position.set(-0.78, 0.38, -0.05);
+            [0, Math.PI / 2].forEach((a) => {
+              const blade = createRoundedBox(0.04, 0.42, 0.12, 0.02, clayMat(0xD99B44));
+              blade.rotation.x = a;
+              prop.add(blade);
+            });
+            g.add(prop);
+            animatedProps.push({ obj: prop, type: 'spinY', speed: 2.2 });
+            break;
+          }
+
+          case 'bar-lilgaz': {
+            // LIL GAZ (五福三路 50 號 B1): Retro red Speakeasy phone booth + underground B1 stairs + glowing amber sign
+            const steps = [0.46, 0.32, 0.18];
+            steps.forEach((sh, i) => {
+              const stp = createRoundedBox(0.84, sh, 0.26, 0.03, clayMat(0x6C6460));
+              stp.position.set(0.32, 0, -0.35 + i * 0.26);
+              g.add(stp);
+            });
+            // Iconic red Speakeasy phone booth (homage to BAR GAZ lineage!)
+            const booth = createRoundedBox(0.56, 1.12, 0.56, 0.06, clayMat(0xC9443A));
+            booth.position.set(-0.38, 0.04, -0.06);
+            g.add(booth);
+            const boothGlow = createRoundedBox(0.42, 0.62, 0.60, 0.03, makeLampGlow(0xFFDA8A));
+            boothGlow.position.set(-0.38, 0.42, -0.06);
+            g.add(boothGlow);
+            const boothRoof = new THREE.Mesh(new THREE.ConeGeometry(0.40, 0.16, 4), clayMat(0xA6342C));
+            boothRoof.rotation.y = Math.PI / 4;
+            boothRoof.position.set(-0.38, 1.24, -0.06);
+            g.add(boothRoof);
+            const b1Sign = createRoundedBox(0.68, 0.22, 0.08, 0.04, makeLampGlow(0xFFB366));
+            b1Sign.position.set(0.36, 0.78, -0.35);
+            g.add(b1Sign);
+            break;
+          }
+
+          case 'bar-thanga': {
+            // 窗吧 Thang-á-bar (中華四路 300 號): Iconic 1960s Taiwanese iron window-grille facade (老窗花) + warm shutters
+            const house = createRoundedBox(1.36, 0.96, 0.68, 0.07, clayMat(0xD8C7B2));
+            house.position.set(0, 0.04, -0.18);
+            g.add(house);
+            // Warm glowing interior window behind vintage turquoise iron grille!
+            const winGlow = createRoundedBox(0.86, 0.56, 0.06, 0.02, makeLampGlow(0xFFD98E));
+            winGlow.position.set(0, 0.30, 0.17);
+            g.add(winGlow);
+            const grilleMat = clayMat(0x4E8E82);
+            [-0.26, 0, 0.26].forEach((gx) => {
+              const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.58, 8), grilleMat);
+              bar.position.set(gx, 0.58, 0.21);
+              g.add(bar);
+            });
+            const flowerRing = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.022, 8, 16), grilleMat);
+            flowerRing.position.set(0, 0.58, 0.21);
+            g.add(flowerRing);
+            // Retro wooden shutters
+            [-0.56, 0.56].forEach((sx) => {
+              const sh = createRoundedBox(0.24, 0.60, 0.08, 0.02, clayMat(0x8C583A));
+              sh.position.set(sx, 0.28, 0.20);
+              g.add(sh);
+            });
+            addClayTree(g, 0.72, 0, 0.42, 0.72, 0x7BA66A);
+            break;
+          }
+
+          case 'bar-voiceover': {
+            // 無聲的所在 Voice-over (中華三路 158 號): Vintage cinema film projector with dual spinning reels + vinyl deck
+            const base = createRoundedBox(1.26, 0.34, 0.88, 0.09, clayMat(0x7A543E));
+            base.position.set(0, 0.04, 0);
+            g.add(base);
+            // Vintage cinema projector body
+            const projBody = createRoundedBox(0.74, 0.36, 0.36, 0.06, clayMat(0x3B3432));
+            projBody.position.set(-0.08, 0.38, -0.04);
+            g.add(projBody);
+            // Glowing projector lens cone
+            const lens = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.07, 0.26, 14), makeLampGlow(0xFFE8A6));
+            lens.rotation.z = -Math.PI / 2;
+            lens.position.set(0.42, 0.56, -0.04);
+            g.add(lens);
+            // Dual spinning cinema film reels!
+            const reelMat = clayMat(0xD8A24A, { roughness: 0.4, metalness: 0.25 });
+            [[-0.32, 0.94], [0.12, 0.94]].forEach(([rx, ry]) => {
+              const reel = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.045, 10, 18), reelMat);
+              reel.position.set(rx, ry, -0.04);
+              reel.castShadow = true;
+              g.add(reel);
+              animatedProps.push({ obj: reel, type: 'spinY', speed: 1.4 });
+            });
+            // Tiny vinyl record on corner
+            const vinyl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.03, 18), clayMat(0x282422));
+            vinyl.position.set(-0.34, 0.40, 0.32);
+            g.add(vinyl);
+            const vCenter = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.04, 12), clayMat(0xD95B38));
+            vCenter.position.set(-0.34, 0.405, 0.32);
+            g.add(vCenter);
+            break;
+          }
         }
       }
 
@@ -5138,10 +5993,10 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
 
       // ==================== CUSTOM DAMPED ORBIT + FLY-TO CAMERA ====================
       const defaultCam = {
-        target: new THREE.Vector3(-0.35, 0.45, 0.35),
-        theta: 0.56,
-        phi: 0.92,
-        radius: 17.8
+        target: new THREE.Vector3(-0.6, 0.45, 1.35),
+        theta: 0.44,
+        phi: 0.94,
+        radius: 21.8
       };
 
       const camState = {
@@ -5157,9 +6012,9 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
 
       // Responsive initial zoom for narrower screens
       if (window.innerWidth < 768) {
-        defaultCam.radius = 23.5;
-        camState.radius = 23.5;
-        camState.goalRadius = 23.5;
+        defaultCam.radius = 28.5;
+        camState.radius = 28.5;
+        camState.goalRadius = 28.5;
       }
 
       function resetCamera() {
@@ -5252,7 +6107,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           const pts = Array.from(activeTouches.values());
           const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
           if (pinchStartDist > 0) {
-            camState.goalRadius = THREE.MathUtils.clamp(pinchStartRadius * (pinchStartDist / dist), 7.5, 32);
+            camState.goalRadius = THREE.MathUtils.clamp(pinchStartRadius * (pinchStartDist / dist), 7.5, 40);
           }
           return;
         }
@@ -5273,8 +6128,8 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
             const right = new THREE.Vector3(Math.cos(camState.theta), 0, -Math.sin(camState.theta));
             camState.goalTarget.addScaledVector(right, -dx * panSpeed);
             camState.goalTarget.addScaledVector(forward, dy * panSpeed);
-            camState.goalTarget.x = THREE.MathUtils.clamp(camState.goalTarget.x, -9, 9);
-            camState.goalTarget.z = THREE.MathUtils.clamp(camState.goalTarget.z, -9, 9);
+            camState.goalTarget.x = THREE.MathUtils.clamp(camState.goalTarget.x, -14, 14);
+            camState.goalTarget.z = THREE.MathUtils.clamp(camState.goalTarget.z, -12, 14);
           }
         } else if (e.target === renderer.domElement) {
           const hit = hitTestIsland(e.clientX, e.clientY);
@@ -5303,7 +6158,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       container.addEventListener('wheel', (e) => {
         e.preventDefault();
         const factor = e.deltaY > 0 ? 1.08 : 0.92;
-        camState.goalRadius = THREE.MathUtils.clamp(camState.goalRadius * factor, 7.5, 32);
+        camState.goalRadius = THREE.MathUtils.clamp(camState.goalRadius * factor, 7.5, 40);
       }, { passive: false });
 
       // ==================== UI STATE & DRAWER ====================
@@ -7343,6 +8198,18 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         boats.forEach((b) => {
           b.position.y = -0.54 + Math.sin(t * 1.6 + b.userData.phase) * 0.04;
           b.rotation.z = Math.sin(t * 1.3 + b.userData.phase) * 0.06;
+        });
+
+        // Animate Love Boats cruising smoothly along Love River!
+        loveBoats.forEach((lb) => {
+          const rawU = (t * 0.045 + lb.userData.offset) % 1;
+          const u = lb.userData.dir > 0 ? rawU : (1 - rawU);
+          const pos = loveRiverCurve.getPointAt(u);
+          const nextU = Math.min(0.999, Math.max(0.001, u + lb.userData.dir * 0.01));
+          const ahead = loveRiverCurve.getPointAt(nextU);
+          lb.position.set(pos.x, -0.44 + Math.sin(t * 2.2 + lb.userData.offset * 6) * 0.03, pos.z);
+          lb.lookAt(ahead.x, lb.position.y, ahead.z);
+          lb.rotateY(Math.PI / 2);
         });
 
         // 5. Island subtle bob + hover/selection lift + project HTML labels
