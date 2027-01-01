@@ -7,7 +7,7 @@
   <meta name="description" content="仿效 HEART 政策島打造的 3D 溫暖黏土微縮模型城市：探索高雄鹽埕 Hush.Drinker 小聲點酒館的 12 座六角形特色小島與 16 條微醺協作線。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+KR:wght@400;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --cream: #FFFBF4;
@@ -39,7 +39,7 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Noto Sans TC', 'Noto Sans JP', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink);
       background: #F4EAD8;
       user-select: none;
@@ -907,7 +907,16 @@
       opacity: 0;
     }
 
+    .lang-pill .btn-pill {
+      padding: 6px 9px;
+      font-size: 11.5px;
+    }
+
     @media (max-width: 768px) {
+      .lang-pill .btn-pill {
+        padding: 5px 8px;
+        font-size: 11px;
+      }
       .brand-card {
         padding: 9px 12px;
         max-width: calc(100vw - 32px);
@@ -956,17 +965,17 @@
 <body>
   <div id="loader">
     <div class="loader-clay">🍸</div>
-    <div style="font-weight:900;font-size:16px;letter-spacing:0.04em;">正在捏製 HUSH 鹽埕微醺島…</div>
-    <div style="font-size:12px;color:#766458;">12 座六角黏土小島 × 16 條微醺協作線</div>
+    <div id="loader-title" style="font-weight:900;font-size:16px;letter-spacing:0.04em;" data-i18n="loaderTitle">正在捏製 HUSH 鹽埕微醺島…</div>
+    <div id="loader-sub" style="font-size:12px;color:#766458;" data-i18n="loaderSub">12 座六角黏土小島 × 16 條微醺協作線</div>
   </div>
 
   <div id="canvas-container"></div>
   <div class="vignette"></div>
   <div id="labels-layer">
-    <div id="mascot-bubble">乾杯！點任意六角島探索小聲點 🍸</div>
+    <div id="mascot-bubble" data-i18n="initialBubble">乾杯！點任意六角島探索小聲點 🍸</div>
   </div>
 
-  <div class="hint-toast" id="hint-toast">拖曳旋轉視角・滾輪縮放・點擊六角小島查看細項與協作線</div>
+  <div class="hint-toast" id="hint-toast" data-i18n="hintToast">拖曳旋轉視角・滾輪縮放・點擊六角小島查看細項與協作線</div>
 
   <!-- Top HUD -->
   <header class="hud-top">
@@ -974,29 +983,36 @@
       <div class="brand-emblem">🥃</div>
       <div class="brand-text">
         <h1>
-          HUSH 微醺島
-          <span class="brand-tag">小聲點酒館・鹽埕</span>
+          <span data-i18n="brandTitle">HUSH 微醺島</span>
+          <span class="brand-tag" data-i18n="brandTag">小聲點酒館・鹽埕</span>
         </h1>
-        <p>高雄五福四路 11 號｜12 座六角黏土小島 × 16 條微醺協作線</p>
+        <p data-i18n="brandDesc">高雄五福四路 11 號｜12 座六角黏土小島 × 16 條微醺協作線</p>
       </div>
     </div>
 
     <div class="top-controls">
-      <div class="pill-group" role="group" aria-label="光影時段切換">
-        <button class="btn-pill active" data-time="day" title="暖陽微縮模型光">☀️ 暖陽</button>
-        <button class="btn-pill" data-time="dusk" title="愛河黃昏夕照">🌇 黃昏</button>
-        <button class="btn-pill" data-time="night" title="19:00 深夜微醺點燈">🌙 深夜</button>
+      <div class="pill-group lang-pill" role="group" aria-label="Language Switcher">
+        <button class="btn-pill active" data-lang="zh-TW" title="繁體中文">繁中</button>
+        <button class="btn-pill" data-lang="en" title="English">EN</button>
+        <button class="btn-pill" data-lang="ja" title="日本語">日本語</button>
+        <button class="btn-pill" data-lang="ko" title="한국어">한국어</button>
       </div>
 
-      <button class="btn-pill btn-standalone" id="btn-lines" title="顯示或隱藏所有協作線 (L)">
+      <div class="pill-group" role="group" aria-label="光影時段切換">
+        <button class="btn-pill active" data-time="day" data-i18n="timeDay" data-i18n-title="timeDayTitle" title="暖陽微縮模型光">☀️ 暖陽</button>
+        <button class="btn-pill" data-time="dusk" data-i18n="timeDusk" data-i18n-title="timeDuskTitle" title="愛河黃昏夕照">🌇 黃昏</button>
+        <button class="btn-pill" data-time="night" data-i18n="timeNight" data-i18n-title="timeNightTitle" title="19:00 深夜微醺點燈">🌙 深夜</button>
+      </div>
+
+      <button class="btn-pill btn-standalone" id="btn-lines" data-i18n="btnLines" data-i18n-title="btnLinesTitle" title="顯示或隱藏所有協作線 (L)">
         ✨ 全部協作線
       </button>
 
-      <button class="btn-pill btn-standalone" id="btn-tour" title="自動環島導覽模式">
+      <button class="btn-pill btn-standalone" id="btn-tour" data-i18n-title="btnTourTitle" title="自動環島導覽模式">
         🧭 巡禮導覽
       </button>
 
-      <button class="btn-pill btn-standalone" id="btn-matcher" title="體驗小聲點無酒單客製調酒">
+      <button class="btn-pill btn-standalone" id="btn-matcher" data-i18n="btnMatcher" data-i18n-title="btnMatcherTitle" title="體驗小聲點無酒單客製調酒">
         🍸 3秒客製特調
       </button>
     </div>
@@ -1006,32 +1022,32 @@
   <footer class="hud-bottom">
     <div class="filter-dock">
       <div class="stats-strip">
-        <span>🏝️ <strong>12</strong> 座黏土六角島</span>
-        <span>📋 <strong>48</strong> 項酒館亮點</span>
-        <span>🔗 <strong>16</strong> 條微醺協作線</span>
-        <span>📍 高雄鹽埕・五福四路 11 號</span>
+        <span data-i18n-html="statIslands">🏝️ <strong>12</strong> 座黏土六角島</span>
+        <span data-i18n-html="statHighlights">📋 <strong>48</strong> 項酒館亮點</span>
+        <span data-i18n-html="statCollabs">🔗 <strong>16</strong> 條微醺協作線</span>
+        <span data-i18n="statLocation">📍 高雄鹽埕・五福四路 11 號</span>
       </div>
 
       <div class="pillar-bar" id="pillar-bar" role="tablist">
-        <button class="pillar-chip active" data-pillar="all">全部島嶼</button>
+        <button class="pillar-chip active" data-pillar="all" data-i18n="pillarAll">全部島嶼</button>
         <button class="pillar-chip" data-pillar="H1">
-          <span class="pillar-letter" style="background:#D96B38;">H</span>職人客製
+          <span class="pillar-letter" style="background:#D96B38;">H</span><span data-i18n="pillarH1">職人客製</span>
         </button>
         <button class="pillar-chip" data-pillar="U">
-          <span class="pillar-letter" style="background:#7FA692;">U</span>舒心場域
+          <span class="pillar-letter" style="background:#7FA692;">U</span><span data-i18n="pillarU">舒心場域</span>
         </button>
         <button class="pillar-chip" data-pillar="S">
-          <span class="pillar-letter" style="background:#D99B38;">S</span>共食共感
+          <span class="pillar-letter" style="background:#D99B38;">S</span><span data-i18n="pillarS">共食共感</span>
         </button>
         <button class="pillar-chip" data-pillar="H2">
-          <span class="pillar-letter" style="background:#4E89AE;">H</span>港都鹽埕
+          <span class="pillar-letter" style="background:#4E89AE;">H</span><span data-i18n="pillarH2">港都鹽埕</span>
         </button>
       </div>
     </div>
 
     <div class="camera-tools">
-      <button class="icon-btn" id="btn-info" title="酒館資訊與地圖">📍</button>
-      <button class="icon-btn" id="btn-reset" title="重設視角 (R)">↺</button>
+      <button class="icon-btn" id="btn-info" data-i18n-title="btnInfoTitle" title="酒館資訊與地圖">📍</button>
+      <button class="icon-btn" id="btn-reset" data-i18n-title="btnResetTitle" title="重設視角 (R)">↺</button>
     </div>
   </footer>
 
@@ -1055,18 +1071,18 @@
       <blockquote class="drawer-quote" id="drawer-quote"></blockquote>
 
       <div class="section-heading">
-        <span>島嶼亮點細項</span>
+        <span data-i18n="drawerHighlightsHeading">島嶼亮點細項</span>
         <span id="drawer-count">4 項</span>
       </div>
       <div class="policy-list" id="drawer-policies"></div>
 
       <div class="section-heading">
-        <span>微醺協作線</span>
+        <span data-i18n="drawerCollabsHeading">微醺協作線</span>
         <span id="drawer-collab-count">3 條串聯</span>
       </div>
       <div class="collab-list" id="drawer-collabs"></div>
 
-      <div class="store-card">
+      <div class="store-card" data-i18n-html="storeCardHtml">
         <strong>Hush.Drinker 小聲點酒館</strong><br />
         地址：高雄市鹽埕區五福四路 11 號｜電話：07-561-7808<br />
         營業：日～四 19:00–02:00｜五、六 19:00–03:00（週三公休）<br />
@@ -1075,9 +1091,9 @@
     </div>
 
     <div class="drawer-footer">
-      <button class="nav-island-btn" id="btn-prev-island">← 上一座島</button>
+      <button class="nav-island-btn" id="btn-prev-island" data-i18n="prevIsland">← 上一座島</button>
       <span id="drawer-index" style="font-family:'Fredoka',sans-serif;font-size:12px;color:var(--ink-muted);font-weight:700;">01 / 12</span>
-      <button class="nav-island-btn" id="btn-next-island">下一座島 →</button>
+      <button class="nav-island-btn" id="btn-next-island" data-i18n="nextIsland">下一座島 →</button>
     </div>
   </aside>
 
@@ -1085,33 +1101,33 @@
   <div class="modal-backdrop" id="matcher-modal">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <h2>🍸 3 秒無酒單客製特調</h2>
+        <h2 data-i18n="matcherTitle">🍸 3 秒無酒單客製特調</h2>
         <button class="drawer-close" id="matcher-close">✕</button>
       </div>
-      <p class="modal-sub">模擬坐上小聲點吧台！挑出你今晚的心情、風味與帶來的外食，調酒師馬上開出專屬處方。</p>
+      <p class="modal-sub" data-i18n="matcherSub">模擬坐上小聲點吧台！挑出你今晚的心情、風味與帶來的外食，調酒師馬上開出專屬處方。</p>
 
-      <div class="choice-label">1. 今晚想要什麼酒精感？</div>
+      <div class="choice-label" data-i18n="matcherQ1">1. 今晚想要什麼酒精感？</div>
       <div class="choice-grid" data-group="strength">
-        <button class="choice-chip selected" data-val="light">微醺順口</button>
-        <button class="choice-chip" data-val="medium">剛剛好有感</button>
-        <button class="choice-chip" data-val="strong">酒感厚實</button>
-        <button class="choice-chip" data-val="zero">無酒精特調</button>
+        <button class="choice-chip selected" data-val="light" data-i18n="strLight">微醺順口</button>
+        <button class="choice-chip" data-val="medium" data-i18n="strMedium">剛剛好有感</button>
+        <button class="choice-chip" data-val="strong" data-i18n="strStrong">酒感厚實</button>
+        <button class="choice-chip" data-val="zero" data-i18n="strZero">無酒精特調</button>
       </div>
 
-      <div class="choice-label">2. 偏好的風味主調？</div>
+      <div class="choice-label" data-i18n="matcherQ2">2. 偏好的風味主調？</div>
       <div class="choice-grid" data-group="flavor">
-        <button class="choice-chip selected" data-val="tea">台灣茶韻</button>
-        <button class="choice-chip" data-val="fruit">鮮果酸甜</button>
-        <button class="choice-chip" data-val="floral">花草清香</button>
-        <button class="choice-chip" data-val="woody">煙燻木質</button>
+        <button class="choice-chip selected" data-val="tea" data-i18n="flvTea">台灣茶韻</button>
+        <button class="choice-chip" data-val="fruit" data-i18n="flvFruit">鮮果酸甜</button>
+        <button class="choice-chip" data-val="floral" data-i18n="flvFloral">花草清香</button>
+        <button class="choice-chip" data-val="woody" data-i18n="flvWoody">煙燻木質</button>
       </div>
 
-      <div class="choice-label">3. 你帶了什麼鹽埕外食？</div>
+      <div class="choice-label" data-i18n="matcherQ3">3. 你帶了什麼鹽埕外食？</div>
       <div class="choice-grid" data-group="snack">
-        <button class="choice-chip selected" data-val="fried">鹽酥雞 / 炸物</button>
-        <button class="choice-chip" data-val="luwei">鹽埕滷味 / 鴨肉</button>
-        <button class="choice-chip" data-val="sweet">宵夜甜點 / 輕食</button>
-        <button class="choice-chip" data-val="none">純聊天小酌</button>
+        <button class="choice-chip selected" data-val="fried" data-i18n="snkFried">鹽酥雞 / 炸物</button>
+        <button class="choice-chip" data-val="luwei" data-i18n="snkLuwei">鹽埕滷味 / 鴨肉</button>
+        <button class="choice-chip" data-val="sweet" data-i18n="snkSweet">宵夜甜點 / 輕食</button>
+        <button class="choice-chip" data-val="none" data-i18n="snkNone">純聊天小酌</button>
       </div>
 
       <div class="recipe-result" id="recipe-result">
@@ -1120,7 +1136,7 @@
       </div>
 
       <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
-        <button class="nav-island-btn" id="btn-fly-recipe" style="background:var(--terracotta);color:#FFFBF4;border-color:var(--terracotta);">
+        <button class="nav-island-btn" id="btn-fly-recipe" data-i18n="flyRecipe" style="background:var(--terracotta);color:#FFFBF4;border-color:var(--terracotta);">
           飛往推薦島嶼查看 ↗
         </button>
       </div>
@@ -1131,11 +1147,11 @@
   <div class="modal-backdrop" id="info-modal">
     <div class="modal-card">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <h2>📍 關於 HUSH 微醺島</h2>
+        <h2 data-i18n="infoTitle">📍 關於 HUSH 微醺島</h2>
         <button class="drawer-close" id="info-close">✕</button>
       </div>
-      <p class="modal-sub">致敬「HEART 政策島」六角微縮概念，把高雄鹽埕最溫暖的深夜無酒單酒吧化為一座可探索的黏土模型島嶼。</p>
-      <div class="store-card" style="margin-top:0;">
+      <p class="modal-sub" data-i18n="infoSub">致敬「HEART 政策島」六角微縮概念，把高雄鹽埕最溫暖的深夜無酒單酒吧化為一座可探索的黏土模型島嶼。</p>
+      <div class="store-card" style="margin-top:0;" data-i18n-html="infoStoreHtml">
         <strong>🏠 店名</strong>：Hush.Drinker 小聲點酒館<br />
         <strong>📍 地址</strong>：高雄市鹽埕區五福四路 11 號（近愛河、高流、捷運鹽埕埔站）<br />
         <strong>📞 訂位電話</strong>：07-561-7808（座位精巧，假日建議先訂位）<br />
@@ -1143,7 +1159,7 @@
         <strong>🍗 特色政策</strong>：無固定酒單客製調酒・開放攜帶外食・全店禁菸溫馨氛圍<br />
         <a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ 開啟 Google Maps 導航</a>
       </div>
-      <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);line-height:1.6;">
+      <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);line-height:1.6;" data-i18n-html="shortcutsHtml">
         <strong>快捷鍵操作：</strong><br />
         <code>← / →</code> 切換島嶼・<code>L</code> 切換協作線・<code>R</code> 重設鏡頭・<code>Esc</code> 關閉視窗
       </div>
@@ -1437,6 +1453,854 @@
       { from: 'kpmc', to: 'center', label: '演唱會微醺續攤基地', desc: '高流聽完 Live 或逛完駁二，步行幾分鐘就能坐進小聲點，用一杯客製酒延續餘韻。' },
       { from: 'mrt-yancheng', to: 'center', label: '橘線出站直達微醺門扉', desc: '捷運鹽埕埔站輕鬆步行即達五福四路 11 號，無論平日小酌或週末聚會都零交通壓力。' }
     ];
+
+    // ==================== MULTI-LANGUAGE I18N (zh-TW / en / ja / ko) ====================
+    const I18N = {
+      'zh-TW': {
+        htmlLang: 'zh-Hant',
+        pageTitle: 'HUSH 微醺島｜Hush.Drinker 小聲點酒館・鹽埕 3D 黏土互動島',
+        ui: {
+          loaderTitle: '正在捏製 HUSH 鹽埕微醺島…',
+          loaderSub: '12 座六角黏土小島 × 16 條微醺協作線',
+          initialBubble: '乾杯！點任意六角島探索小聲點 🍸',
+          hintToast: '拖曳旋轉視角・滾輪縮放・點擊六角小島查看細項與協作線',
+          brandTitle: 'HUSH 微醺島',
+          brandTag: '小聲點酒館・鹽埕',
+          brandDesc: '高雄五福四路 11 號｜12 座六角黏土小島 × 16 條微醺協作線',
+          timeDay: '☀️ 暖陽',
+          timeDayTitle: '暖陽微縮模型光',
+          timeDusk: '🌇 黃昏',
+          timeDuskTitle: '愛河黃昏夕照',
+          timeNight: '🌙 深夜',
+          timeNightTitle: '19:00 深夜微醺點燈',
+          btnLines: '✨ 全部協作線',
+          btnLinesTitle: '顯示或隱藏所有協作線 (L)',
+          btnTour: '🧭 巡禮導覽',
+          btnTourStop: '⏸ 停止導覽',
+          btnTourTitle: '自動環島導覽模式',
+          btnMatcher: '🍸 3秒客製特調',
+          btnMatcherTitle: '體驗小聲點無酒單客製調酒',
+          statIslands: '🏝️ <strong>12</strong> 座黏土六角島',
+          statHighlights: '📋 <strong>48</strong> 項酒館亮點',
+          statCollabs: '🔗 <strong>16</strong> 條微醺協作線',
+          statLocation: '📍 高雄鹽埕・五福四路 11 號',
+          pillarAll: '全部島嶼',
+          pillarH1: '職人客製',
+          pillarU: '舒心場域',
+          pillarS: '共食共感',
+          pillarH2: '港都鹽埕',
+          btnInfoTitle: '酒館資訊與地圖',
+          btnResetTitle: '重設視角 (R)',
+          drawerIslandPrefix: '島嶼 #',
+          drawerHighlightsHeading: '島嶼亮點細項',
+          drawerItemsUnit: (n) => `${n} 項`,
+          drawerCollabsHeading: '微醺協作線',
+          drawerLinksUnit: (n) => `${n} 條串聯`,
+          prevIsland: '← 上一座島',
+          nextIsland: '下一座島 →',
+          storeCardHtml: '<strong>Hush.Drinker 小聲點酒館</strong><br />地址：高雄市鹽埕區五福四路 11 號｜電話：07-561-7808<br />營業：日～四 19:00–02:00｜五、六 19:00–03:00（週三公休）<br /><a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ 在 Google Maps 開啟鹽埕酒館位置</a>',
+          matcherTitle: '🍸 3 秒無酒單客製特調',
+          matcherSub: '模擬坐上小聲點吧台！挑出你今晚的心情、風味與帶來的外食，調酒師馬上開出專屬處方。',
+          matcherQ1: '1. 今晚想要什麼酒精感？',
+          strLight: '微醺順口',
+          strMedium: '剛剛好有感',
+          strStrong: '酒感厚實',
+          strZero: '無酒精特調',
+          matcherQ2: '2. 偏好的風味主調？',
+          flvTea: '台灣茶韻',
+          flvFruit: '鮮果酸甜',
+          flvFloral: '花草清香',
+          flvWoody: '煙燻木質',
+          matcherQ3: '3. 你帶了什麼鹽埕外食？',
+          snkFried: '鹽酥雞 / 炸物',
+          snkLuwei: '鹽埕滷味 / 鴨肉',
+          snkSweet: '宵夜甜點 / 輕食',
+          snkNone: '純聊天小酌',
+          flyRecipe: '飛往推薦島嶼查看 ↗',
+          infoTitle: '📍 關於 HUSH 微醺島',
+          infoSub: '致敬「HEART 政策島」六角微縮概念，把高雄鹽埕最溫暖的深夜無酒單酒吧化為一座可探索的黏土模型島嶼。',
+          infoStoreHtml: '<strong>🏠 店名</strong>：Hush.Drinker 小聲點酒館<br /><strong>📍 地址</strong>：高雄市鹽埕區五福四路 11 號（近愛河、高流、捷運鹽埕埔站）<br /><strong>📞 訂位電話</strong>：07-561-7808（座位精巧，假日建議先訂位）<br /><strong>🕰️ 營業時間</strong>：週日～四 19:00–02:00｜週五、六 19:00–03:00（週三公休）<br /><strong>🍗 特色政策</strong>：無固定酒單客製調酒・開放攜帶外食・全店禁菸溫馨氛圍<br /><a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ 開啟 Google Maps 導航</a>',
+          shortcutsHtml: '<strong>快捷鍵操作：</strong><br /><code>← / →</code> 切換島嶼・<code>L</code> 切換協作線・<code>R</code> 重設鏡頭・<code>Esc</code> 關閉視窗',
+          recipeLabels: { base: '推薦酒底：', vessel: '驚喜器皿：', pair: '餐酒亮點：' },
+          recipeData: {
+            vesselMap: { tea: '復古中式瓷壺＋小茶杯', fruit: '寬口冰鎮 Coupe 高腳杯', floral: '典雅波紋鬱金香玻璃杯', woody: '厚底手切老冰威士忌杯' },
+            baseMap: { light: '台灣高山烏龍浸漬琴酒（輕酒感）', medium: '花果調蘭姆酒與清香白葡萄利口酒', strong: '陳年波本威士忌與烘烤苦艾酒', zero: '冷萃金萱茶底與手工柑橘草本糖漿（0% 酒精）' },
+            namePrefix: { tea: '鹽埕茶韻・', fruit: '港都果香・', floral: '愛河晚風・', woody: '五福深夜・' },
+            nameSuffix: { light: '微醺青瓷壺', medium: '層次特調', strong: '慢酌重奏', zero: '零酒精微氣泡' },
+            snackPair: {
+              fried: '微酸果韻與茶單寧完美切開鹽酥雞油香，一口炸物一口特調超涮嘴！',
+              luwei: '清爽草本與回甘尾韻托出鹽埕滷味的香料層次，越喝越順口。',
+              sweet: '輕盈酸香平衡宵夜甜度，讓深夜味蕾收尾清爽無負擔。',
+              none: '細緻前中後調適合放慢步調，伴著暖黃燈光慢慢聊到凌晨。'
+            }
+          }
+        }
+      },
+      en: {
+        htmlLang: 'en',
+        pageTitle: 'HUSH Island | Hush.Drinker Kaohsiung 3D Clay Interactive Diorama',
+        ui: {
+          loaderTitle: 'Sculpting HUSH Yancheng Clay Island…',
+          loaderSub: '12 Hex Clay Islands × 16 Synergy Lines',
+          initialBubble: 'Cheers! Tap any hex island to explore Hush.Drinker 🍸',
+          hintToast: 'Drag to orbit · Scroll to zoom · Click any hex island to explore details & links',
+          brandTitle: 'HUSH Island',
+          brandTag: 'Hush.Drinker · Yancheng',
+          brandDesc: 'No. 11 Wufu 4th Rd, Kaohsiung | 12 Clay Hex Islands × 16 Synergy Lines',
+          timeDay: '☀️ Sunny',
+          timeDayTitle: 'Warm Clay Studio Daylight',
+          timeDusk: '🌇 Dusk',
+          timeDuskTitle: 'Love River Golden Sunset',
+          timeNight: '🌙 Night',
+          timeNightTitle: '19:00 Late-Night Bar Glow',
+          btnLines: '✨ All Synergy Lines',
+          btnLinesTitle: 'Toggle all 16 synergy arcs (L)',
+          btnTour: '🧭 Guided Tour',
+          btnTourStop: '⏸ Stop Tour',
+          btnTourTitle: 'Auto island-hopping tour',
+          btnMatcher: '🍸 3s Bespoke Drink',
+          btnMatcherTitle: 'Try Hush.Drinker no-menu bespoke cocktail matcher',
+          statIslands: '🏝️ <strong>12</strong> Clay Hex Islands',
+          statHighlights: '📋 <strong>48</strong> Bar Highlights',
+          statCollabs: '🔗 <strong>16</strong> Synergy Lines',
+          statLocation: '📍 No. 11 Wufu 4th Rd, Yancheng, Kaohsiung',
+          pillarAll: 'All Islands',
+          pillarH1: 'Handcraft',
+          pillarU: 'Unwind',
+          pillarS: 'Share Food',
+          pillarH2: 'Harbor',
+          btnInfoTitle: 'Bar Info & Map',
+          btnResetTitle: 'Reset Camera (R)',
+          drawerIslandPrefix: 'Island #',
+          drawerHighlightsHeading: 'Island Highlights',
+          drawerItemsUnit: (n) => `${n} items`,
+          drawerCollabsHeading: 'Synergy Lines',
+          drawerLinksUnit: (n) => `${n} links`,
+          prevIsland: '← Prev Island',
+          nextIsland: 'Next Island →',
+          storeCardHtml: '<strong>Hush.Drinker (小聲點酒館)</strong><br />Address: No. 11, Wufu 4th Rd, Yancheng Dist., Kaohsiung | Tel: 07-561-7808<br />Hours: Sun–Thu 19:00–02:00 | Fri–Sat 19:00–03:00 (Closed Wed)<br /><a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ Open location in Google Maps</a>',
+          matcherTitle: '🍸 3-Second Bespoke Cocktail',
+          matcherSub: 'Take a seat at Hush.Drinker! Pick your mood, flavor profile, and Yancheng snacks for a custom bartender prescription.',
+          matcherQ1: '1. Preferred strength tonight?',
+          strLight: 'Light & Easy',
+          strMedium: 'Balanced Kick',
+          strStrong: 'Spirit-Forward',
+          strZero: 'Zero-Proof Mocktail',
+          matcherQ2: '2. Favorite flavor note?',
+          flvTea: 'Taiwanese Tea',
+          flvFruit: 'Fresh Citrus & Fruit',
+          flvFloral: 'Botanical & Floral',
+          flvWoody: 'Smoky & Woody',
+          matcherQ3: '3. What snacks did you bring?',
+          snkFried: 'Taiwanese Fried Chicken',
+          snkLuwei: 'Yancheng Braised Snacks',
+          snkSweet: 'Late-Night Dessert',
+          snkNone: 'Just Drinks & Chat',
+          flyRecipe: 'Fly to Matching Island ↗',
+          infoTitle: '📍 About HUSH Island',
+          infoSub: 'Inspired by the hexagonal diorama concept, transforming Kaohsiung Yancheng’s beloved no-menu neighborhood bar into a playful 3D clay world.',
+          infoStoreHtml: '<strong>🏠 Bar</strong>: Hush.Drinker (小聲點酒館)<br /><strong>📍 Address</strong>: No. 11, Wufu 4th Rd, Yancheng Dist., Kaohsiung (near Love River, KPMC & MRT Yanchengpu)<br /><strong>📞 Reservation</strong>: 07-561-7808 (Cozy seating—reservations recommended on weekends)<br /><strong>🕰️ Hours</strong>: Sun–Thu 19:00–02:00 | Fri–Sat 19:00–03:00 (Closed Wed)<br /><strong>🍗 House Rules</strong>: Menu-free custom cocktails · Outside food welcome · 100% smoke-free indoor space<br /><a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ Navigate on Google Maps</a>',
+          shortcutsHtml: '<strong>Shortcuts:</strong><br /><code>← / →</code> Switch Islands · <code>L</code> Toggle Synergy Lines · <code>R</code> Reset Camera · <code>Esc</code> Close Panel',
+          recipeLabels: { base: 'Recommended Base: ', vessel: 'Surprise Vessel: ', pair: 'Pairing Note: ' },
+          recipeData: {
+            vesselMap: { tea: 'Vintage Chinese Ceramic Teapot & Cups', fruit: 'Chilled Wide-Rim Coupe Glass', floral: 'Ribbed Tulip Glass', woody: 'Heavy-Base Rocks Glass with Hand-Carved Ice' },
+            baseMap: { light: 'Taiwan High-Mountain Oolong-Infused Gin (Light ABV)', medium: 'Fruity White Rum & Muscat Liqueur Blend', strong: 'Aged Bourbon & Toasted Vermouth', zero: 'Cold-Brew Jin Xuan Tea & House Citrus Shrub (0% ABV)' },
+            namePrefix: { tea: 'Yancheng Tea ', fruit: 'Harbor Citrus ', floral: 'Love River Breeze ', woody: 'Wufu Midnight ' },
+            nameSuffix: { light: 'Celadon Teapot', medium: 'Layered Signature', strong: 'Slow-Sip Reserve', zero: 'Sparkling Mocktail' },
+            snackPair: {
+              fried: 'Bright citrus acidity and crisp tea tannins slice right through crispy fried chicken.',
+              luwei: 'Aromatic herbs and a clean finish elevate savory Yancheng braised spices effortlessly.',
+              sweet: 'Refreshing tartness balances late-night desserts for a light, uplifting finish.',
+              none: 'Multi-layered aromatics crafted for unhurried midnight conversations under warm amber lights.'
+            }
+          }
+        },
+        islands: {
+          center: {
+            title: 'Hush Core Bar',
+            subtitle: 'No. 11 Wufu 4th Rd · Heart of the Night',
+            quote: 'Push open the wooden door on Wufu 4th Road—no pretension, just warmth. Share your mood at the counter and let the bartender craft the exact temperature of your night.',
+            policies: [
+              { title: 'Front-Row Craft Shaking', desc: 'Watch bartenders shake, strain, and torch garnishes up close—every drink is a mini performance.' },
+              { title: 'Warm "Hush" Hospitality', desc: 'Intimate and relaxed rather than loud, welcoming both solo visitors and close friends.' },
+              { title: 'Approachable Custom Pricing', desc: 'Bespoke craft cocktails start around NT$250–$350, making artisanal drinks an effortless weeknight treat.' },
+              { title: 'Weekend Reservation Tip', desc: 'Intimate seating fills quickly on weekends—call 07-561-7808 ahead to reserve your spot.' }
+            ],
+            mascotLine: 'Welcome to No. 11 Wufu 4th Rd! Feeling citrusy, tea-forward, or spirit-rich tonight?'
+          },
+          bespoke: {
+            title: 'No-Menu Bespoke Island',
+            subtitle: 'Tailor-Made Flavor Conversations',
+            quote: 'No thick printed cocktail menu here—your palate and tonight’s mood are the only recipe book we need.',
+            policies: [
+              { title: '4-Step Flavor Consultation', desc: 'Chat with the bartender about base spirit, sweet-sour balance, tea/fruit notes, and preferred strength.' },
+              { title: 'Beginner-Friendly Guidance', desc: 'No cocktail jargon required—just say "like a summer harbor breeze" or "crisp and not bitter."' },
+              { title: 'Second-Round Progression', desc: 'Your next drink evolves from your feedback on the first, moving smoothly from light to deep.' },
+              { title: 'Timeless Classics Ready', desc: 'Craving a crisp Gin Tonic, Whiskey Sour, or craft beer? Always on hand alongside custom creations.' }
+            ],
+            mascotLine: 'No need to memorize drink names—just tell me your mood or favorite fruit! 🍸'
+          },
+          vessels: {
+            title: 'Whimsical Vessels Island',
+            subtitle: 'Chinese Teapots, Wine Jars & Surprises',
+            quote: 'Your cocktail might arrive not in a coupe, but in a vintage Chinese teapot, ceramic wine jar, or whimsical genie lamp!',
+            policies: [
+              { title: 'Teapots & Ceramic Jars', desc: 'Eastern tea-pouring ritual meets craft mixology, turning every pour into an unforgettable photo moment.' },
+              { title: 'Flavor-Matched Vessels', desc: 'Porcelain teapots for tea infusions and playful glassware for tropical pours extend each drink’s story.' },
+              { title: 'Interactive Table Sharing', desc: 'Teapot pours invite friends to serve one another and sample flavors together.' },
+              { title: 'Visual & Aromatic Delight', desc: 'Chilled mist, torched herbs, and dried citrus delight the eyes without sacrificing balanced flavor.' }
+            ],
+            mascotLine: 'Spoiler: this vintage teapot is filled with chilled craft tea-cocktail, not hot oolong! 🫖'
+          },
+          'tea-fruit': {
+            title: 'Tea & Fruit Lab Island',
+            subtitle: 'Seasonal Fruit × Taiwanese Tea × Herbs',
+            quote: 'Sun-ripened southern Taiwanese fruits and high-mountain tea leaves locked over crystal ice for smooth, layered sipping.',
+            policies: [
+              { title: 'Fresh Seasonal Fruits', desc: 'Locally sourced citrus, passionfruit, berries, and tropical fruits pressed fresh for vibrant acidity.' },
+              { title: 'Taiwanese Tea Infusions', desc: 'Oolong, Jin Xuan, Earl Grey, and Tieguanyin infusions add crisp tannic structure and a lingering sweet finish.' },
+              { title: 'Botanical & Herbal Lift', desc: 'Rosemary, fresh mint, elderflower, and osmanthus brighten every sip—especially loved by refreshing-style fans.' },
+              { title: 'Rotating Seasonal Palette', desc: 'Ingredients evolve with Kaohsiung’s harvest seasons so every return visit brings a fresh discovery.' }
+            ],
+            mascotLine: 'Fresh citrus meets high-mountain oolong—dangerously smooth and refreshing! 🍊'
+          },
+          byof: {
+            title: 'BYO Food Island',
+            subtitle: 'Bring Yancheng Night-Market Snacks Inside',
+            quote: 'We focus 100% on great drinks—so bring your favorite Taiwanese fried chicken, braised snacks, and local Yancheng treats right to the bar!',
+            policies: [
+              { title: 'Outside Food Warmly Welcome', desc: 'Pure-bar format with open food policy—choose any late-night bites you crave with full budget freedom.' },
+              { title: 'Plates & Utensils Provided', desc: 'Staff happily lend plates and help portion your snacks so sharing stays neat and effortless.' },
+              { title: 'Yancheng Street-Food Pairing', desc: 'Crispy fried chicken, smoky luwei, and local duck dishes pair magically with craft cocktails.' },
+              { title: 'Reverse Food-First Pairing', desc: 'Show the bartender what snacks you brought and get a custom palate-cleansing cocktail built around them!' }
+            ],
+            mascotLine: 'Brought spicy fried chicken? Let me shake a zesty citrus-tea cocktail to pair with it! 🍗'
+          },
+          delivery: {
+            title: 'Late-Night Delivery Island',
+            subtitle: 'Hungry Mid-Drink? We Got You Covered',
+            quote: 'Arrived empty-handed? Order delivery straight to the door or ask the bar team for hidden neighborhood supper gems.',
+            policies: [
+              { title: 'Seamless Delivery Drop-Off', desc: 'Order via delivery apps straight to No. 11 Wufu 4th Rd without interrupting the conversation.' },
+              { title: 'Hot Pizza & Platter Sharing', desc: 'Grab artisan pizza or crispy platters with friends to keep the midnight vibe going strong.' },
+              { title: 'Local Insider Supper Tips', desc: 'Ask the bartenders which authentic Yancheng eateries are still open late for hidden local favorites.' },
+              { title: 'Shared Space Etiquette', desc: 'Simple tidy-up cooperation keeps the cozy room fresh and welcoming for everyone all night.' }
+            ],
+            mascotLine: 'Delivery scooter inbound—hot snacks and chilled cocktails coming right up! 🛵'
+          },
+          'cozy-lounge': {
+            title: 'Cozy Lounge Island',
+            subtitle: 'Retro Industrial × Warm Living-Room Vibe',
+            quote: 'Soft amber lamps, warm wood textures, and low sofas feel like hanging out in a stylish friend’s midnight living room.',
+            policies: [
+              { title: 'Plush Sofas & Low Tables', desc: 'Beyond the bar counter, sink into cozy sofas and Japanese-style low tables made for deep talks and dates.' },
+              { title: 'Retro Wood Aesthetics', desc: 'Warm timber, vintage decor, and gentle indirect lighting give every corner a cinematic film glow.' },
+              { title: 'Conversation-Friendly Volume', desc: 'Curated playlists stay mellow so you never have to shout—true to the "Hush" name.' },
+              { title: 'After-Work Urban Sanctuary', desc: 'Whether celebrating, unwinding, or daydreaming, melt away the day’s stress in warm golden light.' }
+            ],
+            mascotLine: 'Sink into a warm sofa corner—tonight, time moves at your own pace. 🛋️'
+          },
+          'smoke-free': {
+            title: 'Smoke-Free Breeze Island',
+            subtitle: '100% Smoke-Free · Pure Cocktail Aromatics',
+            quote: 'Leave the bar smelling fresh—letting rosemary, citrus zest, and Taiwanese tea be the only aromas in the room.',
+            policies: [
+              { title: 'Completely Smoke-Free Indoors', desc: 'Breathe easy all evening with zero secondhand smoke clinging to your hair or clothes.' },
+              { title: 'Unmasked Tasting Notes', desc: 'Clean air preserves every delicate top note and botanical nuance in your bespoke cocktail.' },
+              { title: 'Date & Girls-Night Favorite', desc: 'Fresh, comfortable air makes it a top pick for dates, friend groups, and first-time bar visitors.' },
+              { title: 'Mindful Bar Culture', desc: 'Mutual respect keeps the compact, lively space relaxed and pleasant even on busy nights.' }
+            ],
+            mascotLine: 'Take a deep breath—nothing but fresh citrus peel and warm wood in the air! 🌿'
+          },
+          mocktail: {
+            title: 'Zero-Proof Friendly Island',
+            subtitle: 'Full Cocktail Ritual Without the Alcohol',
+            quote: 'Designated driver or taking a night off alcohol? You still get the full custom-shaken Hush.Drinker ritual!',
+            policies: [
+              { title: 'Bespoke Crafted Mocktails', desc: 'Freshly shaken with seasonal fruit, Taiwanese tea, and herbs—complex and photogenic, never basic juice.' },
+              { title: 'Zero-Pressure for Drivers', desc: 'Drive friends safely while enjoying an equally refined, celebratory glass at the table.' },
+              { title: 'Coffee & Soft Drinks Available', desc: 'Specialty coffee and soft beverages round out the menu for every late-night pace.' },
+              { title: 'Responsible Drinking Care', desc: 'We care about every safe ride home: 18+ only for alcohol, and never drink and drive.' }
+            ],
+            mascotLine: 'Driving tonight? This zero-proof fruit-tea creation looks and tastes just as magical! 🍹'
+          },
+          'love-river': {
+            title: 'Love River Stroll Island',
+            subtitle: '2-Minute Walk to Harbor Night Views',
+            quote: 'Feel the evening breeze off Love River just steps from Wufu 4th Road—Kaohsiung’s neon reflections set the mood before your first sip.',
+            policies: [
+              { title: 'Steps from Love River Promenade', desc: 'Located right near the Love River bridge—an ideal post-dinner stroll straight into the bar.' },
+              { title: 'Breezy Post-Drink Walk', desc: 'Step outside after two drinks to enjoy cool riverside air and Yancheng’s relaxed southern rhythm.' },
+              { title: 'Effortless Date-Night Route', desc: 'Sunset Love River walk → Yancheng dinner → Hush.Drinker bespoke cocktails for a flawless evening.' },
+              { title: 'Old Town Meets Waterfront', desc: 'Experience historic Yancheng streets blending seamlessly with Kaohsiung’s glowing harbor nights.' }
+            ],
+            mascotLine: 'A cool Love River breeze after drinks—Kaohsiung nights don’t get gentler than this. 🌊'
+          },
+          kpmc: {
+            title: 'KPMC Harbor Arts Island',
+            subtitle: 'Kaohsiung Music Center × Pier-2 Extension',
+            quote: 'Just left a concert at Kaohsiung Music Center? Don’t rush home—stroll over and let a custom drink keep the melody alive past midnight.',
+            policies: [
+              { title: 'Concert After-Party Hub', desc: 'Within easy walking distance of KPMC and Pier-2 Art Center for seamless post-show nightcaps.' },
+              { title: 'Turn Music into a Cocktail', desc: 'Describe the show or band you just saw and challenge the bartender to mix an inspired theme drink!' },
+              { title: 'Illuminated Harbor Skyline', desc: 'KPMC’s glowing hexagonal honeycomb towers echo Yancheng’s warm alley lanterns across the bay.' },
+              { title: 'Must-Visit Travel Stop', desc: 'The perfect late-night finale for any Kaohsiung Pier-2 and harbor weekend itinerary.' }
+            ],
+            mascotLine: 'Just came from a live show at KPMC? Tell me your favorite song—I’ll mix it! 🎵'
+          },
+          'mrt-yancheng': {
+            title: 'MRT Yanchengpu Island',
+            subtitle: 'Walkable Orange Line · Open Until 2–3 AM',
+            quote: 'Hop off Orange Line O2 Yanchengpu Station and stroll right in—open until 2–3 AM so fun nights and safe rides home go hand in hand.',
+            policies: [
+              { title: 'Walkable from MRT O2 Station', desc: 'An easy stroll from Yanchengpu MRT Station straight to No. 11 Wufu 4th Rd—zero parking hassle.' },
+              { title: 'Late-Night Friendly Hours', desc: 'Open Sun–Thu until 02:00 and Fri–Sat until 03:00 (closed Wed)—plenty of time even after late shifts.' },
+              { title: 'Easy Late-Night Transit', desc: 'Arrive by MRT early, grab a taxi or designated driver easily along wide Wufu 4th Rd later.' },
+              { title: 'Save Your Kaohsiung Pin', desc: 'Bookmark No. 11 Wufu 4th Rd (07-561-7808) as your go-to Kaohsiung nightcap coordinate.' }
+            ],
+            mascotLine: 'Just a short walk from O2 Yanchengpu MRT—drink happy, get home safe! 🚇'
+          }
+        },
+        collabs: [
+          { label: 'Countertop Flavor Chat', desc: 'Sit face-to-face at the core bar to fine-tune sweetness, acidity, and spirit strength in real time.' },
+          { label: 'Surprise Vessel Ceremony', desc: 'Behind the counter hide teapots, ceramic jars, and playful vessels that spark table-wide delight.' },
+          { label: 'Lively Bar × Cozy Sofa', desc: 'Start at the bar watching the craft, then drift to the retro sofa corner for unhurried midnight talks.' },
+          { label: 'Seasonal Tea-Fruit Engine', desc: 'Fresh Taiwanese fruits and high-mountain teas power hundreds of one-of-a-kind custom pours.' },
+          { label: 'Snack-First Custom Pairing', desc: 'Bring Yancheng fried chicken or luwei and let the bartender build a crisp drink tailored to your bites.' },
+          { label: 'Tea Cocktail × Porcelain Pot', desc: 'Oolong and Jin Xuan cocktails poured from vintage Chinese teapots maximize aroma and ritual.' },
+          { label: 'Non-Stop Supper Supply', desc: 'Pick up street snacks before arriving, then add delivery pizza or platters if midnight hunger hits.' },
+          { label: 'Living-Room Supper Party', desc: 'Spread local snacks across a low wooden table in the warm sofa zone—just like hanging out at home.' },
+          { label: 'Smoke-Free Cozy Comfort', desc: 'Warm retro ambiance meets a 100% smoke-free room so clothes stay fresh even after a 2 AM night.' },
+          { label: 'Pure Air, Vivid Aromas', desc: 'Zero smoke lets delicate tea steam, citrus oils, and torched herbs shine from every vessel.' },
+          { label: 'Artisanal Zero-Proof Craft', desc: 'Non-drinkers get the exact same one-on-one bespoke consultation with vibrant tea-fruit mocktails.' },
+          { label: 'Safe & Carefree Group Night', desc: 'Drivers enjoy custom mocktails while others hop on MRT Yanchengpu or taxis—everyone gets home happy.' },
+          { label: 'Riverside Walk to Street Food', desc: 'Stroll from Love River through Yancheng alleys, grabbing famous local snacks on your way to the bar.' },
+          { label: 'Harbor Lights Night Trail', desc: 'Walk from KPMC’s honeycomb bay glow along Love River straight to Wufu 4th Road.' },
+          { label: 'Post-Concert Nightcap Hub', desc: 'Walk minutes from KPMC or Pier-2 to extend concert euphoria with an improvised custom drink.' },
+          { label: 'Orange Line Direct to Hush', desc: 'Easy walking access from MRT Yanchengpu makes weeknight unwinds and weekend meetups effortless.' }
+        ]
+      },
+      ja: {
+        htmlLang: 'ja',
+        pageTitle: 'HUSH ほろ酔い島｜Hush.Drinker 小聲點酒館・高雄塩埕 3D クレイ島',
+        ui: {
+          loaderTitle: 'HUSH 塩埕クレイ島をこねています…',
+          loaderSub: '12 の六角クレイ島 × 16 本のほろ酔い連携ライン',
+          initialBubble: '乾杯！気になる六角島をタップしてね 🍸',
+          hintToast: 'ドラッグで回転・スクロールで拡大縮小・島をクリックして詳細と連携ラインを見る',
+          brandTitle: 'HUSH ほろ酔い島',
+          brandTag: '小聲點酒館・高雄塩埕',
+          brandDesc: '高雄・五福四路 11 号｜12 の六角クレイ島 × 16 本の連携ライン',
+          timeDay: '☀️ 日中',
+          timeDayTitle: 'あたたかいクレイ模型の日差し',
+          timeDusk: '🌇 夕暮れ',
+          timeDuskTitle: '愛河のサンセット',
+          timeNight: '🌙 深夜',
+          timeNightTitle: '19:00 深夜のバー点灯',
+          btnLines: '✨ 全連携ライン',
+          btnLinesTitle: 'すべての連携ラインを表示／非表示 (L)',
+          btnTour: '🧭 島めぐりガイド',
+          btnTourStop: '⏸ ガイド停止',
+          btnTourTitle: '自動アイランドツアー',
+          btnMatcher: '🍸 3秒オーダーメイド',
+          btnMatcherTitle: 'メニューのない特製カクテル体験',
+          statIslands: '🏝️ <strong>12</strong> のクレイ六角島',
+          statHighlights: '📋 <strong>48</strong> の魅力ポイント',
+          statCollabs: '🔗 <strong>16</strong> 本の連携ライン',
+          statLocation: '📍 高雄市塩埕区五福四路 11 号',
+          pillarAll: 'すべての島',
+          pillarH1: '職人カスタム',
+          pillarU: 'くつろぎ空間',
+          pillarS: '持ち込み美食',
+          pillarH2: '港町・塩埕',
+          btnInfoTitle: '店舗情報・地図',
+          btnResetTitle: '視点リセット (R)',
+          drawerIslandPrefix: '島 #',
+          drawerHighlightsHeading: '島の見どころ詳細',
+          drawerItemsUnit: (n) => `${n} 件`,
+          drawerCollabsHeading: 'ほろ酔い連携ライン',
+          drawerLinksUnit: (n) => `${n} 本のつながり`,
+          prevIsland: '← 前の島へ',
+          nextIsland: '次の島へ →',
+          storeCardHtml: '<strong>Hush.Drinker 小聲點酒館</strong><br />住所：高雄市塩埕区五福四路 11 号｜電話：07-561-7808<br />営業：日～木 19:00–02:00｜金・土 19:00–03:00（水曜定休）<br /><a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ Google マップで場所を開く</a>',
+          matcherTitle: '🍸 3秒オーダーメイドカクテル',
+          matcherSub: '小聲點のカウンター気分を体験！今夜の強さ・香り・持ち込みおつまみを選ぶと、バーテンダーが特別な一杯を提案します。',
+          matcherQ1: '1. 今夜のアルコール感は？',
+          strLight: '軽やかで飲みやすい',
+          strMedium: 'ちょうどいい酔い心地',
+          strStrong: 'しっかり重厚',
+          strZero: 'ノンアルコール特製',
+          matcherQ2: '2. 好みのフレーバーは？',
+          flvTea: '台湾茶の香り',
+          flvFruit: 'フレッシュ果実',
+          flvFloral: 'ハーブ＆フローラル',
+          flvWoody: 'スモーキー＆ウッディ',
+          matcherQ3: '3. 持ち込んだ塩埕グルメは？',
+          snkFried: '台湾唐揚げ（鹽酥雞）',
+          snkLuwei: '塩埕の滷味・鴨肉',
+          snkSweet: '夜食スイーツ・軽食',
+          snkNone: 'お酒とおしゃべりだけ',
+          flyRecipe: 'おすすめの島へ飛ぶ ↗',
+          infoTitle: '📍 HUSH ほろ酔い島について',
+          infoSub: '六角形ミニチュア都市の発想にオマージュを捧げ、高雄・塩埕で愛されるメニューのない隠れ家バーを温かな3Dクレイ島で表現しました。',
+          infoStoreHtml: '<strong>🏠 店名</strong>：Hush.Drinker 小聲點酒館<br /><strong>📍 住所</strong>：高雄市塩埕区五福四路 11 号（愛河・高雄流行音楽中心・MRT塩埕埔駅近く）<br /><strong>📞 予約電話</strong>：07-561-7808（席数が限られるため週末は事前予約がおすすめ）<br /><strong>🕰️ 営業時間</strong>：日～木 19:00–02:00｜金・土 19:00–03:00（水曜定休）<br /><strong>🍗 特徴</strong>：メニューなし完全カスタム調酒・フード持ち込み自由・店内完全禁煙<br /><a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ Google マップでナビを開く</a>',
+          shortcutsHtml: '<strong>ショートカット：</strong><br /><code>← / →</code> 島を切替・<code>L</code> 連携ライン切替・<code>R</code> 視点リセット・<code>Esc</code> パネルを閉じる',
+          recipeLabels: { base: 'おすすめベース：', vessel: 'サプライズ酒器：', pair: 'ペアリング魅力：' },
+          recipeData: {
+            vesselMap: { tea: 'レトロ中華磁器ティーポット＆茶杯', fruit: 'キンキンに冷えたクープグラス', floral: '優雅なリブ入りチューリップグラス', woody: '手割りロック氷のオールドファッショングラス' },
+            baseMap: { light: '台湾高山烏龍茶インフューズド・ジン（軽め）', medium: 'フルーティーなラム＆白ぶどうリキュール', strong: '熟成バーボン＆焙煎ベルモット', zero: '水出し金萱茶＆自家製シトラスハーブシロップ（0%）' },
+            namePrefix: { tea: '塩埕茶韻・', fruit: '港町シトラス・', floral: '愛河の夜風・', woody: '五福ミッドナイト・' },
+            nameSuffix: { light: '青磁ポット仕立て', medium: 'レイヤー特製', strong: 'じっくり重奏', zero: 'ノンアル微炭酸' },
+            snackPair: {
+              fried: '爽やかな果実の酸味とお茶の渋みが、揚げたて鹽酥雞の旨みをすっきりと引き立てます！',
+              luwei: 'ハーブの清涼感と上品な余韻が、塩埕滷味のスパイスと絶妙に調和します。',
+              sweet: '軽やかな酸味が夜食スイーツの甘さを引き締め、心地よい後味に。',
+              none: '繊細な香りの変化を楽しみながら、暖かい照明の下でゆったり語らえる一杯です。'
+            }
+          }
+        },
+        islands: {
+          center: {
+            title: '小聲點コアバー',
+            subtitle: '五福四路 11 号・ほろ酔いの出発点',
+            quote: '五福四路の木製ドアを開ければ、気取らない温もりがお出迎え。今夜の気分をそっと話せば、バーテンダーがぴったりの一杯を仕立ててくれます。',
+            policies: [
+              { title: '目の前で楽しむシェイク技', desc: 'バーテンダーの鮮やかなシェイクやガーニッシュ仕上げを間近で眺められる特等席。' },
+              { title: '心地よい「小聲點」の空気感', desc: '騒がしすぎず肩肘張らない雰囲気で、ひとり飲みから友人との語らいまで安心。' },
+              { title: '親しみやすいカスタム価格', desc: '特製カクテルは約 NT$250〜$350 ほど。仕事帰りにも気軽に立ち寄れる良心価格。' },
+              { title: '週末は事前予約が安心', desc: 'アットホームな席数のため、金土や連休は 07-561-7808 へ事前予約がおすすめ。' }
+            ],
+            mascotLine: '五福四路 11 号へようこそ！今夜はさっぱり系？お茶系？それとも重め？'
+          },
+          bespoke: {
+            title: 'ノーメニュー特調島',
+            subtitle: '対話から生まれるあなただけの一杯',
+            quote: '分厚い紙のメニューはありません。今夜のあなたの気分と味覚こそが、世界でひとつのレシピです。',
+            policies: [
+              { title: '4つの軸でヒアリング', desc: 'ベースのお酒、甘酸バランス、果実・お茶の好み、アルコール度数を丁寧に相談。' },
+              { title: 'バー初心者も大歓迎', desc: '専門用語は不要！「夏の夜風みたいに爽やか」などイメージを伝えるだけでOK。' },
+              { title: '2杯目への味覚リレー', desc: '1杯目の感想をもとに2杯目をアレンジ。軽やかから深みへ心地よく展開します。' },
+              { title: '定番カクテルも充実', desc: 'ジントニックやウイスキーサワー、クラフトビールなど王道の一杯も楽しめます。' }
+            ],
+            mascotLine: 'カクテル名は知らなくてOK！好きなフルーツや気分を教えてね 🍸'
+          },
+          vessels: {
+            title: 'ユニーク酒器島',
+            subtitle: '中華ティーポットや酒甕で驚きのサーブ',
+            quote: '運ばれてくるのは高脚グラスだけじゃない。レトロな中華茶壺や小さな酒甕、魔法のランプが登場することも！',
+            policies: [
+              { title: '中華茶壺＆酒甕スタイル', desc: '東洋の茶器美学とカクテルが融合。お茶を注ぐような所作が写真映えも抜群。' },
+              { title: '味わいに合わせた器選び', desc: '茶酒には磁器ポット、南国フルーツには個性派グラスと、器まで物語を演出。' },
+              { title: 'みんなで注ぎ合う楽しさ', desc: 'ポット提供なら仲間と少しずつシェアでき、テーブルの会話も自然と弾みます。' },
+              { title: '見た目と香りの二重の驚き', desc: 'スモークや炙りハーブ、ドライフルーツの演出と繊細な味わいを両立。' }
+            ],
+            mascotLine: 'この茶壺の中身は熱い烏龍茶じゃないよ、冷たいお茶カクテルなんだ 🫖'
+          },
+          'tea-fruit': {
+            title: '台湾茶果ラボ島',
+            subtitle: '旬の果実 × 台湾茶葉 × ハーブ',
+            quote: '高雄の太陽を浴びた旬のフルーツと台湾高山茶の香りを閉じ込めた、飲みやすく奥深い南国の味わい。',
+            policies: [
+              { title: '旬のフレッシュフルーツ', desc: '台湾産の柑橘、パッションフルーツ、ベリーを搾りたてで使用し爽やかな果実味を実現。' },
+              { title: '台湾茶インフュージョン', desc: '烏龍・金萱・アールグレイ・鉄観音を漬け込み、心地よい渋みと甘い余韻を演出。' },
+              { title: 'ハーブ＆ボタニカルの香り', desc: 'ローズマリーやミント、金木犀で華やかに仕上げ、軽やかな飲み口が女性にも大人気。' },
+              { title: '季節ごとの限定アレンジ', desc: '高雄の四季に合わせて素材が変わるため、訪れるたび新しい味に出会えます。' }
+            ],
+            mascotLine: '旬の柑橘と高山烏龍茶の組み合わせ、すーっと飲めちゃう美味しさだよ 🍊'
+          },
+          byof: {
+            title: 'フード持ち込み島',
+            subtitle: '塩埕の夜食を持ち込んでペアリング',
+            quote: 'お店は本格的なお酒づくりに専念。その代わり、鹽酥雞や滷味など塩埕の名物グルメの持ち込みを大歓迎しています！',
+            policies: [
+              { title: '外食持ち込み完全オープン', desc: '料理を置かない純バーだから、好きな地元グルメを自由に持ち込めてコスパも抜群。' },
+              { title: '取り皿＆盛り付けサポート', desc: '持ち込んだ唐揚げや滷味も食べやすいよう、お店が気さくにお皿を貸してくれます。' },
+              { title: '塩埕老舗グルメとの共演', desc: '路地裏の揚げ物や燻製滷味と職人カクテルの組み合わせは、高雄ならではの贅沢。' },
+              { title: 'おつまみ起点の逆ペアリング', desc: '買ってきた夜食に合わせて「油をすっきり流す一杯」を調酒してもらうのが通の楽しみ方！' }
+            ],
+            mascotLine: 'ピリ辛の鹽酥雞？じゃあ油をさっぱり切る柑橘お茶カクテルを作るね 🍗'
+          },
+          delivery: {
+            title: '夜食デリバリー補給島',
+            subtitle: '途中で小腹が空いても安心',
+            quote: '手ぶらで来ても大丈夫！デリバリー注文もOK、地元通のスタッフに周辺の深夜グルメを聞くのも楽しい時間。',
+            policies: [
+              { title: 'デリバリー受け取りもスムーズ', desc: '五福四路 11 号へ直接配達OK。楽しい会話を中断せず温かい夜食が届きます。' },
+              { title: '熱々ピザや揚げ物シェア', desc: 'グループ飲みなら焼きたてピザや盛り合わせを頼んで、特製カクテルと乾杯。' },
+              { title: '地元民おすすめ夜食リスト', desc: 'カウンターで周辺でまだ開いている名店を聞けば、ガイドに載らない穴場に出会えるかも。' },
+              { title: '気持ちよく過ごすマナー', desc: '自由な持ち込みを楽しみつつ、ちょっとした片付け協力でいつでも快適な空間に。' }
+            ],
+            mascotLine: 'デリバリー到着間近！アツアツおつまみと冷たいカクテルは最高だよ 🛵'
+          },
+          'cozy-lounge': {
+            title: 'くつろぎソファ島',
+            subtitle: 'レトロ調 × 友人の部屋のような居心地',
+            quote: '柔らかな琥珀色の灯りと木の温もり、ゆったりしたソファ席は、センスの良い友人のリビングに招かれたよう。',
+            policies: [
+              { title: 'ソファ＆ローテーブル席', desc: 'カウンターのほかにデートや長話にぴったりのソファ・和風ローテーブル席を用意。' },
+              { title: 'レトロインダストリアル空間', desc: '温かみのある木材とアンティーク小物、間接照明が映画のワンシーンのような雰囲気。' },
+              { title: '会話が弾む絶妙なBGM音量', desc: '声を張り上げずに話せる心地よい音量で、「小聲點」の名の通り深夜まで語らえます。' },
+              { title: '仕事帰りの小さな隠れ家', desc: 'お祝いも、ちょっと疲れた夜も、優しい光に包まれてふっと肩の力が抜ける場所。' }
+            ],
+            mascotLine: 'お気に入りのソファに深く腰かけて、今夜はゆっくり過ごしていってね 🛋️'
+          },
+          'smoke-free': {
+            title: 'クリーン禁煙島',
+            subtitle: '店内完全禁煙・香りを楽しむ空間',
+            quote: 'お店を出ても服にタバコの匂いがつかない。ローズマリーや柑橘、台湾茶の繊細な香りだけが空間を満たします。',
+            policies: [
+              { title: '屋内完全禁煙の快適空間', desc: 'タバコが苦手な方や香りを大切にする方も、一晩中ストレスなくくつろげます。' },
+              { title: 'カクテルの香りを余さず堪能', desc: '煙の邪魔がないから、トップからフィニッシュまで緻密なアロマの変化を感じられます。' },
+              { title: 'デートや女子会にも大人気', desc: '清潔で心地よい空気感は、女性客やバー初体験の方からも高く評価されています。' },
+              { title: '思いやりあるバーマナー', desc: 'お互いを尊重する温かい雰囲気で、満席の日でも心地よさが保たれています。' }
+            ],
+            mascotLine: '深呼吸してみて～柑橘ピールと木の香りだけが広がっているよ 🌿'
+          },
+          mocktail: {
+            title: 'ノンアル歓迎島',
+            subtitle: 'お酒が飲めなくても特別な夜を',
+            quote: '運転担当の方やお酒を控えている夜もご安心を。小聲點ならノンアルコールでも本格的な特製モクテルをご用意！',
+            policies: [
+              { title: '本格オーダーメイドモクテル', desc: '旬の果実や台湾茶、ハーブでシェイクする特製の一杯。見た目も味わいも本格派。' },
+              { title: 'ドライバーも気兼ねなく参加', desc: '運転で参加しても遠慮不要。みんなと同じテンションで乾杯と会話を楽しめます。' },
+              { title: 'コーヒー＆ソフトドリンク', desc: 'モクテル以外にコーヒーやソフトドリンクも揃い、その日の体調に合わせて選べます。' },
+              { title: '安心安全な飲酒マナー', desc: '大切な帰り道を守るため、未成年飲酒と飲酒運転は厳禁です。' }
+            ],
+            mascotLine: '今日は運転担当？ゼロアルコールでも香り豊かな特製モクテルを作るよ 🍹'
+          },
+          'love-river': {
+            title: '愛河ナイトウォーク島',
+            subtitle: '歩いて2分で港町の夜景へ',
+            quote: '愛河の涼しい夜風に吹かれながら五福四路へ。水面に揺れる高雄のネオンが、素敵な夜の幕を開けます。',
+            policies: [
+              { title: '愛河のすぐそばの好立地', desc: '愛河の橋のすぐ近く。夕食後に川沿いを散歩しながら立ち寄るのにぴったりです。' },
+              { title: 'ほろ酔い後の夜風散歩', desc: '2杯ほど楽しんだあと愛河の涼風にあたる時間は、高雄・塩埕ならではの贅沢。' },
+              { title: '王道の高雄デートコース', desc: '愛河の夕景散歩 → 塩埕ディナー → 小聲點の特製カクテルで完璧な夜に。' },
+              { title: 'レトロ旧市街と水辺の交差', desc: '昔ながらの塩埕の街並みと輝く水辺夜景が隣り合う、高雄らしい優しい夜を体感。' }
+            ],
+            mascotLine: '飲み終わりに愛河の夜風を浴びると、高雄の夜がもっと好きになるよ 🌊'
+          },
+          kpmc: {
+            title: '高流ハーバーアート島',
+            subtitle: '高雄流行音楽中心 × 駁二エリア連動',
+            quote: '高雄流行音楽中心でライブを楽しんだ余韻のまま、歩いて小聲點へ。音楽の感動を一杯のカクテルに閉じ込めよう。',
+            policies: [
+              { title: 'ライブ後のアフターパーティー拠点', desc: '高流や駁二芸術特区から徒歩圏内。コンサートや展示のあとに気軽に乾杯できます。' },
+              { title: 'ライブの感動をカクテルに', desc: '観たばかりのバンドや展示の印象を伝えれば、即興でテーマカクテルを創作！' },
+              { title: '港湾イルミネーション連携', desc: '高流の六角ハニカム建築のライトアップと塩埕の温かな灯りが港の夜を彩ります。' },
+              { title: '高雄旅行の締めくくりに', desc: '駁二・高流観光のフィナーレとして旅程に組み込みたい、旅人必訪のスポット。' }
+            ],
+            mascotLine: '高流のライブ帰り？一番心に残った曲を教えて、カクテルにしてみせるよ 🎵'
+          },
+          'mrt-yancheng': {
+            title: 'MRT塩埕埔・安心帰宅島',
+            subtitle: 'オレンジ線徒歩圏・深夜2〜3時まで営業',
+            quote: 'MRTオレンジ線「塩埕埔駅」から歩いてすぐ。深夜2〜3時まで開いているから、遅めの集合も安全な帰宅もバッチリ。',
+            policies: [
+              { title: 'MRT O2 塩埕埔駅から徒歩圏', desc: '駅を出て五福四路 11 号まで気軽に歩ける距離。駐車場を探す手間もありません。' },
+              { title: '深夜までゆったり営業', desc: '日〜木は 02:00、金土は 03:00 まで営業（水曜定休）。遅い仕事終わりでも間に合います。' },
+              { title: '帰り道も安心のアクセス', desc: '早い時間はMRT、深夜は五福四路の大通りからタクシーもすぐ拾えて安心です。' },
+              { title: '高雄のお気に入りマップに追加', desc: '五福四路 11 号（07-561-7808）を保存して、いつでも塩埕の夜へ。' }
+            ],
+            mascotLine: 'MRT塩埕埔駅から歩いてすぐ！楽しく飲んで、気をつけて帰ってね 🚇'
+          }
+        },
+        collabs: [
+          { label: 'カウンター即興フレーバー対話', desc: 'バーテンダーと向かい合って好みを伝え、甘み・酸味・強さをリアルタイムで微調整。' },
+          { label: 'サプライズ酒器の演出儀式', desc: 'カウンター奥に並ぶ茶壺や酒甕が、サーブのたびにテーブルへ歓声と話題を運びます。' },
+          { label: 'カウンターの臨場感 × ソファ談話', desc: '1杯目はカウンターで技を楽しみ、2杯目はソファ席でゆったり深い会話へ。' },
+          { label: '旬の茶果カスタムエンジン', desc: '新鮮な果実と台湾茶葉が、無数のオリジナルレシピを生み出す原動力です。' },
+          { label: '持ち込み夜食の逆ペアリング', desc: '鹽酥雞や滷味に合わせて、脂やスパイスを心地よく引き立てる特製酒をその場で調合。' },
+          { label: '茶酒 × 中華磁器ポットの極み', desc: '烏龍や金萱のお茶カクテルをレトロ茶壺で味わうことで、香りと物語が倍増。' },
+          { label: '持ち込み＆デリバリー無敵体制', desc: '来店前に名店グルメを買い、深夜にお腹が空いたらデリバリー追加で自由度100%。' },
+          { label: '友人宅のような夜食パーティー', desc: 'ローテーブルに塩埕グルメを並べてソファで乾杯。肩の力を抜いて過ごせます。' },
+          { label: '完全禁煙で長居も爽やか', desc: '温かなレトロ空間と完全禁煙の組み合わせで、深夜までいても服や髪が清潔なまま。' },
+          { label: '澄んだ空気が香りを引き立てる', desc: '煙がないからこそ、器から立ち上る果実・茶葉・炙りハーブの繊細な香りが際立ちます。' },
+          { label: 'ノンアルでも職人オーダーメイド', desc: 'お酒を飲まない仲間も同じく1対1のヒアリングで、華やかな特製モクテルを満喫。' },
+          { label: 'みんなで安心・安全な夜', desc: '運転手はモクテル、飲む仲間はMRT塩埕埔駅やタクシーで、全員が笑顔で帰路へ。' },
+          { label: '愛河散歩から塩埕夜食ルート', desc: '夕暮れの愛河を歩いて塩埕の路地で名物をテイクアウトし、そのまま小聲點へ。' },
+          { label: '港湾ウォーターフロント夜景回廊', desc: '高流のハニカム夜景から愛河沿いを抜けて五福四路へ続く、高雄屈指のナイトコース。' },
+          { label: 'ライブ後のほろ酔い打ち上げ拠点', desc: '高流や駁二から歩いて数分。演奏の余韻を特製カクテルで語り合える特等席。' },
+          { label: 'オレンジ線駅から直結の隠れ家', desc: '塩埕埔駅から徒歩でふらっと立ち寄れるから、平日の一杯も週末の集まりも気軽。' }
+        ]
+      },
+      ko: {
+        htmlLang: 'ko',
+        pageTitle: 'HUSH 취향 아일랜드｜Hush.Drinker 가오슝 옌청 3D 클레이 섬',
+        ui: {
+          loaderTitle: 'HUSH 옌청 클레이 아일랜드 빚는 중…',
+          loaderSub: '12개 육각 클레이 섬 × 16개 시너지 라인',
+          initialBubble: '건배! 육각 섬을 눌러 Hush.Drinker를 탐험해 보세요 🍸',
+          hintToast: '드래그로 회전 · 휠로 확대/축소 · 육각 섬을 클릭해 상세 내용과 연결선을 확인하세요',
+          brandTitle: 'HUSH 아일랜드',
+          brandTag: '소성점 주관 · 가오슝 옌청',
+          brandDesc: '가오슝 우푸4로 11호｜12개 육각 클레이 섬 × 16개 시너지 라인',
+          timeDay: '☀️ 낮빛',
+          timeDayTitle: '따뜻한 클레이 미니어처 햇살',
+          timeDusk: '🌇 노을',
+          timeDuskTitle: '아이허 강변 황혼 노을',
+          timeNight: '🌙 심야',
+          timeNightTitle: '19:00 심야 칵테일 바 점등',
+          btnLines: '✨ 전체 연결선',
+          btnLinesTitle: '16개 시너지 라인 모두 보기/숨기기 (L)',
+          btnTour: '🧭 자동 투어',
+          btnTourStop: '⏸ 투어 중지',
+          btnTourTitle: '섬 자동 순회 가이드',
+          btnMatcher: '🍸 3초 맞춤 칵테일',
+          btnMatcherTitle: '메뉴판 없는 맞춤 칵테일 체험',
+          statIslands: '🏝️ <strong>12</strong>개 클레이 육각 섬',
+          statHighlights: '📋 <strong>48</strong>개 바 하이라이트',
+          statCollabs: '🔗 <strong>16</strong>개 시너지 연결선',
+          statLocation: '📍 가오슝 옌청구 우푸4로 11호',
+          pillarAll: '전체 섬',
+          pillarH1: '장인 맞춤',
+          pillarU: '아늑한 공간',
+          pillarS: '외부음식 공유',
+          pillarH2: '항구도시 옌청',
+          btnInfoTitle: '매장 정보 및 지도',
+          btnResetTitle: '시점 초기화 (R)',
+          drawerIslandPrefix: '섬 #',
+          drawerHighlightsHeading: '섬 하이라이트',
+          drawerItemsUnit: (n) => `${n}개 항목`,
+          drawerCollabsHeading: '시너지 연결선',
+          drawerLinksUnit: (n) => `${n}개 연결`,
+          prevIsland: '← 이전 섬',
+          nextIsland: '다음 섬 →',
+          storeCardHtml: '<strong>Hush.Drinker 소성점 주관 (小聲點酒館)</strong><br />주소: 가오슝시 옌청구 우푸4로 11호｜전화: 07-561-7808<br />영업: 일~목 19:00–02:00｜금·토 19:00–03:00 (수요일 휴무)<br /><a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ Google 지도에서 위치 열기</a>',
+          matcherTitle: '🍸 3초 메뉴 없는 맞춤 칵테일',
+          matcherSub: 'Hush.Drinker 바 좌석에 앉은 것처럼! 오늘의 도수, 향, 가져온 야식을 고르면 바텐더가 맞춤 레시피를 추천해 드립니다.',
+          matcherQ1: '1. 오늘 원하는 알코올 강도는?',
+          strLight: '가볍고 부드럽게',
+          strMedium: '적당한 기분 좋은 취기',
+          strStrong: '묵직하고 진하게',
+          strZero: '논알코올 목테일',
+          matcherQ2: '2. 선호하는 메인 향미는?',
+          flvTea: '대만 차(Tea) 향',
+          flvFruit: '상큼한 생과일',
+          flvFloral: '허브 & 플로럴',
+          flvWoody: '스모키 & 우디',
+          matcherQ3: '3. 어떤 옌청 야식을 가져오셨나요?',
+          snkFried: '대만식 닭튀김(옌수지)',
+          snkLuwei: '옌청 루웨이 / 오리요리',
+          snkSweet: '야식 디저트 / 가벼운 스낵',
+          snkNone: '가볍게 술과 대화만',
+          flyRecipe: '추천 섬으로 날아가기 ↗',
+          infoTitle: '📍 HUSH 아일랜드 소개',
+          infoSub: '육각 미니어처 도시 컨셉에 영감을 받아, 가오슝 옌청에서 사랑받는 메뉴 없는 심야 칵테일 바를 따뜻한 3D 클레이 섬으로 구현했습니다.',
+          infoStoreHtml: '<strong>🏠 매장명</strong>: Hush.Drinker 소성점 주관 (小聲點酒館)<br /><strong>📍 주소</strong>: 가오슝시 옌청구 우푸4로 11호 (아이허 강, 가오슝 유행음악센터, MRT 옌청푸역 인근)<br /><strong>📞 예약 전화</strong>: 07-561-7808 (아담한 좌석으로 주말엔 사전 예약 추천)<br /><strong>🕰️ 영업시간</strong>: 일~목 19:00–02:00｜금·토 19:00–03:00 (매주 수요일 휴무)<br /><strong>🍗 특징</strong>: 메뉴 없는 1:1 맞춤 칵테일 · 외부 음식 반입 환영 · 실내 전면 금연<br /><a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ Google 지도 길찾기</a>',
+          shortcutsHtml: '<strong>단축키:</strong><br /><code>← / →</code> 섬 이동 · <code>L</code> 연결선 토글 · <code>R</code> 시점 리셋 · <code>Esc</code> 창 닫기',
+          recipeLabels: { base: '추천 베이스: ', vessel: '서프라이즈 잔: ', pair: '페어링 포인트: ' },
+          recipeData: {
+            vesselMap: { tea: '레트로 중식 도자기 찻주전자 & 찻잔', fruit: '시원하게 칠링된 쿠페 글라스', floral: '우아한 플루티드 튤립 글라스', woody: '수제 카빙 얼음의 올드패션드 글라스' },
+            baseMap: { light: '대만 고산 우롱차 인퓨징 진 (가벼운 도수)', medium: '프루티 럼 & 화이트 그레이프 리큐르', strong: '숙성 버번 위스키 & 로스팅 베르무트', zero: '콜드브루 진쉬안 차 & 수제 시트러스 허브 시럽 (0%)' },
+            namePrefix: { tea: '옌청 티 ', fruit: '하버 시트러스 ', floral: '아이허 밤바람 ', woody: '우푸 미드나잇 ' },
+            nameSuffix: { light: '청자 찻주전자', medium: '레이어드 시그니처', strong: '슬로우 리저브', zero: '스파클링 목테일' },
+            snackPair: {
+              fried: '산뜻한 과일 산미와 차의 떫은맛이 닭튀김의 기름기를 깔끔하게 잡아줍니다!',
+              luwei: '향긋한 허브와 깔끔한 피니시가 옌청 루웨이의 향신료 풍미를 한층 살려줍니다.',
+              sweet: '경쾌한 새콤달콤함이 야식 디저트의 단맛과 균형을 이루어 부담 없이 마무리됩니다.',
+              none: '섬세한 향의 변화를 천천히 음미하며 따뜻한 조명 아래 밤늦게까지 대화하기 좋은 한 잔입니다.'
+            }
+          }
+        },
+        islands: {
+          center: {
+            title: '소성점 코어 바',
+            subtitle: '우푸4로 11호 · 밤의 시작점',
+            quote: '우푸4로의 나무 문을 열면 부담 없는 온기가 반겨줍니다. 바에 앉아 오늘의 기분을 들려주면 바텐더가 딱 맞는 밤의 온도를 빚어냅니다.',
+            policies: [
+              { title: '눈앞에서 즐기는 쉐이킹 쇼', desc: '바텐더의 경쾌한 쉐이킹과 가니시 토칭 퍼포먼스를 코앞에서 감상할 수 있습니다.' },
+              { title: '따뜻한 "소성점" 브랜드 감성', desc: '시끄럽지 않고 아늑한 분위기로 혼술 손님부터 오랜 친구 모임까지 편안합니다.' },
+              { title: '합리적인 맞춤 칵테일 가격', desc: '맞춤 시그니처 칵테일이 약 NT$250~350 선으로 퇴근 후 부담 없이 즐기기 좋습니다.' },
+              { title: '주말 사전 예약 추천', desc: '아담하고 포근한 좌석 구성이라 주말·연휴에는 07-561-7808 예약 후 방문을 권장합니다.' }
+            ],
+            mascotLine: '우푸4로 11호에 오신 걸 환영해요! 오늘은 상큼한 맛, 차 향, 진한 술 중 어떤 게 당기세요?'
+          },
+          bespoke: {
+            title: '노메뉴 맞춤 섬',
+            subtitle: '대화로 완성되는 나만의 한 잔',
+            quote: '두꺼운 고정 메뉴판은 없습니다. 오늘 밤 당신의 입맛과 기분이 곧 세상에 하나뿐인 레시피입니다.',
+            policies: [
+              { title: '4가지 취향 컨설팅', desc: '베이스 주종, 산미·당도 밸런스, 과일·차 계열, 알코올 도수를 바텐더와 편하게 상의합니다.' },
+              { title: '칵테일 입문자 환영', desc: '어려운 술 이름을 몰라도 OK! "여름 밤바다 같은 상쾌함"처럼 느낌만 말해도 딱 맞춰줍니다.' },
+              { title: '두 번째 잔 풍미 릴레이', desc: '첫 잔의 피드백을 바탕으로 두 번째 잔은 한층 깊고 다채로운 흐름으로 이어집니다.' },
+              { title: '클래식 칵테일 상시 준비', desc: '진토닉, 위스키 사워, 크래프트 맥주 등 기본에 충실한 클래식 메뉴도 언제든 가능합니다.' }
+            ],
+            mascotLine: '술 이름을 외울 필요 없어요! 좋아하는 과일이나 오늘 기분만 알려주세요 🍸'
+          },
+          vessels: {
+            title: '기발한 잔 아일랜드',
+            subtitle: '중식 찻주전자·술항아리 서프라이즈',
+            quote: '테이블에 놓이는 건 평범한 잔이 아닐 수도 있어요—레트로 중식 찻주전자, 도자기 술항아리, 심지어 요술 램프까지!',
+            policies: [
+              { title: '중식 찻주전자 & 술항아리', desc: '동양 다기 미학과 칵테일의 만남! 차를 따르는 듯한 의식이 인증샷 명장면을 만듭니다.' },
+              { title: '풍미에 맞춘 스토리 잔', desc: '티 칵테일은 도자기 주전자에, 열대 과일 칵테일은 개성 있는 잔에 담아 완성도를 높입니다.' },
+              { title: '함께 따라 마시는 즐거움', desc: '주전자 스타일은 일행끼리 조금씩 나눠 맛보며 자연스럽게 대화가 피어납니다.' },
+              { title: '시각과 후각의 이중 매력', desc: '은은한 안개, 토칭 허브, 건과일 가니시로 눈을 사로잡으면서도 균형 잡힌 맛을 지킵니다.' }
+            ],
+            mascotLine: '이 찻주전자 안에 뜨거운 우롱차 아니에요—방금 흔든 시원한 티 칵테일이랍니다 🫖'
+          },
+          'tea-fruit': {
+            title: '대만 차·과일 랩 섬',
+            subtitle: '제철 생과일 × 대만 고산차 × 허브',
+            quote: '가오슝의 햇살을 머금은 제철 과일과 대만 고산차 향을 얼음 속에 담아, 부드럽고 입체적인 남국의 밤을 선사합니다.',
+            policies: [
+              { title: '제철 생과일 착즙', desc: '대만 제철 감귤, 패션프루트, 베리류를 신선하게 착즙해 생동감 있는 산미를 살립니다.' },
+              { title: '대만 차 인퓨징 칵테일', desc: '우롱, 진쉬안, 얼그레이, 철관음을 우려낸 술로 깔끔한 타닌과 은은한 단맛을 완성합니다.' },
+              { title: '허브 & 플로럴 피니시', desc: '로즈마리, 민트, 계화 향을 더해 산뜻하고 부드러운 스타일을 좋아하는 분들께 인기 만점.' },
+              { title: '계절마다 달라지는 영감', desc: '가오슝의 사계절 과일에 맞춰 재료가 바뀌어 재방문할 때마다 새로운 맛을 만납니다.' }
+            ],
+            mascotLine: '신선한 감귤과 고산 우롱차의 조화, 너무 부드러워서 금세 비워버릴걸요 🍊'
+          },
+          byof: {
+            title: '외부음식 공유 섬',
+            subtitle: '옌청 야식을 들고 와 칵테일과 페어링',
+            quote: '매장은 오직 술의 완성도에 집중합니다. 대신 옌수지(닭튀김), 루웨이 등 옌청 로컬 야식을 마음껏 들고 오세요!',
+            policies: [
+              { title: '외부 음식 반입 대환영', desc: '안주를 팔지 않는 순수 바 스타일로 원하는 야식을 자유롭게 가져와 가성비까지 훌륭합니다.' },
+              { title: '친절한 앞접시 & 플레이팅', desc: '가져온 야식을 편하게 나눠 먹을 수 있도록 매장에서 접시와 식기를 세심하게 챙겨줍니다.' },
+              { title: '옌청 노포 야식과의 만남', desc: '골목 닭튀김, 훈제 루웨이, 오리 요리와 장인 칵테일이 만나 최고의 가오슝 감성을 빚어냅니다.' },
+              { title: '음식 맞춤 역페어링', desc: '사 온 야식의 기름기나 매운맛에 맞춰 바텐더가 개운한 맞춤 칵테일을 즉석 조합해 줍니다!' }
+            ],
+            mascotLine: '매콤한 닭튀김 사 오셨어요? 기름기를 싹 잡아줄 시트러스 티 칵테일 바로 만들어 드릴게요 🍗'
+          },
+          delivery: {
+            title: '심야 배달 보급 섬',
+            subtitle: '마시다 출출해져도 걱정 끝',
+            quote: '빈손으로 와도 괜찮아요! 배달 앱으로 바로 주문하거나, 현지 단골 바텐더에게 숨은 심야 맛집을 물어보세요.',
+            policies: [
+              { title: '편리한 배달 수령 동선', desc: '우푸4로 11호로 배달 앱 주문 가능! 즐거운 대화를 끊지 않고 따끈한 야식을 받을 수 있습니다.' },
+              { title: '피자 & 플래터 쉐어링', desc: '친구들과 수제 피자나 튀김 플래터를 시켜 다양한 맞춤 칵테일과 함께 나눠 즐기세요.' },
+              { title: '현지인 비밀 야식 리스트', desc: '바텐더에게 늦게까지 여는 옌청 숨은 맛집을 물어보면 여행책에 없는 보석을 발견할지도!' },
+              { title: '모두를 위한 깔끔한 에티켓', desc: '자유로운 음식 반입을 즐기며 간단한 정리 매너로 쾌적한 공간을 함께 지켜갑니다.' }
+            ],
+            mascotLine: '배달 스쿠터가 곧 도착해요! 따끈한 야식과 시원한 칵테일은 진리죠 🛵'
+          },
+          'cozy-lounge': {
+            title: '아늑한 소파 라운지 섬',
+            subtitle: '레트로 인더스트리얼 × 따뜻한 거실 감성',
+            quote: '은은한 호박빛 조명, 따뜻한 원목 가구, 낮은 소파 좌석은 감각 좋은 친구 집 심야 거실에 놀러 온 듯합니다.',
+            policies: [
+              { title: '포근한 소파 & 좌식 테이블', desc: '바 좌석 외에도 연인 데이트와 깊은 수다에 딱 맞는 푹신한 소파와 낮은 테이블이 있습니다.' },
+              { title: '레트로 우드 인테리어', desc: '따뜻한 나뭇결과 빈티지 소품, 간접 조명이 어우러져 어디서 찍어도 필름 영화 같은 무드.' },
+              { title: '대화에 집중되는 음악 볼륨', desc: '목소리를 높일 필요 없는 잔잔한 선곡으로 "소성점(작은 목소리)" 이름 그대로 밤새 이야기합니다.' },
+              { title: '퇴근 후 도심 속 아지트', desc: '기념일도, 지친 하루의 위로도 따뜻한 노란 불빛 속에서 편안히 내려놓을 수 있습니다.' }
+            ],
+            mascotLine: '가장 편한 소파 구석에 기대어 보세요, 오늘 밤 시간은 천천히 흐릅니다 🛋️'
+          },
+          'smoke-free': {
+            title: '클린 금연 아일랜드',
+            subtitle: '실내 전면 금연 · 순수한 칵테일 아로마',
+            quote: '바를 나서도 옷에 담배 냄새가 배지 않습니다. 로즈마리, 시트러스 껍질, 대만 차의 섬세한 향기만 공기를 채웁니다.',
+            policies: [
+              { title: '실내 전면 금연 쾌적 공간', desc: '비흡연자와 향에 민감한 손님도 밤늦게까지 부담 없이 머물 수 있는 깨끗한 환경입니다.' },
+              { title: '온전히 살아나는 칵테일 향', desc: '담배 연기 방해 없이 맞춤 칵테일의 탑·미들·베이스 노트를 섬세하게 음미할 수 있습니다.' },
+              { title: '데이트 & 여성 모임 인기 명소', desc: '쾌적하고 산뜻한 공간 덕분에 데이트 코스나 바 첫 방문객에게 특히 호평받습니다.' },
+              { title: '서로 배려하는 바 문화', desc: '아담한 매장이 만석일 때도 편안함을 유지하는 따뜻한 손님 에티켓이 살아 있습니다.' }
+            ],
+            mascotLine: '깊게 숨 쉬어 보세요~ 상큼한 시트러스 껍질과 은은한 우드 향만 가득해요 🌿'
+          },
+          mocktail: {
+            title: '논알코올 환영 섬',
+            subtitle: '술을 못 마셔도 똑같이 특별한 밤',
+            quote: '운전해야 하거나 오늘은 알코올을 쉬고 싶은 분도 걱정 마세요! 소성점만의 화려하고 섬세한 맞춤 목테일이 기다립니다.',
+            policies: [
+              { title: '1:1 맞춤 수제 목테일', desc: '생과일, 대만 차, 허브로 직접 쉐이킹하는 완성도 높은 논알코올 음료—단순한 주스가 아닙니다.' },
+              { title: '운전자도 부담 없는 모임', desc: '친구들을 태워 와도 소외감 제로! 똑같이 멋진 잔으로 함께 건배하고 밤을 즐기세요.' },
+              { title: '커피 & 소프트드링크 구비', desc: '목테일 외에도 커피와 다양한 논알코올 음료가 준비되어 컨디션에 맞게 고를 수 있습니다.' },
+              { title: '안전한 귀가를 위한 약속', desc: '모두의 안전한 밤을 응원합니다. 만 18세 미만 음주 금지, 음주운전은 절대 안 돼요!' }
+            ],
+            mascotLine: '오늘 운전 담당이신가요? 알코올 0%라도 비주얼과 맛은 100점짜리로 만들어 드릴게요 🍹'
+          },
+          'love-river': {
+            title: '아이허 강변 산책 섬',
+            subtitle: '도보 2분 거리의 가오슝 항구 야경',
+            quote: '아이허 강변의 선선한 밤바람을 맞으며 우푸4로로 걸어오는 길, 물결에 비친 네온이 밤의 설렘을 열어줍니다.',
+            policies: [
+              { title: '아이허 산책로 초근접', desc: '아이허 다리 바로 인근에 위치해 저녁 식사 후 강변을 걷다 들르기 딱 좋습니다.' },
+              { title: '기분 좋은 식후·음주 후 산책', desc: '한두 잔 즐긴 뒤 시원한 강바람을 쐬며 걷는 여유는 가오슝 옌청만의 매력입니다.' },
+              { title: '실패 없는 데이트 코스', desc: '아이허 노을 산책 → 옌청 저녁 식사 → Hush.Drinker 맞춤 칵테일로 완벽한 하루 완성.' },
+              { title: '옛 도심과 수변 야경의 조화', desc: '정겨운 옌청 구시가지 골목과 반짝이는 강변 야경이 어우러진 가오슝의 밤을 느껴보세요.' }
+            ],
+            mascotLine: '한잔하고 아이허 강바람 쐬러 나가면 오늘 가오슝의 밤이 더 따뜻하게 기억될 거예요 🌊'
+          },
+          kpmc: {
+            title: '가오슝 음악센터 예술 섬',
+            subtitle: '가오슝 유행음악센터(KPMC) × 보얼예술특구',
+            quote: '가오슝 유행음악센터에서 뜨거운 공연을 보고 나왔다면, 걸어서 소성점으로—맞춤 칵테일 한 잔으로 여운을 새벽까지 이어가세요.',
+            policies: [
+              { title: '공연 후 애프터파티 아지트', desc: 'KPMC와 보얼예술특구에서 도보권! 콘서트나 전시 관람 후 자연스럽게 이어지는 2차 명소.' },
+              { title: '음악의 감동을 칵테일로', desc: '방금 본 밴드나 전시의 분위기를 들려주면 바텐더가 즉흥 테마 칵테일을 만들어 드립니다!' },
+              { title: '항구 육각 야경 실루엣', desc: 'KPMC의 육각 벌집 조명과 옌청 골목의 따뜻한 불빛이 이어지며 가오슝 최고의 밤을 완성.' },
+              { title: '가오슝 여행 필수 야간 코스', desc: '보얼예술특구·항구 여행 일정의 마지막 밤을 장식하기에 가장 완벽한 로컬 스팟입니다.' }
+            ],
+            mascotLine: 'KPMC 공연 보고 오셨나요? 가장 좋았던 곡을 들려주시면 칵테일로 표현해 볼게요 🎵'
+          },
+          'mrt-yancheng': {
+            title: 'MRT 옌청푸 안심 귀가 섬',
+            subtitle: '오렌지선 도보 이동 · 새벽 2~3시 영업',
+            quote: 'MRT 오렌지선 옌청푸역에서 가볍게 걸어 도착! 새벽 2~3시까지 열어 늦은 모임도 안전한 귀가도 완벽합니다.',
+            policies: [
+              { title: 'MRT O2 옌청푸역 도보권', desc: '옌청푸역에서 우푸4로 11호까지 편하게 걸어올 수 있어 주차 걱정 없이 즐기실 수 있어요.' },
+              { title: '여유로운 심야 영업시간', desc: '일~목 02:00, 금·토 03:00까지 영업(수요일 휴무)해 늦은 퇴근 후에도 충분합니다.' },
+              { title: '편리한 심야 교통 연결', desc: '이른 시간엔 MRT, 늦은 밤엔 넓은 우푸4로 대로변에서 택시나 대리운전 이용이 안전합니다.' },
+              { title: '가오슝 나만의 북마크', desc: '우푸4로 11호(07-561-7808)를 저장해 두고 언제든 가오슝의 밤을 찾아오세요.' }
+            ],
+            mascotLine: 'MRT 옌청푸역에서 걸어서 금방이에요! 기분 좋게 마시고 안전하게 귀가하세요 🚇'
+          }
+        },
+        collabs: [
+          { label: '바 카운터 즉흥 풍미 대화', desc: '코어 바에서 바텐더와 마주 앉아 단맛, 산미, 도수를 실시간으로 섬세하게 조율합니다.' },
+          { label: '서프라이즈 잔 서빙 세리머니', desc: '바 뒤편에 숨겨진 찻주전자와 술항아리가 등장할 때마다 테이블에 웃음과 화제가 피어납니다.' },
+          { label: '활기찬 바 × 포근한 소파', desc: '첫 잔은 바에서 쉐이킹을 구경하고, 다음 잔은 레트로 소파에서 오붓한 대화를 이어가세요.' },
+          { label: '제철 차·과일 맞춤 엔진', desc: '신선한 과일과 대만 고산차가 수백 가지 중복 없는 맞춤 칵테일의 핵심 재료가 됩니다.' },
+          { label: '야식 맞춤 역페어링', desc: '가져온 닭튀김이나 루웨이 맛에 맞춰 바텐더가 느끼함을 싹 잡아주는 최적의 한 잔을 빚습니다.' },
+          { label: '티 칵테일 × 중식 도자기 주전자', desc: '우롱·진쉬안 티 칵테일을 레트로 찻주전자에 담아 시각과 향의 즐거움을 극대화합니다.' },
+          { label: '포장+배달 끊김 없는 야식', desc: '입장 전 옌청 맛집을 포장해 오고, 새벽에 출출하면 배달 피자까지 추가해 자유도 100%.' },
+          { label: '친구 집 같은 심야 홈파티', desc: '낮은 원목 테이블에 로컬 야식을 펼치고 따뜻한 소파에 기대어 가장 편안한 밤을 보냅니다.' },
+          { label: '전면 금연으로 오래 머물러도 상쾌', desc: '포근한 레트로 분위기와 실내 금연 정책이 만나 새벽까지 놀아도 옷이 깔끔하게 유지됩니다.' },
+          { label: '맑은 공기가 살리는 깊은 향', desc: '담배 연기 없이 잔에서 피어오르는 과일, 차, 토칭 허브의 다채로운 아로마를 온전히 즐깁니다.' },
+          { label: '논알코올도 동일한 장인 맞춤', desc: '술을 마시지 않는 일행도 똑같은 1:1 취향 상담으로 근사한 생과일·티 목테일을 즐깁니다.' },
+          { label: '모두가 안심하고 즐기는 밤', desc: '운전자는 목테일, 일행은 MRT 옌청푸역이나 택시로 누구나 마음 편히 귀가할 수 있습니다.' },
+          { label: '아이허 산책 후 옌청 야식 픽업', desc: '해 질 녘 아이허를 걷고 옌청 골목 명물 간식을 사 들고 들어와 완벽한 밤을 시작하세요.' },
+          { label: '항구 수변 야경 산책 벨트', desc: 'KPMC 벌집 야경에서 아이허 강변을 따라 우푸4로까지 이어지는 가오슝 대표 나이트 코스.' },
+          { label: '공연 뒤풀이 칵테일 아지트', desc: 'KPMC나 보얼예술특구에서 도보 몇 분! 공연의 여운을 즉흥 맞춤 칵테일로 이어갑니다.' },
+          { label: '오렌지선 역에서 바로 닿는 바', desc: 'MRT 옌청푸역에서 걸어오기 쉬워 평일 가벼운 한잔부터 주말 모임까지 교통 부담 제로.' }
+        ]
+      }
+    };
+
+    let currentLang = 'zh-TW';
+    try {
+      const savedLang = localStorage.getItem('hush_lang');
+      if (savedLang && I18N[savedLang]) currentLang = savedLang;
+    } catch (e) {}
+
+    function getUI() {
+      return I18N[currentLang].ui;
+    }
+
+    function getIslandText(data) {
+      const pack = I18N[currentLang];
+      if (pack && pack.islands && pack.islands[data.id]) {
+        return pack.islands[data.id];
+      }
+      return data;
+    }
+
+    function getCollabText(idx) {
+      const pack = I18N[currentLang];
+      if (pack && pack.collabs && pack.collabs[idx]) {
+        return pack.collabs[idx];
+      }
+      return COLLABS[idx];
+    }
+
+    function getPillarName(pillarKey) {
+      const ui = getUI();
+      const map = { H1: ui.pillarH1, U: ui.pillarU, S: ui.pillarS, H2: ui.pillarH2 };
+      return map[pillarKey] || PILLARS[pillarKey].name;
+    }
 
     // Time-of-day presets (Warm Clay Studio / Love River Dusk / Late-Night Bar)
     const TIME_PRESETS = {
@@ -2549,7 +3413,7 @@
         const labelEl = document.createElement('button');
         labelEl.className = 'island-label';
         labelEl.type = 'button';
-        labelEl.innerHTML = `<span class="dot" style="background:${PILLARS[data.pillar].color}"></span><span class="num">${data.num}</span><span>${data.title}</span>`;
+        labelEl.innerHTML = `<span class="dot" style="background:${PILLARS[data.pillar].color}"></span><span class="num">${data.num}</span><span class="label-title">${getIslandText(data).title}</span>`;
         labelEl.addEventListener('click', (e) => {
           e.stopPropagation();
           selectIsland(data.id);
@@ -2648,7 +3512,7 @@
         mascotState.islandId = islandId;
 
         if (showBubble) {
-          mascotBubble.textContent = entry.data.mascotLine;
+          mascotBubble.textContent = getIslandText(entry.data).mascotLine;
           mascotBubble.classList.add('show');
           clearTimeout(mascotState.bubbleTimer);
           mascotState.bubbleTimer = setTimeout(() => {
@@ -2956,23 +3820,24 @@
         });
       }
 
-      function selectIsland(islandId) {
+      function renderDrawerContent(islandId) {
         const entry = islandMap.get(islandId);
         if (!entry) return;
-        selectedId = islandId;
         const d = entry.data;
+        const tx = getIslandText(d);
         const p = PILLARS[d.pillar];
+        const ui = getUI();
 
-        drawerPillar.textContent = `${p.code}・${p.name}｜島嶼 #${d.num}`;
+        drawerPillar.textContent = `${p.code}・${getPillarName(d.pillar)}｜${ui.drawerIslandPrefix}${d.num}`;
         drawerPillar.style.background = p.color;
         drawerEmoji.textContent = d.emoji;
-        drawerTitle.textContent = d.title;
-        drawerSubtitle.textContent = d.subtitle;
-        drawerQuote.textContent = d.quote;
-        drawerCount.textContent = `${d.policies.length} 項`;
+        drawerTitle.textContent = tx.title;
+        drawerSubtitle.textContent = tx.subtitle;
+        drawerQuote.textContent = tx.quote;
+        drawerCount.textContent = ui.drawerItemsUnit(tx.policies.length);
         drawerIndex.textContent = `${d.num} / ${String(ISLANDS.length).padStart(2, '0')}`;
 
-        drawerPolicies.innerHTML = d.policies.map((pol, idx) => `
+        drawerPolicies.innerHTML = tx.policies.map((pol, idx) => `
           <div class="policy-card">
             <div class="policy-card-head">
               <span class="policy-idx">${d.num}-${idx + 1}</span>
@@ -2982,18 +3847,20 @@
           </div>
         `).join('');
 
-        const related = COLLABS.filter((c) => c.from === islandId || c.to === islandId);
-        drawerCollabCount.textContent = `${related.length} 條串聯`;
-        drawerCollabs.innerHTML = related.map((c) => {
+        const related = COLLABS.map((c, idx) => ({ c, idx })).filter(({ c }) => c.from === islandId || c.to === islandId);
+        drawerCollabCount.textContent = ui.drawerLinksUnit(related.length);
+        drawerCollabs.innerHTML = related.map(({ c, idx }) => {
           const otherId = c.from === islandId ? c.to : c.from;
-          const other = islandMap.get(otherId).data;
+          const otherData = islandMap.get(otherId).data;
+          const otherTx = getIslandText(otherData);
+          const ctx = getCollabText(idx);
           return `
             <button class="collab-item" type="button" data-jump="${otherId}">
               <div class="collab-top">
-                <span>🔗 ${c.label}</span>
-                <span>${other.emoji} ${other.title} ↗</span>
+                <span>🔗 ${ctx.label}</span>
+                <span>${otherData.emoji} ${otherTx.title} ↗</span>
               </div>
-              <div class="collab-desc">${c.desc}</div>
+              <div class="collab-desc">${ctx.desc}</div>
             </button>
           `;
         }).join('');
@@ -3001,6 +3868,13 @@
         drawerCollabs.querySelectorAll('[data-jump]').forEach((btn) => {
           btn.addEventListener('click', () => selectIsland(btn.dataset.jump));
         });
+      }
+
+      function selectIsland(islandId) {
+        const entry = islandMap.get(islandId);
+        if (!entry) return;
+        selectedId = islandId;
+        renderDrawerContent(islandId);
 
         drawer.classList.add('open');
         drawer.setAttribute('aria-hidden', 'false');
@@ -3060,12 +3934,12 @@
         tourActive = false;
         clearInterval(tourTimer);
         btnTour.classList.remove('accent-active');
-        btnTour.textContent = '🧭 巡禮導覽';
+        btnTour.textContent = getUI().btnTour;
       }
       function startTour() {
         tourActive = true;
         btnTour.classList.add('accent-active');
-        btnTour.textContent = '⏸ 停止導覽';
+        btnTour.textContent = getUI().btnTourStop;
         showAllLines = true;
         btnLines.classList.add('accent-active');
         tourIndex = selectedId ? (islandMap.get(selectedId).index + 1) % ISLANDS.length : 0;
@@ -3130,45 +4004,77 @@
 
       function computeRecipe() {
         const { strength, flavor, snack } = matcherState;
-        const vesselMap = {
-          tea: '復古中式瓷壺＋小茶杯',
-          fruit: '寬口冰鎮 Coupe 高腳杯',
-          floral: '典雅波紋鬱金香玻璃杯',
-          woody: '厚底手切老冰威士忌杯'
-        };
-        const baseMap = {
-          light: '台灣高山烏龍浸漬琴酒（輕酒感）',
-          medium: '花果調蘭姆酒與清香白葡萄利口酒',
-          strong: '陳年波本威士忌與烘烤苦艾酒',
-          zero: '冷萃金萱茶底與手工柑橘草本糖漿（0% 酒精）'
-        };
-        const namePrefix = {
-          tea: '鹽埕茶韻・',
-          fruit: '港都果香・',
-          floral: '愛河晚風・',
-          woody: '五福深夜・'
-        }[flavor];
-        const nameSuffix = {
-          light: '微醺青瓷壺',
-          medium: '層次特調',
-          strong: '慢酌重奏',
-          zero: '零酒精微氣泡'
-        }[strength];
-        const snackPair = {
-          fried: '微酸果韻與茶單寧完美切開鹽酥雞油香，一口炸物一口特調超涮嘴！',
-          luwei: '清爽草本與回甘尾韻托出鹽埕滷味的香料層次，越喝越順口。',
-          sweet: '輕盈酸香平衡宵夜甜度，讓深夜味蕾收尾清爽無負擔。',
-          none: '細緻前中後調適合放慢步調，伴著暖黃燈光慢慢聊到凌晨。'
-        }[snack];
+        const ui = getUI();
+        const rd = ui.recipeData;
+        const rl = ui.recipeLabels;
 
         matcherState.targetIsland = strength === 'zero' ? 'mocktail' : (flavor === 'tea' ? 'vessels' : (snack === 'fried' || snack === 'luwei' ? 'byof' : 'bespoke'));
 
-        document.getElementById('recipe-name').textContent = `🍸 ${namePrefix}${nameSuffix}`;
+        document.getElementById('recipe-name').textContent = `🍸 ${rd.namePrefix[flavor]}${rd.nameSuffix[strength]}`;
         document.getElementById('recipe-meta').innerHTML =
-          `<strong>推薦酒底：</strong>${baseMap[strength]}<br />` +
-          `<strong>驚喜器皿：</strong>${vesselMap[flavor]}<br />` +
-          `<strong>餐酒亮點：</strong>${snackPair}`;
+          `<strong>${rl.base}</strong>${rd.baseMap[strength]}<br />` +
+          `<strong>${rl.vessel}</strong>${rd.vesselMap[flavor]}<br />` +
+          `<strong>${rl.pair}</strong>${rd.snackPair[snack]}`;
       }
+
+      // ==================== LIVE LANGUAGE SWITCHING ====================
+      function applyLanguage(lang) {
+        if (!I18N[lang]) return;
+        currentLang = lang;
+        try { localStorage.setItem('hush_lang', lang); } catch (e) {}
+
+        const pack = I18N[lang];
+        const ui = pack.ui;
+        document.documentElement.lang = pack.htmlLang;
+        document.title = pack.pageTitle;
+
+        document.querySelectorAll('[data-lang]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.dataset.i18n;
+          if (typeof ui[key] === 'string') el.textContent = ui[key];
+        });
+
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+          const key = el.dataset.i18nHtml;
+          if (typeof ui[key] === 'string') el.innerHTML = ui[key];
+        });
+
+        document.querySelectorAll('[data-i18n-title]').forEach((el) => {
+          const key = el.dataset.i18nTitle;
+          if (typeof ui[key] === 'string') el.title = ui[key];
+        });
+
+        btnTour.textContent = tourActive ? ui.btnTourStop : ui.btnTour;
+
+        // Update all 12 floating 3D island labels
+        islandMap.forEach((entry) => {
+          const titleSpan = entry.labelEl.querySelector('.label-title');
+          if (titleSpan) titleSpan.textContent = getIslandText(entry.data).title;
+        });
+
+        // Update open drawer immediately
+        if (selectedId) {
+          renderDrawerContent(selectedId);
+        }
+
+        // Update mascot speech bubble
+        const hostEntry = islandMap.get(mascotState.islandId);
+        if (selectedId && hostEntry) {
+          mascotBubble.textContent = getIslandText(hostEntry.data).mascotLine;
+        } else {
+          mascotBubble.textContent = ui.initialBubble;
+        }
+
+        // Update cocktail matcher result
+        computeRecipe();
+      }
+
+      document.querySelectorAll('[data-lang]').forEach((btn) => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+      });
 
       document.querySelectorAll('#matcher-modal .choice-grid').forEach((grid) => {
         const group = grid.dataset.group;
@@ -3376,6 +4282,7 @@
       }
 
       // Kick off
+      applyLanguage(currentLang);
       refreshVisualState();
       animate();
 
