@@ -15,7 +15,7 @@ function doPost(e) {
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(
       data.type === 'islander'
-        ? ['Timestamp', 'IslanderID', 'Nickname', 'Email', 'Phone', 'Avatar', 'Vibe', 'Adult']
+        ? ['Timestamp', 'IslanderID', 'Nickname', 'Email', 'Phone', 'Avatar', 'FigureType', 'Vibe', 'Adult']
         : ['Timestamp', 'Action', 'BibNo', 'EventID', 'EventTitle', 'IslanderID', 'Nickname', 'Email', 'Phone', 'Division', 'Note']
     );
   }
@@ -28,6 +28,7 @@ function doPost(e) {
       data.email,
       data.phone || '',
       data.avatar,
+      data.figure_type || 'male',
       data.vibe,
       data.is_adult
     ]);

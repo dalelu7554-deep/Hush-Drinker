@@ -6,6 +6,7 @@ create table if not exists islanders (
   email text not null,
   phone text,
   avatar text,
+  figure_type text default 'male',
   vibe text,
   is_adult boolean default true,
   updated_at timestamptz default now()

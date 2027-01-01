@@ -1073,6 +1073,52 @@
       transform: scale(1.08);
     }
 
+    .figure-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .figure-opt {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 8px 6px;
+      border-radius: 13px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.18s ease;
+    }
+
+    .figure-opt .fig-ic {
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .figure-opt:hover {
+      border-color: var(--amber);
+      background: #FFF8EE;
+    }
+
+    .figure-opt.selected {
+      border-color: var(--terracotta);
+      background: #FFEEDB;
+      color: var(--terracotta);
+      box-shadow: 0 4px 12px rgba(217, 107, 56, 0.2);
+    }
+
+    @media (max-width: 480px) {
+      .figure-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
     .check-row {
       display: flex;
       align-items: flex-start;
@@ -1835,7 +1881,16 @@
       <!-- Logged-out Login Form -->
       <form id="auth-form">
         <div class="field-group">
-          <label class="field-label" data-i18n="authAvatarLabel">選擇你的微醺頭像</label>
+          <label class="field-label" data-i18n="authFigureLabel">選擇你的 3D 人偶造型</label>
+          <div class="figure-grid" id="figure-picker">
+            <button type="button" class="figure-opt selected" data-figure="male"><span class="fig-ic">👦</span><span data-i18n="figMale">男生</span></button>
+            <button type="button" class="figure-opt" data-figure="female"><span class="fig-ic">👧</span><span data-i18n="figFemale">女生</span></button>
+            <button type="button" class="figure-opt" data-figure="animal"><span class="fig-ic">🐻</span><span data-i18n="figAnimal">動物</span></button>
+            <button type="button" class="figure-opt" data-figure="lego"><span class="fig-ic">🧱</span><span data-i18n="figLego">樂高人物</span></button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" data-i18n="authAvatarLabel">選擇你的微醺頭像與配色</label>
           <div class="avatar-picker" id="avatar-picker">
             <button type="button" class="avatar-opt selected" data-avatar="🥃">🥃</button>
             <button type="button" class="avatar-opt" data-avatar="🍸">🍸</button>
@@ -1888,6 +1943,16 @@
             </div>
           </div>
           <div class="sync-pill" id="pp-sync-pill">💾 本地 Demo 模式</div>
+        </div>
+
+        <div class="field-group" style="margin-bottom:12px;">
+          <label class="field-label" data-i18n="ppFigureLabel">一鍵變換我的 3D 人偶造型</label>
+          <div class="figure-grid" id="pp-figure-picker">
+            <button type="button" class="figure-opt" data-pp-figure="male"><span class="fig-ic">👦</span><span data-i18n="figMale">男生</span></button>
+            <button type="button" class="figure-opt" data-pp-figure="female"><span class="fig-ic">👧</span><span data-i18n="figFemale">女生</span></button>
+            <button type="button" class="figure-opt" data-pp-figure="animal"><span class="fig-ic">🐻</span><span data-i18n="figAnimal">動物</span></button>
+            <button type="button" class="figure-opt" data-pp-figure="lego"><span class="fig-ic">🧱</span><span data-i18n="figLego">樂高人物</span></button>
+          </div>
         </div>
 
         <div class="section-heading" style="margin-top:10px;">
@@ -2005,6 +2070,7 @@
   email text not null,
   phone text,
   avatar text,
+  figure_type text default 'male',
   vibe text,
   is_adult boolean default true,
   updated_at timestamptz default now()
@@ -2039,11 +2105,11 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
   var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
   if (sheet.getLastRow() === 0) {
     sheet.appendRow(data.type === 'islander'
-      ? ['Timestamp','IslanderID','Nickname','Email','Phone','Avatar','Vibe','Adult']
+      ? ['Timestamp','IslanderID','Nickname','Email','Phone','Avatar','FigureType','Vibe','Adult']
       : ['Timestamp','Action','BibNo','EventID','EventTitle','IslanderID','Nickname','Email','Phone','Division','Note']);
   }
   if (data.type === 'islander') {
-    sheet.appendRow([new Date(), data.islander_id, data.nickname, data.email, data.phone || '', data.avatar, data.vibe, data.is_adult]);
+    sheet.appendRow([new Date(), data.islander_id, data.nickname, data.email, data.phone || '', data.avatar, data.figure_type || 'male', data.vibe, data.is_adult]);
   } else {
     sheet.appendRow([new Date(), data.action || 'register', data.bib_no, data.event_id, data.event_title, data.islander_id, data.nickname, data.email, data.phone || '', data.division, data.note || '']);
   }
@@ -3703,6 +3769,60 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
     Object.keys(EXTRA_I18N_V2).forEach((lang) => {
       Object.assign(I18N[lang].ui, EXTRA_I18N_V2[lang]);
     });
+
+    const EXTRA_I18N_V3 = {
+      'zh-TW': {
+        authFigureLabel: '選擇你的 3D 人偶造型',
+        ppFigureLabel: '一鍵變換我的 3D 人偶造型',
+        figMale: '男生',
+        figFemale: '女生',
+        figAnimal: '動物',
+        figLego: '樂高人物',
+        toastFigureChanged: (label) => `✨ 你的 3D 人偶已變身為「${label}」！`
+      },
+      en: {
+        authFigureLabel: 'Choose your 3D figurine style',
+        ppFigureLabel: 'Switch my 3D figurine style',
+        figMale: 'Male',
+        figFemale: 'Female',
+        figAnimal: 'Animal',
+        figLego: 'LEGO Figure',
+        toastFigureChanged: (label) => `✨ Your 3D figurine switched to "${label}"!`
+      },
+      ja: {
+        authFigureLabel: '3Dミニ人形のタイプを選択',
+        ppFigureLabel: '自分の3D人形をワンクリック変身',
+        figMale: '男性',
+        figFemale: '女性',
+        figAnimal: '動物',
+        figLego: 'レゴ風キャラ',
+        toastFigureChanged: (label) => `✨ 3D人形が「${label}」に変身しました！`
+      },
+      ko: {
+        authFigureLabel: '3D 인형 스타일 선택',
+        ppFigureLabel: '내 3D 인형 스타일 원클릭 변경',
+        figMale: '남자',
+        figFemale: '여자',
+        figAnimal: '동물',
+        figLego: '레고 피규어',
+        toastFigureChanged: (label) => `✨ 내 3D 인형이 "${label}"(으)로 변신했어요!`
+      }
+    };
+
+    Object.keys(EXTRA_I18N_V3).forEach((lang) => {
+      Object.assign(I18N[lang].ui, EXTRA_I18N_V3[lang]);
+    });
+
+    function getFigureTypeLabel(figType) {
+      const ui = getUI();
+      const map = {
+        male: `👦 ${ui.figMale}`,
+        female: `👧 ${ui.figFemale}`,
+        animal: `🐻 ${ui.figAnimal}`,
+        lego: `🧱 ${ui.figLego}`
+      };
+      return map[figType] || map.male;
+    }
 
     function getCrawlEventText(eventId) {
       const pack = I18N[currentLang];
@@ -5732,6 +5852,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
               email: profile.email,
               phone: profile.phone || '',
               avatar: profile.avatar,
+              figure_type: profile.figureType || 'male',
               vibe: profile.vibe,
               is_adult: !!profile.isAdult
             })
@@ -5749,6 +5870,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
               email: profile.email,
               phone: profile.phone || '',
               avatar: profile.avatar,
+              figure_type: profile.figureType || 'male',
               vibe: profile.vibe,
               is_adult: !!profile.isAdult
             })
@@ -5906,6 +6028,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       const cloudModal = document.getElementById('cloud-modal');
 
       let selectedAvatar = '🥃';
+      let selectedFigureType = 'male';
       let pendingCrawlEventId = null;
       let crawlViewMode = 'list'; // 'list' | 'reg' | 'bib'
       let activeModalEventId = null;
@@ -5931,8 +6054,11 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           document.getElementById('pp-avatar').textContent = currentUser.avatar;
           document.getElementById('pp-id').textContent = `PASSPORT · ${currentUser.id}`;
           document.getElementById('pp-name').textContent = currentUser.nickname;
-          document.getElementById('pp-meta').textContent = `${getVibeLabel(currentUser.vibe)} · ${currentUser.email}`;
+          document.getElementById('pp-meta').textContent = `${getFigureTypeLabel(currentUser.figureType || 'male')} · ${getVibeLabel(currentUser.vibe)} · ${currentUser.email}`;
           document.getElementById('pp-sync-pill').textContent = getCloudStatusText();
+          document.querySelectorAll('#pp-figure-picker [data-pp-figure]').forEach((b) => {
+            b.classList.toggle('selected', b.dataset.ppFigure === (currentUser.figureType || 'male'));
+          });
 
           const myRegs = userRegs.filter((r) => r.email === currentUser.email);
           document.getElementById('pp-run-count').textContent = ui.drawerItemsUnit(myRegs.length);
@@ -5973,6 +6099,29 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         });
       });
 
+      document.querySelectorAll('#figure-picker .figure-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#figure-picker .figure-opt').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedFigureType = btn.dataset.figure;
+        });
+      });
+
+      document.querySelectorAll('#pp-figure-picker [data-pp-figure]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (!currentUser) return;
+          currentUser.figureType = btn.dataset.ppFigure;
+          saveLocalStore();
+          upsertRosterProfile(currentUser);
+          syncIslanderFigurines();
+          renderPassportModal();
+          if (rosterModal.classList.contains('open')) renderRosterModal();
+          showToast(getUI().toastFigureChanged(getFigureTypeLabel(currentUser.figureType)));
+          syncIslanderToCloud(currentUser);
+          focusFigurine(currentUser.id);
+        });
+      });
+
       authForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const nickname = document.getElementById('auth-name').value.trim();
@@ -5989,6 +6138,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           email,
           phone,
           avatar: selectedAvatar,
+          figureType: selectedFigureType,
           vibe,
           isAdult,
           joinedAt: new Date().toISOString()
@@ -6294,21 +6444,21 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
 
       // ==================== LIVE CLOCK + ISLANDER STATS + 3D CLAY FIGURINES ====================
       const SEED_ISLANDERS = [
-        { id: 'HUSH-0102', nickname: '小美', avatar: '🍸', vibe: 'explorer', islandId: 'bespoke' },
-        { id: 'HUSH-0108', nickname: '阿凱', avatar: '🍗', vibe: 'foodie', islandId: 'byof' },
-        { id: 'HUSH-0115', nickname: 'Yuki', avatar: '🫖', vibe: 'tea', islandId: 'vessels' },
-        { id: 'HUSH-0124', nickname: 'Mina', avatar: '🍊', vibe: 'tea', islandId: 'tea-fruit' },
-        { id: 'HUSH-0137', nickname: 'Leo', avatar: '🌊', vibe: 'explorer', islandId: 'love-river' },
-        { id: 'HUSH-0149', nickname: '阿志', avatar: '🥃', vibe: 'mocktail', islandId: 'cozy-lounge' }
+        { id: 'HUSH-0102', nickname: '小美', avatar: '🍸', figureType: 'female', vibe: 'explorer', islandId: 'bespoke' },
+        { id: 'HUSH-0108', nickname: '阿凱', avatar: '🍗', figureType: 'lego', vibe: 'foodie', islandId: 'byof' },
+        { id: 'HUSH-0115', nickname: 'Yuki', avatar: '🫖', figureType: 'female', vibe: 'tea', islandId: 'vessels' },
+        { id: 'HUSH-0124', nickname: 'Mina', avatar: '🍊', figureType: 'animal', vibe: 'tea', islandId: 'tea-fruit' },
+        { id: 'HUSH-0137', nickname: 'Leo', avatar: '🌊', figureType: 'male', vibe: 'explorer', islandId: 'love-river' },
+        { id: 'HUSH-0149', nickname: '阿志', avatar: '🥃', figureType: 'animal', vibe: 'mocktail', islandId: 'cozy-lounge' }
       ];
 
       const AVATAR_STYLES = {
-        '🥃': { body: 0xD98245, hat: 0x7A4930, hair: 0x3D2B22, style: 'beret' },
-        '🍸': { body: 0xE67E8A, hat: 0x86C7B5, hair: 0x4A332A, style: 'glass' },
-        '🫖': { body: 0x7CB59E, hat: 0xE8C882, hair: 0x2F2623, style: 'cap' },
-        '🍊': { body: 0xF2A241, hat: 0x6AA862, hair: 0x4C3222, style: 'orange' },
-        '🍗': { body: 0xE5B84B, hat: 0xD95B38, hair: 0x382820, style: 'snack' },
-        '🌊': { body: 0x6B9FD0, hat: 0xFFF2D6, hair: 0x332A26, style: 'bucket' }
+        '🥃': { body: 0xD98245, hat: 0x7A4930, hair: 0x3D2B22, style: 'beret', animalFur: 0xB87E52, animalKind: 'bear' },
+        '🍸': { body: 0xE67E8A, hat: 0x86C7B5, hair: 0x4A332A, style: 'glass', animalFur: 0xF5D7C6, animalKind: 'cat' },
+        '🫖': { body: 0x7CB59E, hat: 0xE8C882, hair: 0x2F2623, style: 'cap', animalFur: 0xFAF3E6, animalKind: 'bunny' },
+        '🍊': { body: 0xF2A241, hat: 0x6AA862, hair: 0x4C3222, style: 'orange', animalFur: 0xE49B54, animalKind: 'shiba' },
+        '🍗': { body: 0xE5B84B, hat: 0xD95B38, hair: 0x382820, style: 'snack', animalFur: 0xC98E5B, animalKind: 'bear' },
+        '🌊': { body: 0x6B9FD0, hat: 0xFFF2D6, hair: 0x332A26, style: 'bucket', animalFur: 0xC4D6E0, animalKind: 'cat' }
       };
 
       const BASE_HISTORICAL_ISLANDERS = 122;
@@ -6324,6 +6474,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           nickname: profile.nickname,
           email: profile.email || '',
           avatar: profile.avatar || '🥃',
+          figureType: profile.figureType || 'male',
           vibe: profile.vibe || 'explorer',
           islandId: selectedId || 'center'
         };
@@ -6343,6 +6494,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
             nickname: currentUser.nickname,
             email: currentUser.email,
             avatar: currentUser.avatar || '🥃',
+            figureType: currentUser.figureType || 'male',
             vibe: currentUser.vibe || 'explorer',
             islandId: selectedId || 'center'
           });
@@ -6355,130 +6507,432 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       const islanderActors = new Map(); // id -> { profile, isMe, mesh, leftArm, rightArm, halo, tagEl, islandId, startPos, targetPos, hopT, offsetAngle, offsetRad, phase, nextWanderAt }
       let showFigurineTags = true;
 
-      function createIslanderFigurine(profile, isMe) {
-        const st = AVATAR_STYLES[profile.avatar] || AVATAR_STYLES['🥃'];
-        const g = new THREE.Group();
-        const scale = isMe ? 0.94 : 0.78;
-        g.scale.set(scale, scale, scale);
-
-        // Chubby little clay shoes
-        const shoeMat = clayMat(0x4A3A32);
-        [-0.065, 0.065].forEach((sx) => {
-          const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), shoeMat);
-          shoe.scale.set(1.0, 0.65, 1.35);
-          shoe.position.set(sx, 0.04, 0.02);
-          shoe.castShadow = true;
-          g.add(shoe);
-        });
-
-        // Cute pastel clay torso
-        const torso = createCapsule(0.135, 0.34, clayMat(st.body));
-        torso.position.y = 0.24;
-        g.add(torso);
-
-        // Cute tiny arms that wave gently
-        const armMat = clayMat(st.body);
-        const leftArm = new THREE.Group();
-        leftArm.position.set(-0.145, 0.31, 0);
-        const lMesh = createCapsule(0.042, 0.16, armMat);
-        lMesh.position.set(-0.02, -0.05, 0.02);
-        lMesh.rotation.z = 0.42;
-        leftArm.add(lMesh);
-        g.add(leftArm);
-
-        const rightArm = new THREE.Group();
-        rightArm.position.set(0.145, 0.31, 0);
-        const rMesh = createCapsule(0.042, 0.16, armMat);
-        rMesh.position.set(0.02, -0.05, 0.02);
-        rMesh.rotation.z = -0.42;
-        rightArm.add(rMesh);
-        g.add(rightArm);
-
-        // Round clay head + rosy cheeks + glossy dot eyes
-        const head = new THREE.Mesh(new THREE.SphereGeometry(0.165, 16, 14), clayMat(0xFAD9BE));
-        head.position.y = 0.53;
-        head.castShadow = true;
-        g.add(head);
-
-        const eyeMat = clayMat(0x281E19, { roughness: 0.2, noBump: true });
-        [-0.052, 0.052].forEach((ex) => {
-          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeMat);
-          eye.position.set(ex, 0.54, 0.148);
-          g.add(eye);
-        });
-        const blushMat = clayMat(0xF5989D, { roughness: 0.7, noBump: true });
-        [-0.095, 0.095].forEach((bx) => {
-          const blush = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), blushMat);
-          blush.scale.set(1.2, 0.7, 0.5);
-          blush.position.set(bx, 0.50, 0.135);
-          g.add(blush);
-        });
-
-        // Hair cap
-        const hair = new THREE.Mesh(
-          new THREE.SphereGeometry(0.172, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.54),
-          clayMat(st.hair)
-        );
-        hair.position.y = 0.555;
-        hair.rotation.x = -0.22;
-        g.add(hair);
-
-        // Signature cute hat / accessory matching avatar
+      function attachAvatarAccessory(g, rightArm, st, topY) {
         if (st.style === 'beret') {
           const beret = new THREE.Mesh(new THREE.SphereGeometry(0.145, 12, 10), clayMat(st.hat));
           beret.scale.set(1.15, 0.42, 1.15);
-          beret.position.set(0.03, 0.71, -0.02);
+          beret.position.set(0.03, topY, -0.02);
           beret.rotation.z = -0.22;
           beret.castShadow = true;
           g.add(beret);
         } else if (st.style === 'glass') {
-          const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.032, 8, 16), clayMat(st.hat));
-          scarf.rotation.x = Math.PI / 2;
-          scarf.position.y = 0.39;
-          g.add(scarf);
           const cup = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.09, 10), clayMat(0xFFF5E6, { roughness: 0.35 }));
           cup.rotation.x = Math.PI;
           cup.position.set(0.05, 0.02, 0.08);
           rightArm.add(cup);
         } else if (st.style === 'cap') {
-          const cap = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.12, 14), clayMat(st.hat));
-          cap.position.y = 0.72;
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(0.175, 0.115, 14), clayMat(st.hat));
+          cap.position.y = topY + 0.01;
           cap.castShadow = true;
           g.add(cap);
         } else if (st.style === 'orange') {
-          const bob = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), clayMat(0xF58A2C));
-          bob.position.y = 0.74;
+          const bob = new THREE.Mesh(new THREE.SphereGeometry(0.062, 10, 10), clayMat(0xF58A2C));
+          bob.position.y = topY + 0.03;
           g.add(bob);
-          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), clayMat(st.hat));
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.034, 8, 8), clayMat(st.hat));
           leaf.scale.set(1.5, 0.5, 0.8);
-          leaf.position.set(0.05, 0.78, 0);
+          leaf.position.set(0.05, topY + 0.07, 0);
           g.add(leaf);
         } else if (st.style === 'snack') {
           const bag = createRoundedBox(0.11, 0.13, 0.08, 0.02, clayMat(0xD8A878));
           bag.position.set(0.04, -0.10, 0.06);
           rightArm.add(bag);
-          const headband = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.024, 8, 16), clayMat(st.hat));
-          headband.rotation.x = Math.PI / 2.2;
-          headband.position.y = 0.63;
-          g.add(headband);
         } else if (st.style === 'bucket') {
-          const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.22, 0.035, 16), clayMat(st.hat));
-          brim.position.y = 0.67;
+          const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.195, 0.215, 0.032, 16), clayMat(st.hat));
+          brim.position.y = topY - 0.03;
           g.add(brim);
-          const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.10, 14), clayMat(st.hat));
-          crown.position.y = 0.73;
+          const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.145, 0.095, 14), clayMat(st.hat));
+          crown.position.y = topY + 0.02;
           g.add(crown);
         }
+      }
 
-        // Golden floating halo for the logged-in user's own clay figurine!
+      function createIslanderFigurine(profile, isMe) {
+        const st = AVATAR_STYLES[profile.avatar] || AVATAR_STYLES['🥃'];
+        const figType = profile.figureType || 'male';
+        const g = new THREE.Group();
+        const scale = isMe ? 0.96 : 0.80;
+        g.scale.set(scale, scale, scale);
+
+        const eyeMat = clayMat(0x241B16, { roughness: 0.18, noBump: true });
+        const blushMat = clayMat(0xF5989D, { roughness: 0.7, noBump: true });
+        const leftArm = new THREE.Group();
+        const rightArm = new THREE.Group();
+        let haloY = 0.92;
+
+        if (figType === 'lego') {
+          // ===== 🧱 CLASSIC LEGO MINIFIGURE =====
+          const legoMat = (col) => clayMat(col, { roughness: 0.26, metalness: 0.04, noBump: true });
+          const yellowMat = legoMat(0xFFD028);
+          const legMat = legoMat(0x3B5B8C);
+          const torsoMat = legoMat(st.body);
+
+          // Blocky dual LEGO legs + hip brick
+          [-0.068, 0.068].forEach((lx) => {
+            const leg = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.22, 0.12), legMat);
+            leg.position.set(lx, 0.11, 0);
+            leg.castShadow = true;
+            g.add(leg);
+            const foot = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.055, 0.16), legMat);
+            foot.position.set(lx, 0.028, 0.022);
+            foot.castShadow = true;
+            g.add(foot);
+          });
+          const hips = new THREE.Mesh(new THREE.BoxGeometry(0.25, 0.075, 0.13), legMat);
+          hips.position.y = 0.23;
+          hips.castShadow = true;
+          g.add(hips);
+
+          // Iconic trapezoidal LEGO brick torso
+          const torsoGeo = new THREE.CylinderGeometry(0.145, 0.185, 0.26, 4);
+          torsoGeo.rotateY(Math.PI / 4);
+          const torso = new THREE.Mesh(torsoGeo, torsoMat);
+          torso.scale.set(1.05, 1, 0.62);
+          torso.position.y = 0.39;
+          torso.castShadow = true;
+          g.add(torso);
+
+          // Neck post
+          const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.06, 12), yellowMat);
+          neck.position.y = 0.54;
+          g.add(neck);
+
+          // Classic bright yellow cylindrical LEGO head + signature top stud!
+          const lHead = new THREE.Mesh(new THREE.CylinderGeometry(0.145, 0.145, 0.22, 20), yellowMat);
+          lHead.position.y = 0.67;
+          lHead.castShadow = true;
+          g.add(lHead);
+          const lHeadTop = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.145, 0.03, 20), yellowMat);
+          lHeadTop.position.y = 0.79;
+          g.add(lHeadTop);
+          const stud = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.068, 0.055, 16), yellowMat);
+          stud.position.y = 0.83;
+          stud.castShadow = true;
+          g.add(stud);
+
+          // Classic LEGO eyes & curved grin
+          [-0.048, 0.048].forEach((ex) => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.02, 8, 8), eyeMat);
+            eye.position.set(ex, 0.69, 0.142);
+            g.add(eye);
+          });
+          const smile = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.011, 6, 12, Math.PI), eyeMat);
+          smile.rotation.z = Math.PI;
+          smile.position.set(0, 0.645, 0.14);
+          g.add(smile);
+
+          // Classic LEGO arms + yellow C-clamp claw hands
+          leftArm.position.set(-0.165, 0.46, 0);
+          const la = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.042, 0.18, 10), torsoMat);
+          la.position.set(-0.025, -0.07, 0.02);
+          la.rotation.z = 0.22;
+          leftArm.add(la);
+          const lClaw = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.015, 8, 12, Math.PI * 1.45), yellowMat);
+          lClaw.position.set(-0.045, -0.17, 0.04);
+          lClaw.rotation.y = Math.PI / 2;
+          leftArm.add(lClaw);
+          g.add(leftArm);
+
+          rightArm.position.set(0.165, 0.46, 0);
+          const ra = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.042, 0.18, 10), torsoMat);
+          ra.position.set(0.025, -0.07, 0.02);
+          ra.rotation.z = -0.22;
+          rightArm.add(ra);
+          const rClaw = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.015, 8, 12, Math.PI * 1.45), yellowMat);
+          rClaw.position.set(0.045, -0.17, 0.04);
+          rClaw.rotation.y = -Math.PI / 2;
+          rightArm.add(rClaw);
+          g.add(rightArm);
+
+          // Cute glossy LEGO brick cap visor on head
+          const lCap = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.155, 0.06, 18), legoMat(st.hat));
+          lCap.position.y = 0.79;
+          g.add(lCap);
+          const visor = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.024, 0.12), legoMat(st.hat));
+          visor.position.set(0, 0.765, 0.13);
+          g.add(visor);
+          haloY = 1.02;
+
+        } else if (figType === 'animal') {
+          // ===== 🐻 ADORABLE CLAY ANIMAL (Bear / Cat / Bunny / Shiba) =====
+          const furMat = clayMat(st.animalFur);
+          const creamMat = clayMat(0xFFF3E2);
+          const pinkMat = clayMat(0xF5A8B0);
+
+          // Chubby little paws
+          [-0.07, 0.07].forEach((sx) => {
+            const paw = new THREE.Mesh(new THREE.SphereGeometry(0.058, 10, 8), furMat);
+            paw.scale.set(1.0, 0.72, 1.25);
+            paw.position.set(sx, 0.042, 0.02);
+            paw.castShadow = true;
+            g.add(paw);
+          });
+
+          // Sweater body + fluffy round tail!
+          const torso = createCapsule(0.145, 0.34, clayMat(st.body));
+          torso.position.y = 0.24;
+          g.add(torso);
+          const belly = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), creamMat);
+          belly.scale.set(1, 1.1, 0.5);
+          belly.position.set(0, 0.23, 0.11);
+          g.add(belly);
+          const tail = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 10), creamMat);
+          tail.position.set(0, 0.16, -0.16);
+          tail.castShadow = true;
+          g.add(tail);
+
+          // Cute animal arms
+          leftArm.position.set(-0.15, 0.30, 0);
+          const la = createCapsule(0.045, 0.15, furMat);
+          la.position.set(-0.02, -0.04, 0.02);
+          la.rotation.z = 0.45;
+          leftArm.add(la);
+          g.add(leftArm);
+
+          rightArm.position.set(0.15, 0.30, 0);
+          const ra = createCapsule(0.045, 0.15, furMat);
+          ra.position.set(0.02, -0.04, 0.02);
+          ra.rotation.z = -0.45;
+          rightArm.add(ra);
+          g.add(rightArm);
+
+          // Round plush animal head + cream muzzle + cute nose
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.175, 16, 14), furMat);
+          head.position.y = 0.53;
+          head.castShadow = true;
+          g.add(head);
+
+          const snout = new THREE.Mesh(new THREE.SphereGeometry(0.072, 12, 10), creamMat);
+          snout.scale.set(1.15, 0.85, 0.85);
+          snout.position.set(0, 0.495, 0.155);
+          g.add(snout);
+          const nose = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8), eyeMat);
+          nose.scale.set(1.2, 0.85, 0.9);
+          nose.position.set(0, 0.515, 0.215);
+          g.add(nose);
+
+          [-0.06, 0.06].forEach((ex) => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.023, 8, 8), eyeMat);
+            eye.position.set(ex, 0.555, 0.158);
+            g.add(eye);
+          });
+          [-0.105, 0.105].forEach((bx) => {
+            const blush = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), blushMat);
+            blush.scale.set(1.2, 0.7, 0.5);
+            blush.position.set(bx, 0.51, 0.14);
+            g.add(blush);
+          });
+
+          // Species-specific cute ears!
+          if (st.animalKind === 'bunny') {
+            [-0.085, 0.085].forEach((ex, i) => {
+              const ear = createCapsule(0.042, 0.24, furMat);
+              ear.position.set(ex, 0.76, 0);
+              ear.rotation.z = i === 0 ? 0.18 : -0.18;
+              g.add(ear);
+              const inner = createCapsule(0.022, 0.16, pinkMat);
+              inner.position.set(ex, 0.76, 0.024);
+              inner.rotation.z = i === 0 ? 0.18 : -0.18;
+              g.add(inner);
+            });
+            haloY = 1.02;
+          } else if (st.animalKind === 'cat' || st.animalKind === 'shiba') {
+            [-0.105, 0.105].forEach((ex, i) => {
+              const ear = new THREE.Mesh(new THREE.ConeGeometry(0.062, 0.14, 4), furMat);
+              ear.position.set(ex, 0.70, 0.01);
+              ear.rotation.z = i === 0 ? 0.28 : -0.28;
+              ear.castShadow = true;
+              g.add(ear);
+              const inner = new THREE.Mesh(new THREE.ConeGeometry(0.034, 0.085, 4), pinkMat);
+              inner.position.set(ex, 0.695, 0.032);
+              inner.rotation.z = i === 0 ? 0.28 : -0.28;
+              g.add(inner);
+            });
+            haloY = 0.96;
+          } else {
+            // Teddy bear round ears
+            [-0.12, 0.12].forEach((ex) => {
+              const ear = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), furMat);
+              ear.position.set(ex, 0.68, 0);
+              ear.castShadow = true;
+              g.add(ear);
+              const inner = new THREE.Mesh(new THREE.SphereGeometry(0.038, 10, 8), pinkMat);
+              inner.position.set(ex, 0.68, 0.038);
+              g.add(inner);
+            });
+            haloY = 0.94;
+          }
+
+        } else if (figType === 'female') {
+          // ===== 👧 CUTE CLAY FEMALE (Flared Dress + Hair Puffs + Ribbon Bow) =====
+          const shoeMat = clayMat(0x8C4A42);
+          [-0.06, 0.06].forEach((sx) => {
+            const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.05, 10, 8), shoeMat);
+            shoe.scale.set(0.95, 0.65, 1.3);
+            shoe.position.set(sx, 0.038, 0.02);
+            shoe.castShadow = true;
+            g.add(shoe);
+          });
+
+          // Flared A-line clay dress + blouse collar
+          const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.205, 0.34, 18), clayMat(st.body));
+          skirt.position.y = 0.22;
+          skirt.castShadow = true;
+          skirt.receiveShadow = true;
+          g.add(skirt);
+          const waist = new THREE.Mesh(new THREE.TorusGeometry(0.115, 0.025, 8, 16), clayMat(0xFFF3E2));
+          waist.rotation.x = Math.PI / 2;
+          waist.position.y = 0.27;
+          g.add(waist);
+
+          // Cute slender arms
+          const armMat = clayMat(st.body);
+          leftArm.position.set(-0.13, 0.33, 0);
+          const la = createCapsule(0.038, 0.15, armMat);
+          la.position.set(-0.02, -0.05, 0.02);
+          la.rotation.z = 0.42;
+          leftArm.add(la);
+          g.add(leftArm);
+
+          rightArm.position.set(0.13, 0.33, 0);
+          const ra = createCapsule(0.038, 0.15, armMat);
+          ra.position.set(0.02, -0.05, 0.02);
+          ra.rotation.z = -0.42;
+          rightArm.add(ra);
+          g.add(rightArm);
+
+          // Round head + eyes + rosy blush
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.165, 16, 14), clayMat(0xFCE0C8));
+          head.position.y = 0.53;
+          head.castShadow = true;
+          g.add(head);
+
+          [-0.052, 0.052].forEach((ex) => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeMat);
+            eye.position.set(ex, 0.54, 0.148);
+            g.add(eye);
+          });
+          [-0.095, 0.095].forEach((bx) => {
+            const blush = new THREE.Mesh(new THREE.SphereGeometry(0.028, 8, 8), blushMat);
+            blush.scale.set(1.25, 0.72, 0.5);
+            blush.position.set(bx, 0.50, 0.135);
+            g.add(blush);
+          });
+
+          // Sculpted clay bob hair + twin cute hair buns + pastel bow!
+          const hairMat = clayMat(st.hair);
+          const hairCap = new THREE.Mesh(
+            new THREE.SphereGeometry(0.176, 14, 12, 0, Math.PI * 2, 0, Math.PI * 0.62),
+            hairMat
+          );
+          hairCap.position.y = 0.55;
+          hairCap.rotation.x = -0.25;
+          g.add(hairCap);
+          [-0.14, 0.14].forEach((hx) => {
+            const puff = new THREE.Mesh(new THREE.SphereGeometry(0.078, 12, 10), hairMat);
+            puff.position.set(hx, 0.50, -0.02);
+            puff.castShadow = true;
+            g.add(puff);
+            const bun = new THREE.Mesh(new THREE.SphereGeometry(0.068, 12, 10), hairMat);
+            bun.position.set(hx * 0.85, 0.69, -0.03);
+            bun.castShadow = true;
+            g.add(bun);
+          });
+          // Cute hair bow accent
+          const bowMat = clayMat(st.hat);
+          [-0.042, 0.042].forEach((bx, i) => {
+            const wing = new THREE.Mesh(new THREE.SphereGeometry(0.04, 10, 8), bowMat);
+            wing.scale.set(1.3, 0.75, 0.6);
+            wing.position.set(bx, 0.72, 0.06);
+            wing.rotation.z = i === 0 ? 0.25 : -0.25;
+            g.add(wing);
+          });
+          attachAvatarAccessory(g, rightArm, st, 0.74);
+          haloY = 0.94;
+
+        } else {
+          // ===== 👦 CUTE CLAY MALE (Sweater + Trousers + Neat Hair + Accessory) =====
+          const shoeMat = clayMat(0x463830);
+          const pantMat = clayMat(0x48586B);
+          [-0.065, 0.065].forEach((sx) => {
+            const leg = createCapsule(0.052, 0.14, pantMat);
+            leg.position.set(sx, 0.09, 0);
+            g.add(leg);
+            const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), shoeMat);
+            shoe.scale.set(1.0, 0.65, 1.35);
+            shoe.position.set(sx, 0.035, 0.025);
+            shoe.castShadow = true;
+            g.add(shoe);
+          });
+
+          const torso = createCapsule(0.138, 0.28, clayMat(st.body));
+          torso.position.y = 0.27;
+          g.add(torso);
+          const collar = new THREE.Mesh(new THREE.TorusGeometry(0.095, 0.024, 8, 14), clayMat(0xFFF6EB));
+          collar.rotation.x = Math.PI / 2;
+          collar.position.y = 0.39;
+          g.add(collar);
+
+          const armMat = clayMat(st.body);
+          leftArm.position.set(-0.148, 0.32, 0);
+          const la = createCapsule(0.043, 0.16, armMat);
+          la.position.set(-0.02, -0.05, 0.02);
+          la.rotation.z = 0.42;
+          leftArm.add(la);
+          g.add(leftArm);
+
+          rightArm.position.set(0.148, 0.32, 0);
+          const ra = createCapsule(0.043, 0.16, armMat);
+          ra.position.set(0.02, -0.05, 0.02);
+          ra.rotation.z = -0.42;
+          rightArm.add(ra);
+          g.add(rightArm);
+
+          const head = new THREE.Mesh(new THREE.SphereGeometry(0.165, 16, 14), clayMat(0xFAD9BE));
+          head.position.y = 0.54;
+          head.castShadow = true;
+          g.add(head);
+
+          [-0.052, 0.052].forEach((ex) => {
+            const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeMat);
+            eye.position.set(ex, 0.55, 0.148);
+            g.add(eye);
+          });
+          [-0.095, 0.095].forEach((bx) => {
+            const blush = new THREE.Mesh(new THREE.SphereGeometry(0.025, 8, 8), blushMat);
+            blush.scale.set(1.2, 0.7, 0.5);
+            blush.position.set(bx, 0.51, 0.135);
+            g.add(blush);
+          });
+
+          // Neat short clay hair + quiff bang
+          const hairMat = clayMat(st.hair);
+          const hair = new THREE.Mesh(
+            new THREE.SphereGeometry(0.172, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.52),
+            hairMat
+          );
+          hair.position.y = 0.565;
+          hair.rotation.x = -0.22;
+          g.add(hair);
+          const quiff = new THREE.Mesh(new THREE.SphereGeometry(0.068, 10, 8), hairMat);
+          quiff.scale.set(1.3, 0.65, 0.9);
+          quiff.position.set(0.04, 0.67, 0.10);
+          g.add(quiff);
+
+          attachAvatarAccessory(g, rightArm, st, 0.72);
+          haloY = 0.92;
+        }
+
+        // Golden floating halo for the logged-in user's own figurine!
         let halo = null;
         if (isMe) {
           halo = new THREE.Mesh(
-            new THREE.TorusGeometry(0.17, 0.024, 10, 22),
+            new THREE.TorusGeometry(0.175, 0.024, 10, 22),
             new THREE.MeshBasicMaterial({ color: 0xFFD166 })
           );
           halo.rotation.x = Math.PI / 2;
-          halo.position.y = 0.90;
+          halo.position.y = haloY;
+          halo.userData = { baseY: haloY };
           g.add(halo);
         }
 
@@ -6511,8 +6965,9 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         list.forEach((p, idx) => {
           const isMe = !!(currentUser && currentUser.id === p.id);
           const existing = islanderActors.get(p.id);
+          const pFigType = p.figureType || 'male';
 
-          if (existing && existing.profile.avatar === p.avatar && existing.isMe === isMe) {
+          if (existing && existing.profile.avatar === p.avatar && (existing.profile.figureType || 'male') === pFigType && existing.isMe === isMe) {
             existing.profile = p;
             existing.tagEl.textContent = isMe ? `⭐ ${p.nickname}` : `${p.avatar} ${p.nickname}`;
             return;
@@ -6681,6 +7136,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
                 <div style="min-width:0;">
                   <div style="font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                     <span>${a.profile.nickname}</span>
+                    <span class="route-mini" style="font-size:10px;padding:2px 6px;">${getFigureTypeLabel(a.profile.figureType || 'male')}</span>
                     ${a.isMe ? `<span class="event-badge" style="background:var(--terracotta);color:#FFFBF4;">⭐ ${ui.rosterYouBadge}</span>` : ''}
                   </div>
                   <div style="font-size:11.5px;color:var(--ink-muted);">${getVibeLabel(a.profile.vibe)} · ${ui.rosterAtIsland}${isl.emoji} ${islTx.title}</div>
@@ -6702,7 +7158,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       async function fetchCloudIslanders() {
         if (!cloudCfg.supabaseUrl || !cloudCfg.supabaseAnonKey) return;
         try {
-          const res = await fetch(`${cloudCfg.supabaseUrl}/rest/v1/islanders?select=islander_id,nickname,avatar,vibe&limit=12`, {
+          const res = await fetch(`${cloudCfg.supabaseUrl}/rest/v1/islanders?select=islander_id,nickname,avatar,figure_type,vibe&limit=12`, {
             headers: {
               'apikey': cloudCfg.supabaseAnonKey,
               'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`
@@ -6714,6 +7170,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
             id: r.islander_id,
             nickname: r.nickname,
             avatar: r.avatar || '🥃',
+            figureType: r.figure_type || 'male',
             vibe: r.vibe || 'explorer',
             islandId: ISLANDS[(i + 2) % ISLANDS.length].id
           }));
@@ -6995,7 +7452,8 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           actor.rightArm.rotation.z = -0.25 - Math.sin(t * 3.8 + actor.phase + 0.7) * 0.22;
           if (actor.halo) {
             actor.halo.rotation.z += dt * 1.5;
-            actor.halo.position.y = 0.90 + Math.sin(t * 3.2) * 0.03;
+            const hb = (actor.halo.userData && actor.halo.userData.baseY) || 0.92;
+            actor.halo.position.y = hb + Math.sin(t * 3.2) * 0.03;
           }
 
           // Project mini name tag
