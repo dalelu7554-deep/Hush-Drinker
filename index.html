@@ -1,0 +1,3399 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HUSH 微醺島｜Hush.Drinker 小聲點酒館・鹽埕 3D 黏土互動島</title>
+  <meta name="description" content="仿效 HEART 政策島打造的 3D 溫暖黏土微縮模型城市：探索高雄鹽埕 Hush.Drinker 小聲點酒館的 12 座六角形特色小島與 16 條微醺協作線。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #FFFBF4;
+      --cream-soft: rgba(255, 251, 244, 0.92);
+      --cream-glass: rgba(255, 250, 241, 0.84);
+      --ink: #2E231D;
+      --ink-muted: #766458;
+      --border: rgba(118, 100, 88, 0.16);
+      --shadow-soft: 0 12px 32px rgba(58, 38, 22, 0.12);
+      --shadow-pill: 0 6px 18px rgba(58, 38, 22, 0.10);
+      --terracotta: #D96B38;
+      --amber: #E5A14B;
+      --sage: #6D9F71;
+      --harbor: #4E89AE;
+      --berry: #9D75A8;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: #F4EAD8;
+      user-select: none;
+    }
+
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+    }
+
+    #canvas-container.dragging {
+      cursor: grabbing;
+    }
+
+    #canvas-container.pointer {
+      cursor: pointer;
+    }
+
+    /* Warm subtle tilt-shift vignette overlay */
+    .vignette {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 48%, transparent 56%, rgba(72, 46, 26, 0.16) 100%);
+      transition: background 0.8s ease;
+      z-index: 2;
+    }
+
+    body.mode-dusk .vignette {
+      background: radial-gradient(circle at 50% 48%, transparent 50%, rgba(78, 32, 30, 0.28) 100%);
+    }
+
+    body.mode-night .vignette {
+      background: radial-gradient(circle at 50% 48%, transparent 46%, rgba(8, 12, 24, 0.48) 100%);
+    }
+
+    /* 3D floating labels */
+    #labels-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      overflow: hidden;
+    }
+
+    .island-label {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px 5px 8px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 251, 244, 0.92);
+      border: 1.5px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 6px 16px rgba(56, 36, 20, 0.14), inset 0 -2px 0 rgba(138, 106, 82, 0.12);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, background 0.2s ease, box-shadow 0.2s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .island-label:hover {
+      transform: translate(-50%, -112%) scale(1.06);
+      background: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(56, 36, 20, 0.22);
+      z-index: 20 !important;
+    }
+
+    .island-label.active {
+      background: var(--terracotta);
+      color: #FFFBF4;
+      border-color: #FFD9BE;
+      transform: translate(-50%, -116%) scale(1.08);
+      box-shadow: 0 10px 26px rgba(217, 107, 56, 0.38);
+      z-index: 30 !important;
+    }
+
+    .island-label.connected {
+      background: #FFF3DE;
+      border-color: var(--amber);
+      box-shadow: 0 8px 20px rgba(229, 161, 75, 0.32);
+      z-index: 25 !important;
+    }
+
+    .island-label.dimmed {
+      opacity: 0.32;
+      transform: translate(-50%, -100%) scale(0.92);
+    }
+
+    .island-label .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      box-shadow: inset 0 -1px 2px rgba(0,0,0,0.2);
+    }
+
+    .island-label.active .dot {
+      background: #FFFBF4 !important;
+    }
+
+    .island-label .num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 11px;
+      opacity: 0.65;
+    }
+
+    /* Mascot speech bubble */
+    #mascot-bubble {
+      position: absolute;
+      transform: translate(-50%, -135%);
+      pointer-events: none;
+      background: #2E231D;
+      color: #FFFBF4;
+      padding: 6px 12px;
+      border-radius: 14px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(28, 18, 12, 0.28);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 40;
+    }
+
+    #mascot-bubble::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -5px;
+      transform: translateX(-50%) rotate(45deg);
+      width: 10px;
+      height: 10px;
+      background: #2E231D;
+    }
+
+    #mascot-bubble.show {
+      opacity: 1;
+    }
+
+    /* Top Brand Header */
+    .hud-top {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      right: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .brand-card {
+      pointer-events: auto;
+      background: var(--cream-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-lg);
+      padding: 12px 18px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      max-width: 440px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #E8874A, #C95B2B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFBF4;
+      font-size: 22px;
+      flex-shrink: 0;
+      box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 6px 14px rgba(201, 91, 43, 0.3);
+    }
+
+    .brand-text h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .brand-tag {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(217, 107, 56, 0.14);
+      color: var(--terracotta);
+    }
+
+    .brand-text p {
+      margin: 3px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.4;
+    }
+
+    /* Top-right controls */
+    .top-controls {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .pill-group {
+      display: inline-flex;
+      background: var(--cream-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      box-shadow: var(--shadow-pill);
+      gap: 3px;
+    }
+
+    .btn-pill {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-pill:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-pill.active {
+      background: var(--ink);
+      color: #FFFBF4;
+      box-shadow: 0 3px 10px rgba(46, 35, 29, 0.22);
+    }
+
+    .btn-pill.accent-active {
+      background: var(--terracotta);
+      color: #FFFBF4;
+      box-shadow: 0 3px 10px rgba(217, 107, 56, 0.34);
+    }
+
+    .btn-standalone {
+      background: var(--cream-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      box-shadow: var(--shadow-pill);
+      color: var(--ink);
+      padding: 9px 14px;
+    }
+
+    .btn-standalone:hover {
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Pillar Filter Bar (Bottom-Left) */
+    .hud-bottom {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .filter-dock {
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: calc(100% - 140px);
+    }
+
+    .pillar-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--cream-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: var(--radius-pill);
+      padding: 5px;
+      box-shadow: var(--shadow-soft);
+      overflow-x: auto;
+      max-width: 100%;
+      scrollbar-width: none;
+    }
+
+    .pillar-bar::-webkit-scrollbar { display: none; }
+
+    .pillar-chip {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pillar-chip:hover {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--ink);
+    }
+
+    .pillar-chip.active {
+      background: var(--ink);
+      color: #FFFBF4;
+    }
+
+    .pillar-letter {
+      font-family: 'Fredoka', sans-serif;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #FFFBF4;
+    }
+
+    .stats-strip {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      background: rgba(255, 251, 244, 0.76);
+      backdrop-filter: blur(10px);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      width: fit-content;
+      box-shadow: 0 4px 12px rgba(56, 36, 20, 0.08);
+    }
+
+    .stats-strip strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .camera-tools {
+      pointer-events: auto;
+      display: flex;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      background: var(--cream-glass);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink);
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-pill);
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
+    /* Slide-over Island Detail Drawer */
+    .drawer {
+      position: fixed;
+      top: 82px;
+      right: 16px;
+      bottom: 76px;
+      width: 400px;
+      max-width: calc(100vw - 32px);
+      background: var(--cream-soft);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      border-radius: 26px;
+      box-shadow: 0 22px 54px rgba(46, 28, 14, 0.22);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateX(calc(100% + 30px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer-header {
+      padding: 20px 22px 16px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 248, 236, 0.95), rgba(255, 251, 244, 0.65));
+    }
+
+    .drawer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .drawer-pillar-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-size: 11px;
+      font-weight: 800;
+      color: #FFFBF4;
+    }
+
+    .drawer-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--ink);
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .drawer-close:hover {
+      background: var(--ink);
+      color: #FFFBF4;
+    }
+
+    .drawer-title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-emoji {
+      font-size: 28px;
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: inset 0 -2px 0 rgba(118, 100, 88, 0.12), 0 4px 12px rgba(56, 36, 20, 0.08);
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.25;
+    }
+
+    .drawer-subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px 24px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(118, 100, 88, 0.25) transparent;
+    }
+
+    .drawer-quote {
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(229, 161, 75, 0.12);
+      border-left: 3.5px solid var(--terracotta);
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink);
+    }
+
+    .section-heading {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin: 18px 0 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .policy-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .policy-card {
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(118, 100, 88, 0.12);
+      border-radius: 14px;
+      padding: 11px 13px;
+      box-shadow: 0 3px 10px rgba(56, 36, 20, 0.04);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .policy-card:hover {
+      transform: translateY(-1px);
+      border-color: rgba(217, 107, 56, 0.35);
+    }
+
+    .policy-card-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .policy-idx {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(46, 35, 29, 0.08);
+      color: var(--ink-muted);
+    }
+
+    .policy-desc {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.58;
+      color: var(--ink-muted);
+    }
+
+    .collab-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .collab-item {
+      width: 100%;
+      text-align: left;
+      background: rgba(255, 246, 232, 0.85);
+      border: 1.5px solid rgba(229, 161, 75, 0.28);
+      border-radius: 14px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.2s ease;
+    }
+
+    .collab-item:hover {
+      background: #FFF2DC;
+      border-color: var(--terracotta);
+      transform: translateX(3px);
+    }
+
+    .collab-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--terracotta);
+      margin-bottom: 3px;
+    }
+
+    .collab-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .drawer-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(255, 251, 244, 0.9);
+    }
+
+    .nav-island-btn {
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-island-btn:hover {
+      background: var(--ink);
+      color: #FFFBF4;
+    }
+
+    /* Interactive Custom Cocktail Matcher Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(32, 20, 12, 0.42);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      width: 440px;
+      max-width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFBF4;
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 26px;
+      padding: 22px 24px;
+      box-shadow: 0 24px 64px rgba(32, 18, 8, 0.3);
+      transform: translateY(16px) scale(0.97);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-card h2 {
+      margin: 0 0 4px;
+      font-size: 19px;
+      font-weight: 900;
+    }
+
+    .modal-sub {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .choice-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 12px 0 7px;
+    }
+
+    .choice-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .choice-chip {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .choice-chip:hover {
+      border-color: var(--amber);
+    }
+
+    .choice-chip.selected {
+      background: var(--terracotta);
+      color: #FFFBF4;
+      border-color: var(--terracotta);
+    }
+
+    .recipe-result {
+      margin-top: 16px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #FFF3DF, #FFE9CE);
+      border: 1.5px solid rgba(217, 107, 56, 0.26);
+    }
+
+    .recipe-name {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--terracotta);
+      margin: 0 0 6px;
+    }
+
+    .recipe-meta {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .store-card {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(46, 35, 29, 0.05);
+      font-size: 12px;
+      line-height: 1.65;
+      color: var(--ink-muted);
+    }
+
+    .store-card a {
+      color: var(--terracotta);
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .store-card a:hover {
+      text-decoration: underline;
+    }
+
+    /* Loading splash */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: #F4EAD8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      z-index: 100;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loader-clay {
+      width: 56px;
+      height: 56px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, #E8874A, #C95B2B);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      box-shadow: 0 12px 28px rgba(201, 91, 43, 0.28);
+      animation: clayBounce 1.1s ease-in-out infinite;
+    }
+
+    @keyframes clayBounce {
+      0%, 100% { transform: translateY(0) scale(1, 1); }
+      45% { transform: translateY(-10px) scale(0.96, 1.05); }
+      70% { transform: translateY(0) scale(1.06, 0.94); }
+    }
+
+    .hint-toast {
+      position: fixed;
+      left: 50%;
+      top: 84px;
+      transform: translateX(-50%);
+      background: rgba(46, 35, 29, 0.86);
+      color: #FFFBF4;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 600;
+      z-index: 25;
+      pointer-events: none;
+      box-shadow: 0 8px 20px rgba(30, 18, 10, 0.2);
+      transition: opacity 0.5s ease;
+    }
+
+    .hint-toast.fade {
+      opacity: 0;
+    }
+
+    @media (max-width: 768px) {
+      .brand-card {
+        padding: 9px 12px;
+        max-width: calc(100vw - 32px);
+      }
+      .brand-emblem {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+      .brand-text h1 { font-size: 14px; }
+      .brand-text p { display: none; }
+      .hud-top {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .top-controls {
+        justify-content: flex-start;
+      }
+      .stats-strip { display: none; }
+      .filter-dock { max-width: calc(100% - 92px); }
+      .drawer {
+        top: auto;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        width: auto;
+        max-width: none;
+        height: 62vh;
+        transform: translateY(calc(100% + 24px));
+      }
+      .drawer.open {
+        transform: translateY(0);
+      }
+      .island-label {
+        font-size: 11px;
+        padding: 4px 9px 4px 7px;
+      }
+      .hint-toast {
+        top: 126px;
+        font-size: 11px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="loader">
+    <div class="loader-clay">🍸</div>
+    <div style="font-weight:900;font-size:16px;letter-spacing:0.04em;">正在捏製 HUSH 鹽埕微醺島…</div>
+    <div style="font-size:12px;color:#766458;">12 座六角黏土小島 × 16 條微醺協作線</div>
+  </div>
+
+  <div id="canvas-container"></div>
+  <div class="vignette"></div>
+  <div id="labels-layer">
+    <div id="mascot-bubble">乾杯！點任意六角島探索小聲點 🍸</div>
+  </div>
+
+  <div class="hint-toast" id="hint-toast">拖曳旋轉視角・滾輪縮放・點擊六角小島查看細項與協作線</div>
+
+  <!-- Top HUD -->
+  <header class="hud-top">
+    <div class="brand-card">
+      <div class="brand-emblem">🥃</div>
+      <div class="brand-text">
+        <h1>
+          HUSH 微醺島
+          <span class="brand-tag">小聲點酒館・鹽埕</span>
+        </h1>
+        <p>高雄五福四路 11 號｜12 座六角黏土小島 × 16 條微醺協作線</p>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <div class="pill-group" role="group" aria-label="光影時段切換">
+        <button class="btn-pill active" data-time="day" title="暖陽微縮模型光">☀️ 暖陽</button>
+        <button class="btn-pill" data-time="dusk" title="愛河黃昏夕照">🌇 黃昏</button>
+        <button class="btn-pill" data-time="night" title="19:00 深夜微醺點燈">🌙 深夜</button>
+      </div>
+
+      <button class="btn-pill btn-standalone" id="btn-lines" title="顯示或隱藏所有協作線 (L)">
+        ✨ 全部協作線
+      </button>
+
+      <button class="btn-pill btn-standalone" id="btn-tour" title="自動環島導覽模式">
+        🧭 巡禮導覽
+      </button>
+
+      <button class="btn-pill btn-standalone" id="btn-matcher" title="體驗小聲點無酒單客製調酒">
+        🍸 3秒客製特調
+      </button>
+    </div>
+  </header>
+
+  <!-- Bottom HUD -->
+  <footer class="hud-bottom">
+    <div class="filter-dock">
+      <div class="stats-strip">
+        <span>🏝️ <strong>12</strong> 座黏土六角島</span>
+        <span>📋 <strong>48</strong> 項酒館亮點</span>
+        <span>🔗 <strong>16</strong> 條微醺協作線</span>
+        <span>📍 高雄鹽埕・五福四路 11 號</span>
+      </div>
+
+      <div class="pillar-bar" id="pillar-bar" role="tablist">
+        <button class="pillar-chip active" data-pillar="all">全部島嶼</button>
+        <button class="pillar-chip" data-pillar="H1">
+          <span class="pillar-letter" style="background:#D96B38;">H</span>職人客製
+        </button>
+        <button class="pillar-chip" data-pillar="U">
+          <span class="pillar-letter" style="background:#7FA692;">U</span>舒心場域
+        </button>
+        <button class="pillar-chip" data-pillar="S">
+          <span class="pillar-letter" style="background:#D99B38;">S</span>共食共感
+        </button>
+        <button class="pillar-chip" data-pillar="H2">
+          <span class="pillar-letter" style="background:#4E89AE;">H</span>港都鹽埕
+        </button>
+      </div>
+    </div>
+
+    <div class="camera-tools">
+      <button class="icon-btn" id="btn-info" title="酒館資訊與地圖">📍</button>
+      <button class="icon-btn" id="btn-reset" title="重設視角 (R)">↺</button>
+    </div>
+  </footer>
+
+  <!-- Slide-over Detail Drawer -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="drawer-meta">
+        <span class="drawer-pillar-badge" id="drawer-pillar">H 職人客製</span>
+        <button class="drawer-close" id="drawer-close" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="drawer-title-row">
+        <div class="drawer-emoji" id="drawer-emoji">🥃</div>
+        <div>
+          <h2 class="drawer-title" id="drawer-title">小聲點核心吧台</h2>
+          <p class="drawer-subtitle" id="drawer-subtitle">五福四路 11 號・微醺起點</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-body" id="drawer-body">
+      <blockquote class="drawer-quote" id="drawer-quote"></blockquote>
+
+      <div class="section-heading">
+        <span>島嶼亮點細項</span>
+        <span id="drawer-count">4 項</span>
+      </div>
+      <div class="policy-list" id="drawer-policies"></div>
+
+      <div class="section-heading">
+        <span>微醺協作線</span>
+        <span id="drawer-collab-count">3 條串聯</span>
+      </div>
+      <div class="collab-list" id="drawer-collabs"></div>
+
+      <div class="store-card">
+        <strong>Hush.Drinker 小聲點酒館</strong><br />
+        地址：高雄市鹽埕區五福四路 11 號｜電話：07-561-7808<br />
+        營業：日～四 19:00–02:00｜五、六 19:00–03:00（週三公休）<br />
+        <a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ 在 Google Maps 開啟鹽埕酒館位置</a>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button class="nav-island-btn" id="btn-prev-island">← 上一座島</button>
+      <span id="drawer-index" style="font-family:'Fredoka',sans-serif;font-size:12px;color:var(--ink-muted);font-weight:700;">01 / 12</span>
+      <button class="nav-island-btn" id="btn-next-island">下一座島 →</button>
+    </div>
+  </aside>
+
+  <!-- 3-Second Bespoke Cocktail Matcher Modal -->
+  <div class="modal-backdrop" id="matcher-modal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h2>🍸 3 秒無酒單客製特調</h2>
+        <button class="drawer-close" id="matcher-close">✕</button>
+      </div>
+      <p class="modal-sub">模擬坐上小聲點吧台！挑出你今晚的心情、風味與帶來的外食，調酒師馬上開出專屬處方。</p>
+
+      <div class="choice-label">1. 今晚想要什麼酒精感？</div>
+      <div class="choice-grid" data-group="strength">
+        <button class="choice-chip selected" data-val="light">微醺順口</button>
+        <button class="choice-chip" data-val="medium">剛剛好有感</button>
+        <button class="choice-chip" data-val="strong">酒感厚實</button>
+        <button class="choice-chip" data-val="zero">無酒精特調</button>
+      </div>
+
+      <div class="choice-label">2. 偏好的風味主調？</div>
+      <div class="choice-grid" data-group="flavor">
+        <button class="choice-chip selected" data-val="tea">台灣茶韻</button>
+        <button class="choice-chip" data-val="fruit">鮮果酸甜</button>
+        <button class="choice-chip" data-val="floral">花草清香</button>
+        <button class="choice-chip" data-val="woody">煙燻木質</button>
+      </div>
+
+      <div class="choice-label">3. 你帶了什麼鹽埕外食？</div>
+      <div class="choice-grid" data-group="snack">
+        <button class="choice-chip selected" data-val="fried">鹽酥雞 / 炸物</button>
+        <button class="choice-chip" data-val="luwei">鹽埕滷味 / 鴨肉</button>
+        <button class="choice-chip" data-val="sweet">宵夜甜點 / 輕食</button>
+        <button class="choice-chip" data-val="none">純聊天小酌</button>
+      </div>
+
+      <div class="recipe-result" id="recipe-result">
+        <div class="recipe-name" id="recipe-name">🫖 鹽埕金萱微風茶壺特調</div>
+        <p class="recipe-meta" id="recipe-meta"></p>
+      </div>
+
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+        <button class="nav-island-btn" id="btn-fly-recipe" style="background:var(--terracotta);color:#FFFBF4;border-color:var(--terracotta);">
+          飛往推薦島嶼查看 ↗
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Store Info Modal -->
+  <div class="modal-backdrop" id="info-modal">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <h2>📍 關於 HUSH 微醺島</h2>
+        <button class="drawer-close" id="info-close">✕</button>
+      </div>
+      <p class="modal-sub">致敬「HEART 政策島」六角微縮概念，把高雄鹽埕最溫暖的深夜無酒單酒吧化為一座可探索的黏土模型島嶼。</p>
+      <div class="store-card" style="margin-top:0;">
+        <strong>🏠 店名</strong>：Hush.Drinker 小聲點酒館<br />
+        <strong>📍 地址</strong>：高雄市鹽埕區五福四路 11 號（近愛河、高流、捷運鹽埕埔站）<br />
+        <strong>📞 訂位電話</strong>：07-561-7808（座位精巧，假日建議先訂位）<br />
+        <strong>🕰️ 營業時間</strong>：週日～四 19:00–02:00｜週五、六 19:00–03:00（週三公休）<br />
+        <strong>🍗 特色政策</strong>：無固定酒單客製調酒・開放攜帶外食・全店禁菸溫馨氛圍<br />
+        <a href="https://www.google.com/maps/@22.6209265,120.2886532,17z" target="_blank" rel="noopener">↗ 開啟 Google Maps 導航</a>
+      </div>
+      <div style="margin-top:14px;font-size:12px;color:var(--ink-muted);line-height:1.6;">
+        <strong>快捷鍵操作：</strong><br />
+        <code>← / →</code> 切換島嶼・<code>L</code> 切換協作線・<code>R</code> 重設鏡頭・<code>Esc</code> 關閉視窗
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js r128 UMD with fallback CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"
+          onerror="this.onerror=null;this.src='https://unpkg.com/three@0.128.0/build/three.min.js'"></script>
+
+  <script>
+  (function () {
+    'use strict';
+
+    // Wait until THREE is ready (handles fallback script edge case)
+    function bootWhenReady() {
+      if (typeof THREE === 'undefined') {
+        setTimeout(bootWhenReady, 120);
+        return;
+      }
+      initApp();
+    }
+
+    // ==================== DATA: PILLARS, 12 HEX ISLANDS, 16 COLLAB LINES ====================
+    const PILLARS = {
+      H1: { code: 'H', name: '職人客製', color: '#D96B38', hex: 0xD96B38 },
+      U:  { code: 'U', name: '舒心場域', color: '#6E9E88', hex: 0x6E9E88 },
+      S:  { code: 'S', name: '共食共感', color: '#D8963A', hex: 0xD8963A },
+      H2: { code: 'H', name: '港都鹽埕', color: '#4E89AE', hex: 0x4E89AE }
+    };
+
+    const ISLANDS = [
+      {
+        id: 'center',
+        num: '01',
+        q: 0, r: 0,
+        pillar: 'H1',
+        emoji: '🥃',
+        title: '小聲點核心吧台',
+        subtitle: '五福四路 11 號・微醺對話起點',
+        clayColor: 0xE6A472,
+        rimColor: 0xC9814F,
+        elevation: 0.45,
+        quote: '推開五福四路的木門，沒有高冷的距離感。吧台就是小聲點的心臟——輕聲聊起今天的心情，讓調酒師替你把夜晚調成剛好的溫度。',
+        policies: [
+          { title: '零距離吧台搖酒秀', desc: '近距離欣賞調酒師俐落的搖盪、過濾與火烤裝飾手藝，每杯酒都是一場微型展演。' },
+          { title: '溫暖「小聲點」品牌精神', desc: '保留深夜談心的私密與放鬆，不喧囂、不壓迫，讓老朋友與獨行客都能自在落座。' },
+          { title: '平易近人客製價位', desc: '客製化創意特調約 $250–$350 起跳，讓職人調酒成為日常下班也能輕鬆享受的小確幸。' },
+          { title: '貼心假日訂位建議', desc: '店內座位精巧溫馨，週末與連假尖峰建議先致電 07-561-7808 留座，避免向隅。' }
+        ],
+        mascotLine: '歡迎來到五福四路 11 號！今晚想喝酸一點、茶香一點，還是重一點？'
+      },
+      {
+        id: 'bespoke',
+        num: '02',
+        q: 1, r: -1,
+        pillar: 'H1',
+        emoji: '🍸',
+        title: '無酒單客製島',
+        subtitle: '量身打造的風味對談',
+        clayColor: 0xF0BE86,
+        rimColor: 0xD29A5E,
+        elevation: 0.30,
+        quote: '這裡沒有制式厚重的紙本酒單，因為你今晚的味蕾與心情，就是獨一無二的配方表。',
+        policies: [
+          { title: '四維度風味問診', desc: '調酒師會先聊聊基酒偏好（琴酒、伏特加、蘭姆或威士忌）、酸甜比例、果茶走向與酒精濃度。' },
+          { title: '新手友善微醺引導', desc: '不懂酒款專有名詞也沒關係！只要說出「像夏夜晚風」或「清爽不苦」，都能精準命中。' },
+          { title: '第二杯風味接力', desc: '依照第一杯的回饋微調第二杯層次，從清爽開胃循序漸進到醇厚尾韻。' },
+          { title: '經典酒款同步供應', desc: '除了創意特調，想喝一杯紮實平衡的 Gin Tonic、Whiskey Sour 或精釀啤酒也沒問題。' }
+        ],
+        mascotLine: '不用背酒名！告訴我你愛的水果、茶香或心情就好 🍸'
+      },
+      {
+        id: 'vessels',
+        num: '03',
+        q: 1, r: 0,
+        pillar: 'H1',
+        emoji: '🫖',
+        title: '奇想器皿島',
+        subtitle: '中國風茶壺、酒甕與驚喜上桌',
+        clayColor: 0x95C0AE,
+        rimColor: 0x6F9C8A,
+        elevation: 0.28,
+        quote: '端上桌的可能不是高腳杯，而是一壺冒著微涼茶香的復古中式茶壺、造型酒甕，甚至阿拉丁神燈！',
+        policies: [
+          { title: '中式茶壺與小酒甕盛裝', desc: '將東方器皿美學融入西式調酒，倒茶般的儀式感讓每一口微醺都充滿話題與打卡亮點。' },
+          { title: '風味呼應造型器皿', desc: '茶酒配瓷壺、熱帶果香配趣緻玻璃杯，器皿不只是容器，更是味覺故事的延伸。' },
+          { title: '高互動分飲樂趣', desc: '壺裝特調能自己斟杯、也能與同桌好友分杯試飲，自然拉近整桌的聊天節奏。' },
+          { title: '視覺與嗅覺雙重驚喜', desc: '搭配乾冰薄霧、炙燒香草或果乾點綴，讓手機先喝完依然保有細膩平衡的口感。' }
+        ],
+        mascotLine: '這壺裡裝的可不是熱烏龍，是剛搖好的茶香特調喔 🫖'
+      },
+      {
+        id: 'tea-fruit',
+        num: '04',
+        q: 0, r: -1,
+        pillar: 'H1',
+        emoji: '🍊',
+        title: '茶果風味實驗島',
+        subtitle: '當季鮮果 × 台灣茶葉 × 花草',
+        clayColor: 0xAEC68E,
+        rimColor: 0x8AA669,
+        elevation: 0.26,
+        quote: '把高雄陽光的鮮甜水果與台灣高山茶香封進冰塊之間，調出順口、層次分明又不膩口的南方微醺。',
+        policies: [
+          { title: '當季新鮮水果入酒', desc: '嚴選台灣當令柑橘、百香果、莓果與熱帶水果鮮榨，保留自然果酸與清脆果香。' },
+          { title: '台灣茶酒微醺系譜', desc: '以烏龍、伯爵、金萱與鐵觀音浸漬烈酒，茶單寧中和甜度，尾韻回甘超耐喝。' },
+          { title: '花草植物清新收尾', desc: '善用迷迭香、薄荷、接骨木花與桂花提亮香氣，特別受到喜歡清爽風格的酒客青睞。' },
+          { title: '季節限定靈感配方', desc: '隨著高雄四季果物更迭調整庫存素材，每次回訪都能遇見不同的驚喜風味。' }
+        ],
+        mascotLine: '現採柑橘配高山烏龍茶酒，清爽到一不小心就喝完半杯 🍊'
+      },
+      {
+        id: 'byof',
+        num: '05',
+        q: -1, r: 0,
+        pillar: 'S',
+        emoji: '🍗',
+        title: '開放外食共食島',
+        subtitle: '把鹽埕宵夜帶進酒吧配特調',
+        clayColor: 0xEFC982,
+        rimColor: 0xCFA45A,
+        elevation: 0.32,
+        quote: '店內專注把酒做好、不賣正餐，反而張開雙手歡迎你拎著鹽酥雞、滷味與鹽埕老店小吃進來大快朵頤！',
+        policies: [
+          { title: '零門檻歡迎攜帶外食', desc: '純 Bar 經營模式大方開放外食，想吃什麼下酒菜完全自己決定，聚會預算超有彈性。' },
+          { title: '貼心分裝與餐具支援', desc: '帶來的鹽酥雞或滷味不用克難抓著吃，店家常會貼心提供盤子協助分裝擺盤。' },
+          { title: '鹽埕老城宵夜地圖', desc: '從巷口炸物、煙燻滷味到夜市切盤，在地小吃與職人調酒激盪出最迷人的高雄味。' },
+          { title: '餐酒搭配反客為主', desc: '先買好愛吃的宵夜再請調酒師依食物油脂或辣度客製解膩調酒，堪稱內行玩法！' }
+        ],
+        mascotLine: '鹽酥雞加辣？沒問題，我馬上幫你調一杯超解膩的柑橘茶酒 🍗'
+      },
+      {
+        id: 'delivery',
+        num: '06',
+        q: -1, r: 1,
+        pillar: 'S',
+        emoji: '🛵',
+        title: '宵夜代訂補給島',
+        subtitle: '喝到一半餓了也不怕',
+        clayColor: 0xE89F88,
+        rimColor: 0xC97D66,
+        elevation: 0.24,
+        quote: '空手赴約也沒關係！外送平台隨點直送，或請熟門熟路的夥伴推薦周邊宵夜，讓微醺夜不斷電。',
+        policies: [
+          { title: '友善外送領餐動線', desc: '直接叫外送平台送到五福四路 11 號，聚會聊得正起勁也不必中斷離席找食物。' },
+          { title: '熱呼呼披薩與炸物支援', desc: '三五好友聚餐點個手工披薩或拼盤分食，搭配多款客製特調，氣氛瞬間升溫。' },
+          { title: '在地人私房名單交流', desc: '問問吧台周邊還有哪家深夜小吃開著，往往能挖出觀光客不知道的鹽埕寶藏。' },
+          { title: '整潔共識維持好品質', desc: '享受外食自由的同時，也貼心配合店家收拾指引，讓每位客人共享清爽環境。' }
+        ],
+        mascotLine: '外送小哥正在趕來路上！趁熱配酒剛剛好 🛵'
+      },
+      {
+        id: 'cozy-lounge',
+        num: '07',
+        q: 0, r: 1,
+        pillar: 'U',
+        emoji: '🛋️',
+        title: '居家沙發談心島',
+        subtitle: '復古工業 × 暖木居家感',
+        clayColor: 0xDDA673,
+        rimColor: 0xBC8451,
+        elevation: 0.28,
+        quote: '昏黃柔和的燈光、木質復古擺設與低矮沙發區，像走進一位好品味朋友家的深夜客廳。',
+        policies: [
+          { title: '沙發與和式矮桌座位', desc: '除了吧台區，還有適合情侶約會與好友深聊的柔軟沙發及低桌角落，坐著就不想走。' },
+          { title: '復古工業木質美學', desc: '暖調木紋、復古擺件與柔和間接照明交織，怎麼拍都自帶電影膠片般的溫度。' },
+          { title: '恰到好處的音樂音量', desc: '背景選曲輕柔耐聽，不需要拉高嗓門嘶吼，真正實現「小聲點也能聊到深夜」。' },
+          { title: '下班後的城市避風港', desc: '無論是慶生聚會、失戀取暖或單純放空，都能在暖黃光暈裡卸下一整天疲憊。' }
+        ],
+        mascotLine: '找個最舒服的沙發角落窩著，今晚的時間慢慢走 🛋️'
+      },
+      {
+        id: 'smoke-free',
+        num: '08',
+        q: 1, r: 1,
+        pillar: 'U',
+        emoji: '🌿',
+        title: '清新無菸呼吸島',
+        subtitle: '全店禁菸・純粹品酒香氣',
+        clayColor: 0x99C7BD,
+        rimColor: 0x73A398,
+        elevation: 0.22,
+        quote: '走出酒吧不再滿身菸味，讓迷迭香、柑橘皮與台灣茶的細緻香氣，成為空氣裡唯一的主角。',
+        policies: [
+          { title: '室內全面禁菸友善空間', desc: '讓不吸菸的顧客與重視氣味的品酒人，能毫無負擔地待上一整個夜晚。' },
+          { title: '完整保留調酒芳香層次', desc: '沒有二手菸干擾嗅覺，更能細細體會客製調酒前中後調的細微香氣變化。' },
+          { title: '約會與女子聚會首選', desc: '清新舒適、不黏膩的空間體驗，是許多女性顧客與初訪酒吧者的安心起點。' },
+          { title: '溫馨自律的酒館禮儀', desc: '彼此尊重的空間文化，讓小巧的店面即使客滿依然保持自在舒心。' }
+        ],
+        mascotLine: '深呼吸～空氣裡只有柑橘皮與木質調的淡淡香氣 🌿'
+      },
+      {
+        id: 'mocktail',
+        num: '09',
+        q: -1, r: -1,
+        pillar: 'U',
+        emoji: '🍹',
+        title: '無酒精友善島',
+        subtitle: '不喝酒也能同享微醺儀式',
+        clayColor: 0xC8ABD0,
+        rimColor: 0xA686B0,
+        elevation: 0.24,
+        quote: '聚會裡總有要開車的司機，或今天不想碰酒精的朋友——小聲點同樣為你端出充滿儀式感的無酒精特調！',
+        policies: [
+          { title: '專屬客製 Mocktail', desc: '一樣用鮮果、茶底與香草現搖客製，保有豐富層次與華麗造型，絕不是隨便倒杯果汁。' },
+          { title: '指定駕駛零壓力同行', desc: '開車載朋友來聚會不必乾瞪眼，點杯茶香無酒精特調也能自在融入微醺話題。' },
+          { title: '咖啡與軟性飲品備選', desc: '除無酒精特調外亦備有咖啡與軟飲，照顧深夜不同體質與步調的每一位旅人。' },
+          { title: '理性飲酒安全提醒', desc: '小聲點珍惜每位客人的平安歸途：未滿 18 歲請勿飲酒，酒後絕不開車。' }
+        ],
+        mascotLine: '今天負責開車嗎？這杯零酒精鮮果茶特調同樣顏值爆表 🍹'
+      },
+      {
+        id: 'love-river',
+        num: '10',
+        q: -2, r: 1,
+        pillar: 'H2',
+        emoji: '🌊',
+        title: '愛河水岸漫步島',
+        subtitle: '散步兩分鐘遇見港都夜色',
+        clayColor: 0x8BBAD9,
+        rimColor: 0x6798BA,
+        elevation: 0.20,
+        quote: '從愛河畔吹著晚風走進五福四路，水面倒映著高雄的霓虹，替小聲點的深夜拉開最浪漫的序幕。',
+        policies: [
+          { title: '緊鄰愛河黃金散步圈', desc: '酒館就在愛河橋頭不遠處，晚餐後沿著河岸散步過來剛剛好消食開胃。' },
+          { title: '微醺散步醒酒路線', desc: '喝完兩杯走出店門，吹吹愛河涼爽的晚風，是高雄鹽埕獨有的慢活節奏。' },
+          { title: '情侶約會滿分行程', desc: '夕陽愛河散步 → 鹽埕晚餐 → 小聲點客製特調，一條龍串起不踩雷的港都約會夜。' },
+          { title: '老城與水岸交會地標', desc: '感受鹽埕舊城街廓與水岸光影並存的魅力，體會高雄越夜越溫柔的城市性格。' }
+        ],
+        mascotLine: '喝完微醺去愛河邊吹吹風，今晚的高雄特別溫柔 🌊'
+      },
+      {
+        id: 'kpmc',
+        num: '11',
+        q: -2, r: 2,
+        pillar: 'H2',
+        emoji: '🎵',
+        title: '高流港灣藝文島',
+        subtitle: '高雄流行音樂中心 × 駁二延伸',
+        clayColor: 0x99BEE0,
+        rimColor: 0x749DC2,
+        elevation: 0.24,
+        quote: '在高雄流行音樂中心聽完一場熱血演出，別急著回家——散步到小聲點，用一杯特調把旋律繼續留到凌晨。',
+        policies: [
+          { title: '演唱會 After-Party 基地', desc: '鄰近高流與駁二藝術特區，看完展演、音樂祭後步行即可無縫銜接微醺續攤。' },
+          { title: '把音樂情緒化為調酒', desc: '跟調酒師分享剛聽完的樂團或展覽印象，挑戰讓他為這場演出即興調一杯主題酒！' },
+          { title: '港灣燈海夜景串聯', desc: '高流六角蜂巢建築的夜間點燈與鹽埕巷弄暖光呼應，構築最有故事感的港都夜色。' },
+          { title: '外地旅人必收鹽埕據點', desc: '安排高雄兩天一夜輕旅行，把小聲點排進駁二高流夜晚的壓軸一站。' }
+        ],
+        mascotLine: '剛從高流聽完 Live 嗎？告訴我哪首歌最感動，我幫你調成酒 🎵'
+      },
+      {
+        id: 'mrt-yancheng',
+        num: '12',
+        q: 2, r: -1,
+        pillar: 'H2',
+        emoji: '🚇',
+        title: '鹽埕埔安心返家島',
+        subtitle: '捷運步行可達・營業至凌晨',
+        clayColor: 0xE1B69A,
+        rimColor: 0xC19376,
+        elevation: 0.24,
+        quote: '搭橘線到鹽埕埔站輕鬆散步就到，營業到凌晨兩三點，讓安心回家與盡興小酌兩全其美。',
+        policies: [
+          { title: '高雄捷運鹽埕埔站步行圈', desc: '橘線 O2 鹽埕埔站出站散步即達五福四路 11 號，聚會喝酒完全不必煩惱停車位。' },
+          { title: '深夜友善營業時間', desc: '平日與週日營業至 02:00，週五與週六延長至 03:00（週三公休），晚下班也來得及。' },
+          { title: '微醺返家交通無縫', desc: '早場搭捷運、深夜輕鬆叫計程車或代駕，五福四路大馬路邊上下車安全又好認。' },
+          { title: '一鍵導航與訂位資訊', desc: '鎖定五福四路 11 號（07-561-7808），把這座微醺坐標收進你的高雄口袋名單。' }
+        ],
+        mascotLine: '搭橘線到鹽埕埔站走過來就到，安心喝、平安回家 🚇'
+      }
+    ];
+
+    // 16 Curated Collaboration Lines (協作線)
+    const COLLABS = [
+      { from: 'center', to: 'bespoke', label: '吧台即興風味對談', desc: '坐在核心吧台與調酒師面對面聊口味，即時微調每一杯無酒單特調的酸甜與酒感。' },
+      { from: 'center', to: 'vessels', label: '驚喜器皿出杯儀式', desc: '吧台後方藏著各式茶壺、酒甕與奇想酒杯，每次出杯都為整桌帶來驚呼與話題。' },
+      { from: 'center', to: 'cozy-lounge', label: '吧台熱鬧 × 沙發深聊', desc: '前段在吧台看調酒手藝，續杯移步復古沙發區與好友靜靜談心，動靜節奏剛剛好。' },
+      { from: 'bespoke', to: 'tea-fruit', label: '當季茶果客製引擎', desc: '新鮮水果與台灣茶葉正是無酒單客製的靈魂素材，變化出上百種不重複的南方風味。' },
+      { from: 'bespoke', to: 'byof', label: '外食反向餐酒搭', desc: '帶著你愛的鹽埕鹽酥雞或滷味入座，調酒師能依下酒菜風味現場客製最解膩的絕配調酒。' },
+      { from: 'vessels', to: 'tea-fruit', label: '茶酒 × 中式瓷壺絕配', desc: '台灣烏龍與金萱茶酒倒入復古中式茶壺中，從視覺到茶韻一口氣把儀式感拉滿。' },
+      { from: 'byof', to: 'delivery', label: '外帶外送宵夜不斷線', desc: '進門前先買鹽埕小吃，喝到半夜餓了再補叫外送披薩炸物，全程自由度 100%。' },
+      { from: 'byof', to: 'cozy-lounge', label: '像在朋友家吃宵夜小酌', desc: '把在地宵夜擺滿和式矮桌、窩在暖黃沙發區邊吃邊喝，還原最放鬆的居家派對感。' },
+      { from: 'cozy-lounge', to: 'smoke-free', label: '無菸暖光久坐無負擔', desc: '復古居家感結合全店禁菸政策，待到凌晨回家衣服依然清爽，約會聚餐零顧慮。' },
+      { from: 'smoke-free', to: 'vessels', label: '純淨空氣放大品飲香氣', desc: '沒有菸味干擾，讓器皿飄散的果香、茶韻與炙燒香草層次在鼻尖完整綻放。' },
+      { from: 'bespoke', to: 'mocktail', label: '無酒精同享職人客製', desc: '不喝酒的朋友同樣享有「無酒單一對一客製」待遇，鮮果茶飲同樣層次迷人。' },
+      { from: 'mocktail', to: 'mrt-yancheng', label: '安心聚會平安歸途', desc: '開車夥伴點無酒精特調、微醺夥伴搭鹽埕埔捷運或計程車，整桌都能盡興又安全。' },
+      { from: 'love-river', to: 'byof', label: '鹽埕散步順買宵夜', desc: '傍晚逛完愛河一路穿梭鹽埕老街順手打包名店小吃，拎進小聲點展開完美夜晚。' },
+      { from: 'love-river', to: 'kpmc', label: '港灣水岸夜景廊帶', desc: '從高流蜂巢燈光沿著愛河水岸漫步至五福四路，串聯高雄最迷人的夜間藝文散步線。' },
+      { from: 'kpmc', to: 'center', label: '演唱會微醺續攤基地', desc: '高流聽完 Live 或逛完駁二，步行幾分鐘就能坐進小聲點，用一杯客製酒延續餘韻。' },
+      { from: 'mrt-yancheng', to: 'center', label: '橘線出站直達微醺門扉', desc: '捷運鹽埕埔站輕鬆步行即達五福四路 11 號，無論平日小酌或週末聚會都零交通壓力。' }
+    ];
+
+    // Time-of-day presets (Warm Clay Studio / Love River Dusk / Late-Night Bar)
+    const TIME_PRESETS = {
+      day: {
+        bg: 0xF3E6D3,
+        fog: 0xF3E6D3,
+        water: 0x89BDC4,
+        waterEmissive: 0x1A3C44,
+        hemiSky: 0xFFF7E8,
+        hemiGround: 0xD9A982,
+        hemiInt: 0.92,
+        sunColor: 0xFFF2D6,
+        sunInt: 1.05,
+        sunPos: [14, 22, 13],
+        rimColor: 0xB8DCFF,
+        rimInt: 0.35,
+        lampInt: 0.15,
+        exposure: 1.08,
+        cloudColor: 0xFFFDF8
+      },
+      dusk: {
+        bg: 0xE6B098,
+        fog: 0xE4AE96,
+        water: 0x628EA8,
+        waterEmissive: 0x2B273A,
+        hemiSky: 0xFFD0A8,
+        hemiGround: 0x7A4B56,
+        hemiInt: 0.80,
+        sunColor: 0xFF8C52,
+        sunInt: 1.12,
+        sunPos: [-18, 12, 10],
+        rimColor: 0xB590D6,
+        rimInt: 0.45,
+        lampInt: 1.35,
+        exposure: 1.04,
+        cloudColor: 0xFFE3CF
+      },
+      night: {
+        bg: 0x1E2538,
+        fog: 0x1E2538,
+        water: 0x20354C,
+        waterEmissive: 0x0C1A2B,
+        hemiSky: 0x526C9C,
+        hemiGround: 0x2A1F24,
+        hemiInt: 0.56,
+        sunColor: 0x9BB8F0,
+        sunInt: 0.52,
+        sunPos: [-12, 18, -14],
+        rimColor: 0xFFAD60,
+        rimInt: 0.48,
+        lampInt: 2.4,
+        exposure: 1.12,
+        cloudColor: 0x52607D
+      }
+    };
+
+    // ==================== MAIN APP ====================
+    function initApp() {
+      const container = document.getElementById('canvas-container');
+      const labelsLayer = document.getElementById('labels-layer');
+      const mascotBubble = document.getElementById('mascot-bubble');
+
+      // Scene & Renderer
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(TIME_PRESETS.day.bg);
+      scene.fog = new THREE.FogExp2(TIME_PRESETS.day.fog, 0.0155);
+
+      const camera = new THREE.PerspectiveCamera(36, window.innerWidth / window.innerHeight, 0.5, 160);
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = TIME_PRESETS.day.exposure;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.appendChild(renderer.domElement);
+
+      // ==================== PROCEDURAL CLAY MICRO-BUMP TEXTURE ====================
+      function createClayBumpTexture() {
+        const size = 128;
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        const img = ctx.createImageData(size, size);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = 118 + Math.floor(Math.random() * 24);
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = 255;
+        }
+        ctx.putImageData(img, 0, 0);
+        // Subtle organic clay thumb-press ripples
+        ctx.globalAlpha = 0.07;
+        for (let i = 0; i < 18; i++) {
+          ctx.beginPath();
+          ctx.arc(Math.random() * size, Math.random() * size, 8 + Math.random() * 18, 0, Math.PI * 2);
+          ctx.fillStyle = i % 2 ? '#ffffff' : '#000000';
+          ctx.fill();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(3, 3);
+        return tex;
+      }
+
+      const clayBump = createClayBumpTexture();
+
+      function clayMat(color, opts = {}) {
+        return new THREE.MeshStandardMaterial({
+          color,
+          roughness: opts.roughness !== undefined ? opts.roughness : 0.82,
+          metalness: opts.metalness !== undefined ? opts.metalness : 0.02,
+          bumpMap: opts.noBump ? null : clayBump,
+          bumpScale: opts.bumpScale !== undefined ? opts.bumpScale : 0.014,
+          emissive: opts.emissive !== undefined ? opts.emissive : 0x000000,
+          emissiveIntensity: opts.emissiveIntensity !== undefined ? opts.emissiveIntensity : 0,
+          transparent: !!opts.transparent,
+          opacity: opts.opacity !== undefined ? opts.opacity : 1
+        });
+      }
+
+      // Reusable lamp glow materials & lights for day/dusk/night transitions
+      const lampLights = [];
+      const lampGlowMats = [];
+      function makeLampGlow(color = 0xFFD98A) {
+        const m = new THREE.MeshStandardMaterial({
+          color,
+          emissive: color,
+          emissiveIntensity: 0.35,
+          roughness: 0.35,
+          metalness: 0.0
+        });
+        lampGlowMats.push(m);
+        return m;
+      }
+
+      // ==================== GEOMETRY HELPERS (Three.js r128 safe) ====================
+      const HEX_RADIUS = 1.62;
+      const HEX_GAP = 1.07;
+
+      function axialToWorld(q, r) {
+        // Pointy-top hex grid
+        const x = HEX_RADIUS * HEX_GAP * Math.sqrt(3) * (q + r / 2);
+        const z = HEX_RADIUS * HEX_GAP * 1.5 * r;
+        return new THREE.Vector3(x, 0, z);
+      }
+
+      function createHexGeometry(radius, depth, bevel = 0.14) {
+        const shape = new THREE.Shape();
+        for (let i = 0; i < 6; i++) {
+          const angle = (Math.PI / 3) * i - Math.PI / 6; // pointy top
+          const px = Math.cos(angle) * (radius - bevel);
+          const py = Math.sin(angle) * (radius - bevel);
+          if (i === 0) shape.moveTo(px, py);
+          else shape.lineTo(px, py);
+        }
+        shape.closePath();
+        const geo = new THREE.ExtrudeGeometry(shape, {
+          depth,
+          bevelEnabled: true,
+          bevelSegments: 4,
+          steps: 1,
+          bevelSize: bevel,
+          bevelThickness: bevel * 0.9,
+          curveSegments: 6
+        });
+        geo.rotateX(-Math.PI / 2);
+        return geo;
+      }
+
+      function createRoundedBox(w, h, d, r, mat) {
+        const rr = Math.min(r, w * 0.45, d * 0.45);
+        const s = new THREE.Shape();
+        const hw = w / 2 - rr, hd = d / 2 - rr;
+        s.moveTo(-hw, -d / 2);
+        s.lineTo(hw, -d / 2);
+        s.quadraticCurveTo(w / 2, -d / 2, w / 2, -hd);
+        s.lineTo(w / 2, hd);
+        s.quadraticCurveTo(w / 2, d / 2, hw, d / 2);
+        s.lineTo(-hw, d / 2);
+        s.quadraticCurveTo(-w / 2, d / 2, -w / 2, hd);
+        s.lineTo(-w / 2, -hd);
+        s.quadraticCurveTo(-w / 2, -d / 2, -hw, -d / 2);
+        const bev = Math.min(rr * 0.55, h * 0.35);
+        const geo = new THREE.ExtrudeGeometry(s, {
+          depth: Math.max(0.02, h - bev * 2),
+          bevelEnabled: true,
+          bevelSegments: 3,
+          bevelSize: bev,
+          bevelThickness: bev
+        });
+        geo.rotateX(-Math.PI / 2);
+        geo.translate(0, bev, 0);
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        return mesh;
+      }
+
+      function createCapsule(radius, height, mat) {
+        const g = new THREE.Group();
+        const cylH = Math.max(0.01, height - radius * 2);
+        const cyl = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, cylH, 14), mat);
+        cyl.castShadow = true;
+        cyl.receiveShadow = true;
+        g.add(cyl);
+        const top = new THREE.Mesh(new THREE.SphereGeometry(radius, 14, 10), mat);
+        top.position.y = cylH / 2;
+        top.castShadow = true;
+        g.add(top);
+        const bot = new THREE.Mesh(new THREE.SphereGeometry(radius, 14, 10), mat);
+        bot.position.y = -cylH / 2;
+        bot.castShadow = true;
+        g.add(bot);
+        return g;
+      }
+
+      function addClayTree(parent, x, y, z, scale = 1, leafColor = 0x77A66E) {
+        const g = new THREE.Group();
+        const trunk = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.045 * scale, 0.07 * scale, 0.34 * scale, 10),
+          clayMat(0x8C5E3C)
+        );
+        trunk.position.y = 0.17 * scale;
+        trunk.castShadow = true;
+        g.add(trunk);
+
+        const lMat = clayMat(leafColor);
+        const puffs = [
+          [0, 0.44, 0, 0.22],
+          [-0.12, 0.37, 0.08, 0.16],
+          [0.13, 0.38, -0.06, 0.17],
+          [0.02, 0.56, 0.02, 0.14]
+        ];
+        puffs.forEach(([px, py, pz, pr]) => {
+          const s = new THREE.Mesh(new THREE.SphereGeometry(pr * scale, 14, 12), lMat);
+          s.position.set(px * scale, py * scale, pz * scale);
+          s.castShadow = true;
+          s.receiveShadow = true;
+          g.add(s);
+        });
+        g.position.set(x, y, z);
+        parent.add(g);
+        return g;
+      }
+
+      function addStreetLamp(parent, x, y, z, height = 0.82) {
+        const g = new THREE.Group();
+        const poleMat = clayMat(0x4A403A, { roughness: 0.55, metalness: 0.2 });
+        const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.036, height, 10), poleMat);
+        pole.position.y = height / 2;
+        pole.castShadow = true;
+        g.add(pole);
+
+        const cap = new THREE.Mesh(new THREE.ConeGeometry(0.11, 0.08, 12), poleMat);
+        cap.position.y = height + 0.05;
+        g.add(cap);
+
+        const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), makeLampGlow(0xFFE09E));
+        bulb.position.y = height - 0.01;
+        g.add(bulb);
+
+        const pt = new THREE.PointLight(0xFFB75E, TIME_PRESETS.day.lampInt, 4.5, 1.8);
+        pt.position.set(0, height - 0.02, 0);
+        g.add(pt);
+        lampLights.push(pt);
+
+        g.position.set(x, y, z);
+        parent.add(g);
+        return g;
+      }
+
+      // ==================== LIGHTING ====================
+      const hemiLight = new THREE.HemisphereLight(
+        TIME_PRESETS.day.hemiSky,
+        TIME_PRESETS.day.hemiGround,
+        TIME_PRESETS.day.hemiInt
+      );
+      scene.add(hemiLight);
+
+      const sunLight = new THREE.DirectionalLight(TIME_PRESETS.day.sunColor, TIME_PRESETS.day.sunInt);
+      sunLight.position.set(...TIME_PRESETS.day.sunPos);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 2048;
+      sunLight.shadow.mapSize.height = 2048;
+      sunLight.shadow.camera.near = 2;
+      sunLight.shadow.camera.far = 55;
+      const dShadow = 13.5;
+      sunLight.shadow.camera.left = -dShadow;
+      sunLight.shadow.camera.right = dShadow;
+      sunLight.shadow.camera.top = dShadow;
+      sunLight.shadow.camera.bottom = -dShadow;
+      sunLight.shadow.bias = -0.0006;
+      sunLight.shadow.radius = 3.5;
+      scene.add(sunLight);
+
+      const rimLight = new THREE.DirectionalLight(TIME_PRESETS.day.rimColor, TIME_PRESETS.day.rimInt);
+      rimLight.position.set(-14, 10, -14);
+      scene.add(rimLight);
+
+      // ==================== SEA & SURROUNDING CLAY WORLD ====================
+      const waterMat = new THREE.MeshStandardMaterial({
+        color: TIME_PRESETS.day.water,
+        emissive: TIME_PRESETS.day.waterEmissive,
+        emissiveIntensity: 0.14,
+        roughness: 0.58,
+        metalness: 0.08,
+        flatShading: true
+      });
+      const waterGeo = new THREE.PlaneGeometry(140, 140, 48, 48);
+      waterGeo.rotateX(-Math.PI / 2);
+      const waterBaseY = [];
+      const posAttr = waterGeo.attributes.position;
+      for (let i = 0; i < posAttr.count; i++) {
+        waterBaseY.push(posAttr.getY(i));
+      }
+      const waterMesh = new THREE.Mesh(waterGeo, waterMat);
+      waterMesh.position.y = -0.58;
+      waterMesh.receiveShadow = true;
+      scene.add(waterMesh);
+
+      // Soft foam rings around archipelago
+      const decorGroup = new THREE.Group();
+      scene.add(decorGroup);
+
+      // Floating clay clouds
+      const clouds = [];
+      const cloudMat = clayMat(TIME_PRESETS.day.cloudColor, { roughness: 0.92, noBump: true });
+      const cloudCoords = [
+        [-9.5, 4.6, -6.5, 1.1],
+        [8.8, 5.1, -5.2, 0.95],
+        [10.2, 4.3, 4.5, 1.05],
+        [-10.5, 4.8, 5.8, 0.9],
+        [0.5, 5.6, -9.8, 1.15]
+      ];
+      cloudCoords.forEach(([cx, cy, cz, cs], idx) => {
+        const cg = new THREE.Group();
+        const blobs = [
+          [0, 0, 0, 0.65],
+          [-0.55, -0.1, 0.08, 0.48],
+          [0.58, -0.08, -0.06, 0.5],
+          [0.18, 0.28, 0.05, 0.42]
+        ];
+        blobs.forEach(([bx, by, bz, br]) => {
+          const m = new THREE.Mesh(new THREE.SphereGeometry(br * cs, 14, 12), cloudMat);
+          m.position.set(bx * cs, by * cs, bz * cs);
+          cg.add(m);
+        });
+        cg.position.set(cx, cy, cz);
+        cg.userData = { baseX: cx, baseY: cy, speed: 0.12 + idx * 0.03, phase: idx * 1.4 };
+        scene.add(cg);
+        clouds.push(cg);
+      });
+
+      // Tiny clay harbor sailboats drifting gently in outer bay
+      const boats = [];
+      function addClayBoat(x, z, rotY) {
+        const bg = new THREE.Group();
+        const hull = createRoundedBox(0.56, 0.16, 0.26, 0.1, clayMat(0xFFF6E8));
+        hull.position.y = 0.02;
+        bg.add(hull);
+        const stripe = createRoundedBox(0.52, 0.05, 0.27, 0.03, clayMat(0xD96B38));
+        stripe.position.y = 0.09;
+        bg.add(stripe);
+        const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.016, 0.56, 8), clayMat(0x8C5E3C));
+        mast.position.y = 0.36;
+        bg.add(mast);
+        const sailGeo = new THREE.ConeGeometry(0.22, 0.46, 3);
+        const sail = new THREE.Mesh(sailGeo, clayMat(0xFFE7C2));
+        sail.position.set(0.04, 0.38, 0);
+        sail.rotation.y = Math.PI / 2;
+        sail.scale.set(0.25, 1, 1);
+        sail.castShadow = true;
+        bg.add(sail);
+
+        bg.position.set(x, -0.54, z);
+        bg.rotation.y = rotY;
+        bg.userData = { baseX: x, baseZ: z, rotY, phase: Math.random() * 6.28 };
+        decorGroup.add(bg);
+        boats.push(bg);
+      }
+      addClayBoat(-7.8, 5.4, 0.6);
+      addClayBoat(-5.5, 7.6, -0.4);
+      addClayBoat(6.8, 5.8, -1.1);
+      addClayBoat(-7.2, -4.6, 1.3);
+
+      // ==================== BUILD 12 HEX ISLANDS & CUSTOM 3D CLAY MODELS ====================
+      const islandMeshes = []; // clickable hit targets
+      const islandMap = new Map();
+      const animatedProps = []; // spinning/floating mini objects
+
+      const baseHexGeo = createHexGeometry(HEX_RADIUS, 0.58, 0.14);
+      const underHexGeo = createHexGeometry(HEX_RADIUS * 0.96, 0.36, 0.11);
+
+      function buildMiniatureForIsland(data, root, topY) {
+        const g = new THREE.Group();
+        g.position.y = topY;
+        root.add(g);
+
+        switch (data.id) {
+          case 'center': {
+            // Vintage clay Hush Bar counter + back bottle shelf + pendant lamps + wooden sign
+            const floor = createRoundedBox(1.85, 0.08, 1.35, 0.12, clayMat(0xC98D5B));
+            g.add(floor);
+
+            // Back wood wall & bottle shelves
+            const wall = createRoundedBox(1.56, 1.12, 0.2, 0.07, clayMat(0x6E4730));
+            wall.position.set(0, 0.06, -0.48);
+            g.add(wall);
+
+            const shelfMat = clayMat(0xA46F47);
+            const bottleColors = [0xD96B38, 0x5B9E7A, 0xE5B54D, 0x7A9CC6, 0xC85A5A, 0x9C75B0, 0xE28E49];
+            [0.36, 0.68].forEach((sy, row) => {
+              const shelf = createRoundedBox(1.36, 0.05, 0.2, 0.02, shelfMat);
+              shelf.position.set(0, sy, -0.35);
+              g.add(shelf);
+              for (let i = 0; i < 6; i++) {
+                const bx = -0.52 + i * 0.205;
+                const bh = 0.17 + ((i + row) % 3) * 0.035;
+                const bMat = clayMat(bottleColors[(i + row * 3) % bottleColors.length], { roughness: 0.35 });
+                const body = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.045, bh, 10), bMat);
+                body.position.set(bx, sy + 0.04 + bh / 2, -0.34);
+                body.castShadow = true;
+                g.add(body);
+                const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.022, 0.06, 8), bMat);
+                neck.position.set(bx, sy + 0.04 + bh + 0.03, -0.34);
+                g.add(neck);
+              }
+            });
+
+            // Warm glowing wooden signboard on top of bar wall
+            const signBoard = createRoundedBox(1.06, 0.28, 0.1, 0.05, clayMat(0x3D2A20));
+            signBoard.position.set(0, 1.18, -0.46);
+            g.add(signBoard);
+            const signGlow = createRoundedBox(0.92, 0.16, 0.04, 0.03, makeLampGlow(0xFFD584));
+            signGlow.position.set(0, 1.24, -0.40);
+            g.add(signGlow);
+
+            // L-shaped bar counter
+            const counter = createRoundedBox(1.42, 0.48, 0.38, 0.08, clayMat(0x8C583A));
+            counter.position.set(0, 0.06, 0.24);
+            g.add(counter);
+            const counterTop = createRoundedBox(1.52, 0.08, 0.46, 0.05, clayMat(0xF5E6D0));
+            counterTop.position.set(0, 0.52, 0.24);
+            g.add(counterTop);
+
+            // Bar stools
+            const stoolMat = clayMat(0xC95B3B);
+            const legMat = clayMat(0x4A382E);
+            [-0.45, 0, 0.45].forEach((sx) => {
+              const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.045, 0.34, 10), legMat);
+              leg.position.set(sx, 0.22, 0.62);
+              leg.castShadow = true;
+              g.add(leg);
+              const seat = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.07, 14), stoolMat);
+              seat.position.set(sx, 0.40, 0.62);
+              seat.castShadow = true;
+              g.add(seat);
+            });
+
+            // Tiny silver shaker on counter
+            const shaker = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.05, 0.038, 0.16, 12),
+              clayMat(0xDCE2E8, { roughness: 0.3, metalness: 0.45 })
+            );
+            shaker.position.set(0.32, 0.68, 0.24);
+            shaker.castShadow = true;
+            g.add(shaker);
+
+            // Two warm pendant lamps hanging from wood beam
+            const beam = createRoundedBox(1.48, 0.07, 0.1, 0.03, clayMat(0x5E3C28));
+            beam.position.set(0, 1.38, 0.18);
+            g.add(beam);
+            [-0.68, 0.68].forEach((px) => {
+              const post = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.045, 1.38, 10), clayMat(0x5E3C28));
+              post.position.set(px, 0.7, 0.18);
+              post.castShadow = true;
+              g.add(post);
+            });
+            [-0.36, 0.36].forEach((lx) => {
+              const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.28, 6), clayMat(0x3D2A20));
+              cord.position.set(lx, 1.24, 0.18);
+              g.add(cord);
+              const shade = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.12, 14), clayMat(0xC95B2B));
+              shade.position.set(lx, 1.09, 0.18);
+              g.add(shade);
+              const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), makeLampGlow(0xFFDA85));
+              bulb.position.set(lx, 1.03, 0.18);
+              g.add(bulb);
+            });
+            const barPt = new THREE.PointLight(0xFFAE52, TIME_PRESETS.day.lampInt * 1.3, 6.5, 1.6);
+            barPt.position.set(0, 1.0, 0.2);
+            g.add(barPt);
+            lampLights.push(barPt);
+            break;
+          }
+
+          case 'bespoke': {
+            // Giant sculptural clay coupe cocktail glass + citrus garnish + orbiting flavor spheres
+            const pts = [
+              new THREE.Vector2(0.0, 0.0),
+              new THREE.Vector2(0.36, 0.0),
+              new THREE.Vector2(0.34, 0.07),
+              new THREE.Vector2(0.06, 0.12),
+              new THREE.Vector2(0.055, 0.56),
+              new THREE.Vector2(0.54, 0.68),
+              new THREE.Vector2(0.58, 0.98),
+              new THREE.Vector2(0.50, 0.98),
+              new THREE.Vector2(0.45, 0.72),
+              new THREE.Vector2(0.0, 0.66)
+            ];
+            const glass = new THREE.Mesh(
+              new THREE.LatheGeometry(pts, 24),
+              clayMat(0xFFF5E6, { roughness: 0.45 })
+            );
+            glass.castShadow = true;
+            glass.receiveShadow = true;
+            g.add(glass);
+
+            // Sunset cocktail liquid inside
+            const liquid = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.48, 0.34, 0.2, 20),
+              clayMat(0xE87A48, { roughness: 0.28 })
+            );
+            liquid.position.y = 0.80;
+            g.add(liquid);
+
+            // Clay orange slice on rim
+            const citrus = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.22, 0.22, 0.055, 16),
+              clayMat(0xF29F3D)
+            );
+            citrus.rotation.z = Math.PI / 2.2;
+            citrus.rotation.y = 0.4;
+            citrus.position.set(0.48, 1.02, 0.1);
+            citrus.castShadow = true;
+            g.add(citrus);
+
+            // Mint leaf
+            const mint = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), clayMat(0x6BA368));
+            mint.scale.set(1.3, 0.45, 0.75);
+            mint.position.set(-0.22, 0.95, 0.18);
+            mint.rotation.z = 0.35;
+            g.add(mint);
+
+            // Three orbiting clay flavor spheres (Fruit, Tea, Floral)
+            const orbitGroup = new THREE.Group();
+            orbitGroup.position.y = 0.78;
+            const orbs = [
+              { c: 0xF2A65A, a: 0 },
+              { c: 0x7CAE7A, a: 2.09 },
+              { c: 0xC98BB9, a: 4.18 }
+            ];
+            orbs.forEach((o) => {
+              const s = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 12), clayMat(o.c));
+              s.position.set(Math.cos(o.a) * 0.88, 0, Math.sin(o.a) * 0.88);
+              s.castShadow = true;
+              orbitGroup.add(s);
+            });
+            g.add(orbitGroup);
+            animatedProps.push({ obj: orbitGroup, type: 'spinY', speed: 0.65 });
+
+            // Mini clay speech bubble coaster
+            const note = createRoundedBox(0.54, 0.26, 0.08, 0.06, clayMat(0xFFFDF8));
+            note.position.set(-0.68, 0.06, 0.56);
+            note.rotation.y = 0.5;
+            g.add(note);
+            break;
+          }
+
+          case 'vessels': {
+            // Wooden serving tray + sculpted Chinese clay teapot + wine jar (酒甕) + 2 tiny teacups
+            const tray = createRoundedBox(1.65, 0.09, 1.15, 0.14, clayMat(0x9C6B46));
+            g.add(tray);
+
+            // Teapot body (Lathe)
+            const potPts = [
+              new THREE.Vector2(0.0, 0.0),
+              new THREE.Vector2(0.28, 0.0),
+              new THREE.Vector2(0.42, 0.22),
+              new THREE.Vector2(0.38, 0.48),
+              new THREE.Vector2(0.22, 0.58),
+              new THREE.Vector2(0.24, 0.63),
+              new THREE.Vector2(0.0, 0.63)
+            ];
+            const potMat = clayMat(0xC95F3C, { roughness: 0.62 });
+            const pot = new THREE.Mesh(new THREE.LatheGeometry(potPts, 20), potMat);
+            pot.position.set(-0.22, 0.09, -0.05);
+            pot.castShadow = true;
+            pot.receiveShadow = true;
+            g.add(pot);
+
+            // Lid knob
+            const knob = new THREE.Mesh(new THREE.SphereGeometry(0.075, 12, 10), clayMat(0xE8B96A));
+            knob.position.set(-0.22, 0.76, -0.05);
+            knob.castShadow = true;
+            g.add(knob);
+
+            // Teapot handle (Torus arc)
+            const handle = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.045, 10, 16, Math.PI * 1.2), potMat);
+            handle.position.set(-0.56, 0.39, -0.05);
+            handle.rotation.z = Math.PI * 0.55;
+            handle.castShadow = true;
+            g.add(handle);
+
+            // Teapot spout
+            const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.072, 0.34, 10), potMat);
+            spout.position.set(0.22, 0.42, -0.05);
+            spout.rotation.z = -0.82;
+            spout.castShadow = true;
+            g.add(spout);
+
+            // Ceramic wine jar (酒甕)
+            const jarPts = [
+              new THREE.Vector2(0.0, 0.0),
+              new THREE.Vector2(0.20, 0.0),
+              new THREE.Vector2(0.32, 0.28),
+              new THREE.Vector2(0.26, 0.56),
+              new THREE.Vector2(0.14, 0.66),
+              new THREE.Vector2(0.19, 0.74),
+              new THREE.Vector2(0.0, 0.74)
+            ];
+            const jar = new THREE.Mesh(new THREE.LatheGeometry(jarPts, 18), clayMat(0xE6D3B3));
+            jar.position.set(0.52, 0.09, -0.22);
+            jar.castShadow = true;
+            g.add(jar);
+            const jarCloth = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 0.14, 14), clayMat(0xC94C3C));
+            jarCloth.position.set(0.52, 0.80, -0.22);
+            g.add(jarCloth);
+
+            // Two tiny celadon teacups
+            const cupMat = clayMat(0xD8EFE4, { roughness: 0.45 });
+            [[0.36, 0.34], [0.64, 0.26]].forEach(([cx, cz]) => {
+              const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.16, 14), cupMat);
+              cup.position.set(cx, 0.17, cz);
+              cup.castShadow = true;
+              g.add(cup);
+            });
+
+            // Floating clay steam puffs above teapot
+            const steam = new THREE.Group();
+            [0, 1, 2].forEach((i) => {
+              const p = new THREE.Mesh(
+                new THREE.SphereGeometry(0.075 - i * 0.012, 10, 10),
+                clayMat(0xFFFDF8, { transparent: true, opacity: 0.8, noBump: true })
+              );
+              p.position.set(-0.22 + i * 0.07, 0.96 + i * 0.18, -0.05);
+              steam.add(p);
+            });
+            g.add(steam);
+            animatedProps.push({ obj: steam, type: 'floatY', amp: 0.07, speed: 1.8 });
+            break;
+          }
+
+          case 'tea-fruit': {
+            // Miniature tea bushes + fruit crates (oranges, berries, pineapple) + wooden archway
+            const bushMat1 = clayMat(0x6D9F5E);
+            const bushMat2 = clayMat(0x88B572);
+            for (let row = 0; row < 2; row++) {
+              const rowMesh = createRoundedBox(1.45, 0.26, 0.34, 0.14, row === 0 ? bushMat1 : bushMat2);
+              rowMesh.position.set(0, 0.02, -0.52 + row * 0.44);
+              g.add(rowMesh);
+            }
+
+            // Wooden fruit crate
+            const crate = createRoundedBox(0.76, 0.28, 0.54, 0.05, clayMat(0xBA8654));
+            crate.position.set(-0.36, 0.02, 0.46);
+            crate.rotation.y = 0.2;
+            g.add(crate);
+
+            // Oranges & berries piled inside crate
+            const fruitCols = [0xF28C38, 0xF5B841, 0xE05A5A, 0xF28C38, 0xE86A4A];
+            [[-0.52, 0.32, 0.42], [-0.36, 0.33, 0.48], [-0.20, 0.31, 0.42], [-0.42, 0.44, 0.45], [-0.28, 0.43, 0.46]].forEach(([fx, fy, fz], i) => {
+              const f = new THREE.Mesh(new THREE.SphereGeometry(0.11, 12, 10), clayMat(fruitCols[i]));
+              f.position.set(fx, fy, fz);
+              f.castShadow = true;
+              g.add(f);
+            });
+
+            // Giant cute clay pineapple
+            const pine = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 12), clayMat(0xE8B443));
+            pine.scale.set(0.85, 1.25, 0.85);
+            pine.position.set(0.55, 0.30, 0.38);
+            pine.castShadow = true;
+            g.add(pine);
+            for (let i = 0; i < 4; i++) {
+              const leaf = new THREE.Mesh(new THREE.ConeGeometry(0.07, 0.26, 6), clayMat(0x558B4E));
+              leaf.position.set(0.55, 0.64, 0.38);
+              leaf.rotation.z = (i - 1.5) * 0.32;
+              leaf.rotation.x = (i % 2 ? 0.2 : -0.2);
+              g.add(leaf);
+            }
+
+            addClayTree(g, 0.72, 0.0, -0.52, 0.9, 0x7CAE64);
+            break;
+          }
+
+          case 'byof': {
+            // Classic Taiwanese snack stall awning + paper bag of 鹽酥雞 + pizza box + sharing table
+            const stall = createRoundedBox(1.22, 0.56, 0.68, 0.08, clayMat(0xF2DFC4));
+            stall.position.set(0, 0.02, -0.35);
+            g.add(stall);
+
+            // Red-cream striped awning
+            for (let i = 0; i < 5; i++) {
+              const stripe = createRoundedBox(0.27, 0.10, 0.88, 0.03, clayMat(i % 2 === 0 ? 0xD95338 : 0xFFF7EB));
+              stripe.position.set(-0.54 + i * 0.27, 1.04, -0.24);
+              stripe.rotation.x = 0.22;
+              g.add(stripe);
+            }
+            // Awning poles
+            [[-0.56, -0.02], [0.56, -0.02], [-0.56, -0.62], [0.56, -0.62]].forEach(([px, pz]) => {
+              const p = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 1.05, 8), clayMat(0x8C5E3C));
+              p.position.set(px, 0.52, pz);
+              p.castShadow = true;
+              g.add(p);
+            });
+
+            // Paper snack bag with crispy fried chicken nuggets + bamboo skewers!
+            const bag = createRoundedBox(0.38, 0.44, 0.26, 0.05, clayMat(0xD8A878));
+            bag.position.set(-0.34, 0.02, 0.48);
+            bag.rotation.y = 0.25;
+            g.add(bag);
+            const nuggetMat = clayMat(0xC97D32);
+            [[-0.40, 0.48, 0.46], [-0.28, 0.50, 0.50], [-0.34, 0.54, 0.44]].forEach(([nx, ny, nz]) => {
+              const nug = new THREE.Mesh(new THREE.DodecahedronGeometry(0.095, 0), nuggetMat);
+              nug.position.set(nx, ny, nz);
+              nug.castShadow = true;
+              g.add(nug);
+            });
+            const skewer = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.42, 6), clayMat(0xF0DFB8));
+            skewer.position.set(-0.24, 0.64, 0.52);
+            skewer.rotation.z = -0.35;
+            g.add(skewer);
+
+            // Stacked pizza box + luwei sharing plate
+            const pBox = createRoundedBox(0.56, 0.10, 0.56, 0.03, clayMat(0xFFF3DE));
+            pBox.position.set(0.36, 0.02, 0.48);
+            pBox.rotation.y = -0.18;
+            g.add(pBox);
+            const pLidDot = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.02, 14), clayMat(0xD95338));
+            pLidDot.position.set(0.36, 0.13, 0.48);
+            g.add(pLidDot);
+
+            // Warm snack stall lantern
+            const lantern = new THREE.Mesh(new THREE.SphereGeometry(0.12, 12, 10), makeLampGlow(0xFF9F5A));
+            lantern.scale.set(1, 1.25, 1);
+            lantern.position.set(0.72, 0.86, 0.06);
+            g.add(lantern);
+            break;
+          }
+
+          case 'delivery': {
+            // Cute chubby clay delivery scooter + food box + road curve + warm streetlamp
+            const road = new THREE.Mesh(new THREE.CylinderGeometry(0.88, 0.88, 0.04, 24), clayMat(0x8A837C));
+            road.position.y = 0.02;
+            road.receiveShadow = true;
+            g.add(road);
+
+            const scooter = new THREE.Group();
+            // Scooter body
+            const sBody = createRoundedBox(0.82, 0.24, 0.36, 0.11, clayMat(0xE86A4A));
+            sBody.position.set(0, 0.16, 0);
+            scooter.add(sBody);
+            // Front shield
+            const shield = createRoundedBox(0.18, 0.44, 0.34, 0.08, clayMat(0xE86A4A));
+            shield.position.set(0.32, 0.24, 0);
+            shield.rotation.z = 0.18;
+            scooter.add(shield);
+            // Headlight
+            const hlight = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 10), makeLampGlow(0xFFF0B3));
+            hlight.position.set(0.42, 0.56, 0);
+            scooter.add(hlight);
+            // Wheels
+            const wheelMat = clayMat(0x36302C);
+            [[-0.28, 0.14], [0.28, 0.14]].forEach(([wx, wy]) => {
+              const w = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.12, 16), wheelMat);
+              w.rotation.x = Math.PI / 2;
+              w.position.set(wx, wy, 0);
+              w.castShadow = true;
+              scooter.add(w);
+            });
+            // Thermal delivery box on back!
+            const foodBox = createRoundedBox(0.42, 0.38, 0.38, 0.06, clayMat(0xF2B84B));
+            foodBox.position.set(-0.28, 0.40, 0);
+            scooter.add(foodBox);
+
+            scooter.position.set(-0.08, 0.04, 0.12);
+            scooter.rotation.y = 0.42;
+            g.add(scooter);
+            animatedProps.push({ obj: scooter, type: 'bob', amp: 0.028, speed: 4.2 });
+
+            addStreetLamp(g, 0.68, 0.02, -0.42, 0.92);
+            addClayTree(g, -0.72, 0.02, -0.46, 0.72, 0x86AD6E);
+            break;
+          }
+
+          case 'cozy-lounge': {
+            // Plush clay sofa + Japanese low wooden table + rug + warm glowing floor lamp
+            const rug = new THREE.Mesh(new THREE.CylinderGeometry(0.92, 0.92, 0.04, 24), clayMat(0xEED9BE));
+            rug.position.y = 0.02;
+            rug.receiveShadow = true;
+            g.add(rug);
+
+            // Plush terracotta-caramel sofa
+            const sofaMat = clayMat(0xB85E42);
+            const sofaBase = createRoundedBox(1.26, 0.28, 0.56, 0.12, sofaMat);
+            sofaBase.position.set(0, 0.04, -0.42);
+            g.add(sofaBase);
+            const sofaBack = createRoundedBox(1.26, 0.46, 0.22, 0.1, sofaMat);
+            sofaBack.position.set(0, 0.24, -0.60);
+            g.add(sofaBack);
+            [-0.56, 0.56].forEach((ax) => {
+              const arm = createRoundedBox(0.20, 0.36, 0.54, 0.09, sofaMat);
+              arm.position.set(ax, 0.12, -0.42);
+              g.add(arm);
+            });
+            // Throw pillows
+            const p1 = createRoundedBox(0.26, 0.22, 0.14, 0.06, clayMat(0xF5D28C));
+            p1.position.set(-0.32, 0.32, -0.44);
+            p1.rotation.z = 0.15;
+            g.add(p1);
+            const p2 = createRoundedBox(0.24, 0.20, 0.14, 0.06, clayMat(0x8BB5A3));
+            p2.position.set(0.32, 0.32, -0.44);
+            p2.rotation.z = -0.18;
+            g.add(p2);
+
+            // Low wooden table (和式矮桌) with two tiny glasses
+            const table = createRoundedBox(0.86, 0.18, 0.48, 0.06, clayMat(0x875A3B));
+            table.position.set(0, 0.04, 0.32);
+            g.add(table);
+            [[-0.18, 0xE8874A], [0.18, 0x8CB89C]].forEach(([gx, gc]) => {
+              const gl = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.14, 12), clayMat(gc, { roughness: 0.35 }));
+              gl.position.set(gx, 0.29, 0.32);
+              gl.castShadow = true;
+              g.add(gl);
+            });
+
+            // Warm vintage floor lamp
+            const lPole = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.032, 0.92, 8), clayMat(0x5A4335));
+            lPole.position.set(0.76, 0.46, -0.32);
+            lPole.castShadow = true;
+            g.add(lPole);
+            const lShade = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.22, 0.24, 16), makeLampGlow(0xFFE2A3));
+            lShade.position.set(0.76, 0.96, -0.32);
+            g.add(lShade);
+            const pt = new THREE.PointLight(0xFFB866, TIME_PRESETS.day.lampInt, 5.0, 1.8);
+            pt.position.set(0.76, 0.88, -0.32);
+            g.add(pt);
+            lampLights.push(pt);
+            break;
+          }
+
+          case 'smoke-free': {
+            // Potted lush clay plants + cute air-purifier dome + swirling fresh breeze rings
+            // Center round clay planter + monstera-like spheres
+            const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.24, 0.36, 16), clayMat(0xE09B6B));
+            pot.position.set(0, 0.18, 0);
+            pot.castShadow = true;
+            g.add(pot);
+            addClayTree(g, 0, 0.32, 0, 1.05, 0x62A374);
+
+            // Second & third small plants
+            addClayTree(g, -0.68, 0.0, 0.36, 0.72, 0x82BA8E);
+            addClayTree(g, 0.66, 0.0, -0.32, 0.68, 0x5A996F);
+
+            // Cute clay wooden bench
+            const bench = createRoundedBox(0.68, 0.14, 0.28, 0.05, clayMat(0xC9976B));
+            bench.position.set(0.34, 0.14, 0.56);
+            bench.rotation.y = -0.35;
+            g.add(bench);
+
+            // Floating fresh-air breeze halo spinning gently
+            const breeze = new THREE.Mesh(
+              new THREE.TorusGeometry(0.64, 0.036, 10, 28, Math.PI * 1.45),
+              clayMat(0xFFFDF8, { transparent: true, opacity: 0.85, noBump: true })
+            );
+            breeze.rotation.x = Math.PI / 2.2;
+            breeze.position.y = 0.88;
+            g.add(breeze);
+            animatedProps.push({ obj: breeze, type: 'spinY', speed: 0.85 });
+            break;
+          }
+
+          case 'mocktail': {
+            // Tall pastel frosted mocktail glass + cocktail umbrella + cute coffee mug + safe-drive wheel icon
+            const glass = new THREE.Mesh(
+              new THREE.CylinderGeometry(0.28, 0.21, 0.86, 18),
+              clayMat(0xF5D5E0, { roughness: 0.35 })
+            );
+            glass.position.set(-0.18, 0.43, -0.05);
+            glass.castShadow = true;
+            g.add(glass);
+
+            // Berry foam top
+            const foam = new THREE.Mesh(new THREE.SphereGeometry(0.27, 14, 12), clayMat(0xFFF7F0));
+            foam.scale.set(1, 0.45, 1);
+            foam.position.set(-0.18, 0.86, -0.05);
+            g.add(foam);
+
+            // Cocktail umbrella
+            const stick = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.014, 0.48, 6), clayMat(0xD4A876));
+            stick.position.set(-0.04, 1.04, 0.02);
+            stick.rotation.z = -0.28;
+            g.add(stick);
+            const umb = new THREE.Mesh(new THREE.ConeGeometry(0.28, 0.14, 12), clayMat(0xE87A90));
+            umb.position.set(0.02, 1.24, 0.02);
+            umb.rotation.z = -0.28;
+            umb.castShadow = true;
+            g.add(umb);
+
+            // Striped straw
+            const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.56, 8), clayMat(0x5DA399));
+            straw.position.set(-0.34, 0.96, -0.05);
+            straw.rotation.z = 0.22;
+            g.add(straw);
+
+            // Cozy coffee mug
+            const mug = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.16, 0.28, 16), clayMat(0xFFF5E6));
+            mug.position.set(0.52, 0.14, 0.34);
+            mug.castShadow = true;
+            g.add(mug);
+            const coffee = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.03, 14), clayMat(0x6E4730));
+            coffee.position.set(0.52, 0.27, 0.34);
+            g.add(coffee);
+            const mHandle = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.026, 8, 12), clayMat(0xFFF5E6));
+            mHandle.position.set(0.69, 0.15, 0.34);
+            g.add(mHandle);
+
+            // Miniature minty safe-drive token
+            const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.04, 10, 18), clayMat(0x5E8C7A));
+            wheel.position.set(0.46, 0.22, -0.38);
+            wheel.rotation.y = -0.4;
+            wheel.castShadow = true;
+            g.add(wheel);
+            break;
+          }
+
+          case 'love-river': {
+            // River channel across hex + arched clay bridge + tiny white Love Boat + palm & lamps
+            const riverStrip = createRoundedBox(2.25, 0.08, 0.72, 0.06, clayMat(0x4E8DB8, { roughness: 0.35 }));
+            riverStrip.position.set(0, -0.02, 0);
+            riverStrip.rotation.y = 0.28;
+            g.add(riverStrip);
+
+            // Arched clay bridge
+            const arch = new THREE.Mesh(
+              new THREE.TorusGeometry(0.48, 0.11, 10, 18, Math.PI),
+              clayMat(0xFFF2DE)
+            );
+            arch.position.set(0, 0.04, 0);
+            arch.rotation.y = Math.PI / 2 + 0.28;
+            arch.scale.set(1, 0.75, 1.35);
+            arch.castShadow = true;
+            g.add(arch);
+
+            // Tiny white Love Boat gliding on river
+            const lBoat = createRoundedBox(0.36, 0.11, 0.18, 0.06, clayMat(0xFFFFFF));
+            lBoat.position.set(-0.62, 0.06, 0.18);
+            lBoat.rotation.y = 0.28;
+            g.add(lBoat);
+            const lRoof = createRoundedBox(0.20, 0.08, 0.14, 0.03, clayMat(0xE87A5D));
+            lRoof.position.set(-0.62, 0.16, 0.18);
+            lRoof.rotation.y = 0.28;
+            g.add(lRoof);
+
+            // Twin waterfront streetlamps
+            addStreetLamp(g, -0.52, 0.02, -0.56, 0.85);
+            addStreetLamp(g, 0.56, 0.02, 0.54, 0.85);
+            addClayTree(g, 0.68, 0.02, -0.46, 0.78, 0x6AA878);
+            break;
+          }
+
+          case 'kpmc': {
+            // Iconic Kaohsiung Music Center (高流) hexagonal honeycomb wave towers + harbor lighthouse!
+            const hiveMat1 = clayMat(0xFFF5E8);
+            const hiveMat2 = clayMat(0xC9E1F2);
+            const hexCells = [
+              [-0.45, 0.36, -0.10, 0.34, hiveMat1],
+              [0.02, 0.68, -0.22, 0.38, hiveMat2],
+              [0.48, 0.48, -0.05, 0.34, hiveMat1],
+              [-0.18, 0.26, 0.36, 0.32, hiveMat2],
+              [0.26, 0.34, 0.38, 0.30, hiveMat1]
+            ];
+            hexCells.forEach(([hx, hh, hz, hr, hm]) => {
+              const cell = new THREE.Mesh(new THREE.CylinderGeometry(hr, hr * 1.04, hh, 6), hm);
+              cell.position.set(hx, hh / 2, hz);
+              cell.castShadow = true;
+              cell.receiveShadow = true;
+              g.add(cell);
+              const cap = new THREE.Mesh(new THREE.CylinderGeometry(hr * 0.92, hr * 0.92, 0.05, 6), makeLampGlow(0x9CE0FF));
+              cap.position.set(hx, hh + 0.02, hz);
+              g.add(cap);
+            });
+
+            // Tiny coral harbor lighthouse on corner
+            const lh = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.13, 0.58, 12), clayMat(0xE06D53));
+            lh.position.set(-0.76, 0.29, 0.42);
+            lh.castShadow = true;
+            g.add(lh);
+            const lhTop = new THREE.Mesh(new THREE.SphereGeometry(0.085, 10, 10), makeLampGlow(0xFFE08C));
+            lhTop.position.set(-0.76, 0.62, 0.42);
+            g.add(lhTop);
+
+            const kPt = new THREE.PointLight(0x7CCBFF, TIME_PRESETS.day.lampInt, 5.2, 1.8);
+            kPt.position.set(0.02, 0.95, 0);
+            g.add(kPt);
+            lampLights.push(kPt);
+            break;
+          }
+
+          case 'mrt-yancheng': {
+            // Cute clay MRT O2 Yanchengpu Station canopy + miniature orange-line train car + clock
+            // Curved station canopy
+            const canopy = createRoundedBox(1.32, 0.14, 0.78, 0.12, clayMat(0xFFF6EB));
+            canopy.position.set(0, 0.78, -0.26);
+            canopy.rotation.x = -0.14;
+            g.add(canopy);
+            const orangeStripe = createRoundedBox(1.26, 0.07, 0.12, 0.03, clayMat(0xE87A35));
+            orangeStripe.position.set(0, 0.84, 0.10);
+            g.add(orangeStripe);
+            [[-0.52, -0.52], [0.52, -0.52], [-0.52, 0.0], [0.52, 0.0]].forEach(([px, pz]) => {
+              const col = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.05, 0.78, 10), clayMat(0x9E8D82));
+              col.position.set(px, 0.39, pz);
+              col.castShadow = true;
+              g.add(col);
+            });
+
+            // Miniature Kaohsiung MRT Orange-line clay train
+            const train = new THREE.Group();
+            const tBody = createRoundedBox(0.96, 0.34, 0.38, 0.11, clayMat(0xF5EFE6));
+            tBody.position.y = 0.06;
+            train.add(tBody);
+            const tBand = createRoundedBox(0.98, 0.09, 0.39, 0.03, clayMat(0xE87A35));
+            tBand.position.y = 0.16;
+            train.add(tBand);
+            const tWin = createRoundedBox(0.68, 0.12, 0.40, 0.03, clayMat(0x4E6E85));
+            tWin.position.y = 0.24;
+            train.add(tWin);
+            const headL = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), makeLampGlow(0xFFE699));
+            headL.position.set(0.49, 0.14, 0);
+            train.add(headL);
+            train.position.set(-0.08, 0.02, 0.46);
+            train.rotation.y = 0.18;
+            g.add(train);
+            animatedProps.push({ obj: train, type: 'slideX', amp: 0.14, speed: 1.1 });
+
+            // Station O2 lollipop sign
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.028, 0.72, 8), clayMat(0x5A4C43));
+            pole.position.set(0.76, 0.36, 0.22);
+            g.add(pole);
+            const badge = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.06, 16), clayMat(0xE87A35));
+            badge.rotation.x = Math.PI / 2;
+            badge.position.set(0.76, 0.74, 0.22);
+            badge.castShadow = true;
+            g.add(badge);
+            break;
+          }
+        }
+      }
+
+      // Create all 12 islands
+      ISLANDS.forEach((data, index) => {
+        const pos = axialToWorld(data.q, data.r);
+        const root = new THREE.Group();
+        root.position.set(pos.x, data.elevation, pos.z);
+        root.userData = { islandId: data.id };
+        scene.add(root);
+        islandMeshes.push(root);
+
+        // Top clay hex plate
+        const topMat = clayMat(data.clayColor, { roughness: 0.84 });
+        const topHex = new THREE.Mesh(baseHexGeo, topMat);
+        topHex.castShadow = true;
+        topHex.receiveShadow = true;
+        topHex.userData = { islandId: data.id };
+        root.add(topHex);
+
+        // Lower terracotta soil stratum
+        const underMat = clayMat(data.rimColor, { roughness: 0.9 });
+        const underHex = new THREE.Mesh(underHexGeo, underMat);
+        underHex.position.y = -0.34;
+        underHex.castShadow = true;
+        underHex.receiveShadow = true;
+        underHex.userData = { islandId: data.id };
+        root.add(underHex);
+
+        // Subtle highlight ring around hex perimeter (visible on hover / selection)
+        const ringGeo = new THREE.RingGeometry(HEX_RADIUS * 0.92, HEX_RADIUS * 1.03, 6);
+        ringGeo.rotateX(-Math.PI / 2);
+        ringGeo.rotateY(Math.PI / 6);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0xFFF7E2,
+          transparent: true,
+          opacity: 0,
+          side: THREE.DoubleSide
+        });
+        const ringMesh = new THREE.Mesh(ringGeo, ringMat);
+        ringMesh.position.y = 0.74;
+        root.add(ringMesh);
+
+        // Build custom miniature sculpture on top
+        buildMiniatureForIsland(data, root, 0.70);
+
+        // Create floating HTML label
+        const labelEl = document.createElement('button');
+        labelEl.className = 'island-label';
+        labelEl.type = 'button';
+        labelEl.innerHTML = `<span class="dot" style="background:${PILLARS[data.pillar].color}"></span><span class="num">${data.num}</span><span>${data.title}</span>`;
+        labelEl.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectIsland(data.id);
+        });
+        labelEl.addEventListener('mouseenter', () => { setHovered(data.id); });
+        labelEl.addEventListener('mouseleave', () => { if (hoveredId === data.id) setHovered(null); });
+        labelsLayer.appendChild(labelEl);
+
+        islandMap.set(data.id, {
+          data,
+          index,
+          root,
+          topHex,
+          topMat,
+          underMat,
+          ringMat,
+          labelEl,
+          worldPos: new THREE.Vector3(pos.x, data.elevation, pos.z),
+          currentY: data.elevation,
+          targetY: data.elevation,
+          phase: index * 0.72
+        });
+      });
+
+      // ==================== Q版黏土調酒師小人偶 (MASCOT EASTER EGG) ====================
+      const mascot = new THREE.Group();
+      // Cute round clay head
+      const mHead = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 14), clayMat(0xF8D5B8));
+      mHead.position.y = 0.62;
+      mHead.castShadow = true;
+      mascot.add(mHead);
+      // Hair puff
+      const mHair = new THREE.Mesh(new THREE.SphereGeometry(0.185, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.58), clayMat(0x3B2B22));
+      mHair.position.y = 0.65;
+      mHair.rotation.x = -0.22;
+      mascot.add(mHair);
+      // Round glasses (homage to HEART 政策島's cute round-glasses mascot!)
+      const gMat = clayMat(0x2E231D, { roughness: 0.4 });
+      [-0.065, 0.065].forEach((gx) => {
+        const lens = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 8, 14), gMat);
+        lens.position.set(gx, 0.62, 0.165);
+        mascot.add(lens);
+      });
+      // Torso + warm amber bartender apron
+      const mBody = createCapsule(0.145, 0.40, clayMat(0xFFF6EB));
+      mBody.position.y = 0.30;
+      mascot.add(mBody);
+      const apron = createRoundedBox(0.24, 0.28, 0.12, 0.04, clayMat(0xD96B38));
+      apron.position.set(0, 0.14, 0.08);
+      mascot.add(apron);
+      // Bow tie
+      const bow = new THREE.Mesh(new THREE.SphereGeometry(0.04, 8, 8), clayMat(0x3B2B22));
+      bow.scale.set(1.6, 0.7, 0.7);
+      bow.position.set(0, 0.46, 0.13);
+      mascot.add(bow);
+      // Right arm holding shiny mini cocktail shaker!
+      const armPivot = new THREE.Group();
+      armPivot.position.set(0.17, 0.38, 0.04);
+      const rArm = createCapsule(0.045, 0.20, clayMat(0xFFF6EB));
+      rArm.position.set(0.04, 0.05, 0.06);
+      rArm.rotation.z = -0.6;
+      armPivot.add(rArm);
+      const miniShaker = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.042, 0.032, 0.14, 10),
+        clayMat(0xE8EEF2, { roughness: 0.25, metalness: 0.55 })
+      );
+      miniShaker.position.set(0.10, 0.16, 0.10);
+      miniShaker.rotation.z = -0.3;
+      miniShaker.castShadow = true;
+      armPivot.add(miniShaker);
+      mascot.add(armPivot);
+
+      // Start mascot near Core Bar
+      const mascotState = {
+        currentPos: new THREE.Vector3(0.75, 1.15, 0.72),
+        targetPos: new THREE.Vector3(0.75, 1.15, 0.72),
+        startPos: new THREE.Vector3(0.75, 1.15, 0.72),
+        hopT: 1,
+        islandId: 'center',
+        bubbleTimer: null
+      };
+      mascot.position.copy(mascotState.currentPos);
+      scene.add(mascot);
+
+      function moveMascotTo(islandId, showBubble = true) {
+        const entry = islandMap.get(islandId);
+        if (!entry) return;
+        mascotState.startPos.copy(mascot.position);
+        const angle = entry.index * 0.9 + 0.7;
+        mascotState.targetPos.set(
+          entry.worldPos.x + Math.cos(angle) * 0.92,
+          entry.worldPos.y + 0.72,
+          entry.worldPos.z + Math.sin(angle) * 0.92
+        );
+        mascotState.hopT = 0;
+        mascotState.islandId = islandId;
+
+        if (showBubble) {
+          mascotBubble.textContent = entry.data.mascotLine;
+          mascotBubble.classList.add('show');
+          clearTimeout(mascotState.bubbleTimer);
+          mascotState.bubbleTimer = setTimeout(() => {
+            mascotBubble.classList.remove('show');
+          }, 4200);
+        }
+      }
+
+      // ==================== 16 GLOWING 3D COLLABORATION ARCS (協作線) ====================
+      const collabObjects = [];
+      const collabGroup = new THREE.Group();
+      scene.add(collabGroup);
+
+      COLLABS.forEach((c, idx) => {
+        const a = islandMap.get(c.from);
+        const b = islandMap.get(c.to);
+        if (!a || !b) return;
+
+        const p1 = new THREE.Vector3(a.worldPos.x, a.worldPos.y + 0.86, a.worldPos.z);
+        const p2 = new THREE.Vector3(b.worldPos.x, b.worldPos.y + 0.86, b.worldPos.z);
+        const mid = p1.clone().add(p2).multiplyScalar(0.5);
+        const dist = p1.distanceTo(p2);
+        mid.y += 1.05 + dist * 0.24;
+
+        const curve = new THREE.QuadraticBezierCurve3(p1, mid, p2);
+        const tubeGeo = new THREE.TubeGeometry(curve, 28, 0.042, 8, false);
+        const colHex = PILLARS[a.data.pillar].hex;
+        const tubeMat = new THREE.MeshStandardMaterial({
+          color: colHex,
+          emissive: colHex,
+          emissiveIntensity: 0.45,
+          roughness: 0.35,
+          transparent: true,
+          opacity: 0.0
+        });
+        const tubeMesh = new THREE.Mesh(tubeGeo, tubeMat);
+        tubeMesh.visible = false;
+        collabGroup.add(tubeMesh);
+
+        // Glowing pulse bead travelling along arc
+        const beadMat = new THREE.MeshBasicMaterial({
+          color: 0xFFF7E0,
+          transparent: true,
+          opacity: 0
+        });
+        const bead = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 10), beadMat);
+        bead.visible = false;
+        collabGroup.add(bead);
+
+        collabObjects.push({
+          data: c,
+          curve,
+          tubeMesh,
+          tubeMat,
+          bead,
+          beadMat,
+          targetOpacity: 0,
+          phase: (idx * 0.37) % 1
+        });
+      });
+
+      // ==================== CUSTOM DAMPED ORBIT + FLY-TO CAMERA ====================
+      const defaultCam = {
+        target: new THREE.Vector3(-0.35, 0.45, 0.35),
+        theta: 0.56,
+        phi: 0.92,
+        radius: 17.8
+      };
+
+      const camState = {
+        target: defaultCam.target.clone(),
+        goalTarget: defaultCam.target.clone(),
+        theta: defaultCam.theta,
+        goalTheta: defaultCam.theta,
+        phi: defaultCam.phi,
+        goalPhi: defaultCam.phi,
+        radius: defaultCam.radius,
+        goalRadius: defaultCam.radius
+      };
+
+      // Responsive initial zoom for narrower screens
+      if (window.innerWidth < 768) {
+        defaultCam.radius = 23.5;
+        camState.radius = 23.5;
+        camState.goalRadius = 23.5;
+      }
+
+      function resetCamera() {
+        camState.goalTarget.copy(defaultCam.target);
+        camState.goalTheta = defaultCam.theta;
+        camState.goalPhi = defaultCam.phi;
+        camState.goalRadius = defaultCam.radius;
+      }
+
+      function flyToIsland(islandId) {
+        const entry = islandMap.get(islandId);
+        if (!entry) return;
+        const isMobile = window.innerWidth < 768;
+        // Slight offset so island sits gracefully beside drawer
+        const offsetX = isMobile ? 0 : 0.7;
+        camState.goalTarget.set(entry.worldPos.x + offsetX, entry.worldPos.y + 0.55, entry.worldPos.z);
+        camState.goalRadius = isMobile ? 12.2 : 10.2;
+        camState.goalPhi = 0.86;
+      }
+
+      // Pointer & Touch Orbit / Pan / Zoom + Raycasting
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let isDragging = false;
+      let dragMode = 'orbit';
+      let pointerDownPos = { x: 0, y: 0 };
+      let prevPointer = { x: 0, y: 0 };
+      let movedDistance = 0;
+      let activeTouches = new Map();
+      let pinchStartDist = 0;
+      let pinchStartRadius = 17;
+
+      let hoveredId = null;
+      let selectedId = null;
+      let activePillar = 'all';
+      let showAllLines = false;
+      let tourActive = false;
+      let tourTimer = null;
+
+      function updatePointerNDC(clientX, clientY) {
+        pointer.x = (clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+      }
+
+      function setHovered(id) {
+        if (hoveredId === id) return;
+        hoveredId = id;
+        refreshVisualState();
+      }
+
+      function hitTestIsland(clientX, clientY) {
+        updatePointerNDC(clientX, clientY);
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(islandMeshes, true);
+        for (let i = 0; i < hits.length; i++) {
+          let obj = hits[i].object;
+          while (obj) {
+            if (obj.userData && obj.userData.islandId) {
+              return obj.userData.islandId;
+            }
+            obj = obj.parent;
+          }
+        }
+        return null;
+      }
+
+      container.addEventListener('pointerdown', (e) => {
+        activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeTouches.size === 2) {
+          const pts = Array.from(activeTouches.values());
+          pinchStartDist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          pinchStartRadius = camState.goalRadius;
+          isDragging = false;
+          return;
+        }
+        isDragging = true;
+        dragMode = (e.button === 2 || e.shiftKey) ? 'pan' : 'orbit';
+        pointerDownPos = { x: e.clientX, y: e.clientY };
+        prevPointer = { x: e.clientX, y: e.clientY };
+        movedDistance = 0;
+        container.classList.add('dragging');
+        if (tourActive) stopTour();
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (activeTouches.has(e.pointerId)) {
+          activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        }
+        if (activeTouches.size === 2) {
+          const pts = Array.from(activeTouches.values());
+          const dist = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+          if (pinchStartDist > 0) {
+            camState.goalRadius = THREE.MathUtils.clamp(pinchStartRadius * (pinchStartDist / dist), 7.5, 32);
+          }
+          return;
+        }
+
+        if (isDragging) {
+          const dx = e.clientX - prevPointer.x;
+          const dy = e.clientY - prevPointer.y;
+          movedDistance += Math.hypot(dx, dy);
+          prevPointer = { x: e.clientX, y: e.clientY };
+
+          if (dragMode === 'orbit') {
+            camState.goalTheta -= dx * 0.0062;
+            camState.goalPhi = THREE.MathUtils.clamp(camState.goalPhi - dy * 0.0055, 0.36, 1.32);
+          } else {
+            // Pan in camera horizontal plane
+            const panSpeed = camState.radius * 0.0014;
+            const forward = new THREE.Vector3(-Math.sin(camState.theta), 0, -Math.cos(camState.theta));
+            const right = new THREE.Vector3(Math.cos(camState.theta), 0, -Math.sin(camState.theta));
+            camState.goalTarget.addScaledVector(right, -dx * panSpeed);
+            camState.goalTarget.addScaledVector(forward, dy * panSpeed);
+            camState.goalTarget.x = THREE.MathUtils.clamp(camState.goalTarget.x, -9, 9);
+            camState.goalTarget.z = THREE.MathUtils.clamp(camState.goalTarget.z, -9, 9);
+          }
+        } else if (e.target === renderer.domElement) {
+          const hit = hitTestIsland(e.clientX, e.clientY);
+          setHovered(hit);
+          container.classList.toggle('pointer', !!hit);
+        }
+      });
+
+      window.addEventListener('pointerup', (e) => {
+        activeTouches.delete(e.pointerId);
+        if (!isDragging) return;
+        isDragging = false;
+        container.classList.remove('dragging');
+        if (movedDistance < 7 && e.target === renderer.domElement) {
+          const hit = hitTestIsland(e.clientX, e.clientY);
+          if (hit) {
+            selectIsland(hit);
+          } else if (selectedId) {
+            closeDrawer();
+          }
+        }
+      });
+
+      container.addEventListener('contextmenu', (e) => e.preventDefault());
+
+      container.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const factor = e.deltaY > 0 ? 1.08 : 0.92;
+        camState.goalRadius = THREE.MathUtils.clamp(camState.goalRadius * factor, 7.5, 32);
+      }, { passive: false });
+
+      // ==================== UI STATE & DRAWER ====================
+      const drawer = document.getElementById('drawer');
+      const drawerPillar = document.getElementById('drawer-pillar');
+      const drawerEmoji = document.getElementById('drawer-emoji');
+      const drawerTitle = document.getElementById('drawer-title');
+      const drawerSubtitle = document.getElementById('drawer-subtitle');
+      const drawerQuote = document.getElementById('drawer-quote');
+      const drawerCount = document.getElementById('drawer-count');
+      const drawerPolicies = document.getElementById('drawer-policies');
+      const drawerCollabCount = document.getElementById('drawer-collab-count');
+      const drawerCollabs = document.getElementById('drawer-collabs');
+      const drawerIndex = document.getElementById('drawer-index');
+
+      function getConnectedIds(islandId) {
+        const set = new Set();
+        COLLABS.forEach((c) => {
+          if (c.from === islandId) set.add(c.to);
+          if (c.to === islandId) set.add(c.from);
+        });
+        return set;
+      }
+
+      function refreshVisualState() {
+        const connected = selectedId ? getConnectedIds(selectedId) : new Set();
+
+        islandMap.forEach((entry, id) => {
+          const matchesPillar = activePillar === 'all' || entry.data.pillar === activePillar;
+          const isSelected = id === selectedId;
+          const isConn = connected.has(id);
+          const isHovered = id === hoveredId;
+
+          // Target height lift
+          let lift = 0;
+          if (isSelected) lift = 0.42;
+          else if (isHovered) lift = 0.24;
+          else if (isConn) lift = 0.14;
+          else if (!matchesPillar) lift = -0.18;
+          entry.targetY = entry.data.elevation + lift;
+
+          // Label classes
+          entry.labelEl.classList.toggle('active', isSelected);
+          entry.labelEl.classList.toggle('connected', !isSelected && isConn);
+          const dim = (!matchesPillar) || (selectedId && !isSelected && !isConn);
+          entry.labelEl.classList.toggle('dimmed', !!dim);
+
+          // Hex ring glow
+          entry.ringMat.opacity = isSelected ? 0.92 : (isHovered ? 0.65 : (isConn ? 0.42 : 0));
+
+          // Subtle desaturation/dim for filtered-out islands
+          const baseCol = new THREE.Color(entry.data.clayColor);
+          if (!matchesPillar) {
+            baseCol.lerp(new THREE.Color(0x9C948C), 0.58);
+          }
+          entry.topMat.color.copy(baseCol);
+        });
+
+        // Collaboration arcs visibility
+        collabObjects.forEach((co) => {
+          const touchesSelected = selectedId && (co.data.from === selectedId || co.data.to === selectedId);
+          const touchesHover = !selectedId && hoveredId && (co.data.from === hoveredId || co.data.to === hoveredId);
+          const pillarMatch = activePillar === 'all' ||
+            islandMap.get(co.data.from).data.pillar === activePillar ||
+            islandMap.get(co.data.to).data.pillar === activePillar;
+
+          if (touchesSelected) {
+            co.targetOpacity = 0.95;
+          } else if (touchesHover) {
+            co.targetOpacity = 0.78;
+          } else if (showAllLines && pillarMatch) {
+            co.targetOpacity = selectedId ? 0.16 : 0.62;
+          } else {
+            co.targetOpacity = 0;
+          }
+        });
+      }
+
+      function selectIsland(islandId) {
+        const entry = islandMap.get(islandId);
+        if (!entry) return;
+        selectedId = islandId;
+        const d = entry.data;
+        const p = PILLARS[d.pillar];
+
+        drawerPillar.textContent = `${p.code}・${p.name}｜島嶼 #${d.num}`;
+        drawerPillar.style.background = p.color;
+        drawerEmoji.textContent = d.emoji;
+        drawerTitle.textContent = d.title;
+        drawerSubtitle.textContent = d.subtitle;
+        drawerQuote.textContent = d.quote;
+        drawerCount.textContent = `${d.policies.length} 項`;
+        drawerIndex.textContent = `${d.num} / ${String(ISLANDS.length).padStart(2, '0')}`;
+
+        drawerPolicies.innerHTML = d.policies.map((pol, idx) => `
+          <div class="policy-card">
+            <div class="policy-card-head">
+              <span class="policy-idx">${d.num}-${idx + 1}</span>
+              <span>${pol.title}</span>
+            </div>
+            <p class="policy-desc">${pol.desc}</p>
+          </div>
+        `).join('');
+
+        const related = COLLABS.filter((c) => c.from === islandId || c.to === islandId);
+        drawerCollabCount.textContent = `${related.length} 條串聯`;
+        drawerCollabs.innerHTML = related.map((c) => {
+          const otherId = c.from === islandId ? c.to : c.from;
+          const other = islandMap.get(otherId).data;
+          return `
+            <button class="collab-item" type="button" data-jump="${otherId}">
+              <div class="collab-top">
+                <span>🔗 ${c.label}</span>
+                <span>${other.emoji} ${other.title} ↗</span>
+              </div>
+              <div class="collab-desc">${c.desc}</div>
+            </button>
+          `;
+        }).join('');
+
+        drawerCollabs.querySelectorAll('[data-jump]').forEach((btn) => {
+          btn.addEventListener('click', () => selectIsland(btn.dataset.jump));
+        });
+
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.getElementById('drawer-body').scrollTop = 0;
+
+        flyToIsland(islandId);
+        moveMascotTo(islandId, true);
+        refreshVisualState();
+      }
+
+      function closeDrawer() {
+        selectedId = null;
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        refreshVisualState();
+      }
+
+      document.getElementById('drawer-close').addEventListener('click', closeDrawer);
+
+      document.getElementById('btn-prev-island').addEventListener('click', () => {
+        const cur = selectedId ? islandMap.get(selectedId).index : 0;
+        const nextIdx = (cur - 1 + ISLANDS.length) % ISLANDS.length;
+        selectIsland(ISLANDS[nextIdx].id);
+      });
+
+      document.getElementById('btn-next-island').addEventListener('click', () => {
+        const cur = selectedId ? islandMap.get(selectedId).index : -1;
+        const nextIdx = (cur + 1) % ISLANDS.length;
+        selectIsland(ISLANDS[nextIdx].id);
+      });
+
+      // Pillar Filter Buttons
+      document.querySelectorAll('#pillar-bar .pillar-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('#pillar-bar .pillar-chip').forEach((c) => c.classList.remove('active'));
+          chip.classList.add('active');
+          activePillar = chip.dataset.pillar;
+          if (selectedId && activePillar !== 'all' && islandMap.get(selectedId).data.pillar !== activePillar) {
+            closeDrawer();
+          }
+          refreshVisualState();
+        });
+      });
+
+      // Show All Collaboration Lines Toggle
+      const btnLines = document.getElementById('btn-lines');
+      btnLines.addEventListener('click', () => {
+        showAllLines = !showAllLines;
+        btnLines.classList.toggle('accent-active', showAllLines);
+        refreshVisualState();
+      });
+
+      // Auto Guided Tour Mode
+      const btnTour = document.getElementById('btn-tour');
+      let tourIndex = 0;
+      function stopTour() {
+        tourActive = false;
+        clearInterval(tourTimer);
+        btnTour.classList.remove('accent-active');
+        btnTour.textContent = '🧭 巡禮導覽';
+      }
+      function startTour() {
+        tourActive = true;
+        btnTour.classList.add('accent-active');
+        btnTour.textContent = '⏸ 停止導覽';
+        showAllLines = true;
+        btnLines.classList.add('accent-active');
+        tourIndex = selectedId ? (islandMap.get(selectedId).index + 1) % ISLANDS.length : 0;
+        selectIsland(ISLANDS[tourIndex].id);
+        tourTimer = setInterval(() => {
+          tourIndex = (tourIndex + 1) % ISLANDS.length;
+          selectIsland(ISLANDS[tourIndex].id);
+        }, 5200);
+      }
+      btnTour.addEventListener('click', () => {
+        if (tourActive) stopTour();
+        else startTour();
+      });
+
+      // Time-of-Day Smooth Transition (Day / Dusk / Night)
+      let targetTimeKey = 'day';
+      const curTime = {
+        bg: new THREE.Color(TIME_PRESETS.day.bg),
+        water: new THREE.Color(TIME_PRESETS.day.water),
+        waterEmissive: new THREE.Color(TIME_PRESETS.day.waterEmissive),
+        hemiSky: new THREE.Color(TIME_PRESETS.day.hemiSky),
+        hemiGround: new THREE.Color(TIME_PRESETS.day.hemiGround),
+        sunColor: new THREE.Color(TIME_PRESETS.day.sunColor),
+        rimColor: new THREE.Color(TIME_PRESETS.day.rimColor),
+        cloudColor: new THREE.Color(TIME_PRESETS.day.cloudColor),
+        sunPos: new THREE.Vector3(...TIME_PRESETS.day.sunPos),
+        hemiInt: TIME_PRESETS.day.hemiInt,
+        sunInt: TIME_PRESETS.day.sunInt,
+        rimInt: TIME_PRESETS.day.rimInt,
+        lampInt: TIME_PRESETS.day.lampInt,
+        exposure: TIME_PRESETS.day.exposure
+      };
+
+      function setTimeMode(key) {
+        targetTimeKey = key;
+        document.body.classList.remove('mode-day', 'mode-dusk', 'mode-night');
+        document.body.classList.add('mode-' + key);
+        document.querySelectorAll('[data-time]').forEach((b) => {
+          b.classList.toggle('active', b.dataset.time === key);
+        });
+      }
+
+      document.querySelectorAll('[data-time]').forEach((btn) => {
+        btn.addEventListener('click', () => setTimeMode(btn.dataset.time));
+      });
+
+      // Reset Camera & Info Modal
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        stopTour();
+        closeDrawer();
+        resetCamera();
+      });
+
+      const infoModal = document.getElementById('info-modal');
+      document.getElementById('btn-info').addEventListener('click', () => infoModal.classList.add('open'));
+      document.getElementById('info-close').addEventListener('click', () => infoModal.classList.remove('open'));
+      infoModal.addEventListener('click', (e) => { if (e.target === infoModal) infoModal.classList.remove('open'); });
+
+      // ==================== 3-SECOND BESPOKE COCKTAIL MATCHER ====================
+      const matcherModal = document.getElementById('matcher-modal');
+      const matcherState = { strength: 'light', flavor: 'tea', snack: 'fried', targetIsland: 'vessels' };
+
+      function computeRecipe() {
+        const { strength, flavor, snack } = matcherState;
+        const vesselMap = {
+          tea: '復古中式瓷壺＋小茶杯',
+          fruit: '寬口冰鎮 Coupe 高腳杯',
+          floral: '典雅波紋鬱金香玻璃杯',
+          woody: '厚底手切老冰威士忌杯'
+        };
+        const baseMap = {
+          light: '台灣高山烏龍浸漬琴酒（輕酒感）',
+          medium: '花果調蘭姆酒與清香白葡萄利口酒',
+          strong: '陳年波本威士忌與烘烤苦艾酒',
+          zero: '冷萃金萱茶底與手工柑橘草本糖漿（0% 酒精）'
+        };
+        const namePrefix = {
+          tea: '鹽埕茶韻・',
+          fruit: '港都果香・',
+          floral: '愛河晚風・',
+          woody: '五福深夜・'
+        }[flavor];
+        const nameSuffix = {
+          light: '微醺青瓷壺',
+          medium: '層次特調',
+          strong: '慢酌重奏',
+          zero: '零酒精微氣泡'
+        }[strength];
+        const snackPair = {
+          fried: '微酸果韻與茶單寧完美切開鹽酥雞油香，一口炸物一口特調超涮嘴！',
+          luwei: '清爽草本與回甘尾韻托出鹽埕滷味的香料層次，越喝越順口。',
+          sweet: '輕盈酸香平衡宵夜甜度，讓深夜味蕾收尾清爽無負擔。',
+          none: '細緻前中後調適合放慢步調，伴著暖黃燈光慢慢聊到凌晨。'
+        }[snack];
+
+        matcherState.targetIsland = strength === 'zero' ? 'mocktail' : (flavor === 'tea' ? 'vessels' : (snack === 'fried' || snack === 'luwei' ? 'byof' : 'bespoke'));
+
+        document.getElementById('recipe-name').textContent = `🍸 ${namePrefix}${nameSuffix}`;
+        document.getElementById('recipe-meta').innerHTML =
+          `<strong>推薦酒底：</strong>${baseMap[strength]}<br />` +
+          `<strong>驚喜器皿：</strong>${vesselMap[flavor]}<br />` +
+          `<strong>餐酒亮點：</strong>${snackPair}`;
+      }
+
+      document.querySelectorAll('#matcher-modal .choice-grid').forEach((grid) => {
+        const group = grid.dataset.group;
+        grid.querySelectorAll('.choice-chip').forEach((chip) => {
+          chip.addEventListener('click', () => {
+            grid.querySelectorAll('.choice-chip').forEach((c) => c.classList.remove('selected'));
+            chip.classList.add('selected');
+            matcherState[group] = chip.dataset.val;
+            computeRecipe();
+          });
+        });
+      });
+
+      document.getElementById('btn-matcher').addEventListener('click', () => {
+        computeRecipe();
+        matcherModal.classList.add('open');
+      });
+      document.getElementById('matcher-close').addEventListener('click', () => matcherModal.classList.remove('open'));
+      matcherModal.addEventListener('click', (e) => { if (e.target === matcherModal) matcherModal.classList.remove('open'); });
+      document.getElementById('btn-fly-recipe').addEventListener('click', () => {
+        matcherModal.classList.remove('open');
+        selectIsland(matcherState.targetIsland);
+      });
+
+      // Keyboard Shortcuts
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeDrawer();
+          matcherModal.classList.remove('open');
+          infoModal.classList.remove('open');
+        } else if (e.key === 'ArrowRight') {
+          document.getElementById('btn-next-island').click();
+        } else if (e.key === 'ArrowLeft') {
+          document.getElementById('btn-prev-island').click();
+        } else if (e.key.toLowerCase() === 'l') {
+          btnLines.click();
+        } else if (e.key.toLowerCase() === 'r') {
+          document.getElementById('btn-reset').click();
+        }
+      });
+
+      // Resize Handler
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      // ==================== ANIMATION LOOP ====================
+      const clock = new THREE.Clock();
+      const projVec = new THREE.Vector3();
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+        const t = clock.elapsedTime;
+
+        // 1. Smoothly lerp time-of-day mood
+        const preset = TIME_PRESETS[targetTimeKey];
+        const lerpK = 1 - Math.exp(-3.2 * dt);
+        curTime.bg.lerp(new THREE.Color(preset.bg), lerpK);
+        curTime.water.lerp(new THREE.Color(preset.water), lerpK);
+        curTime.waterEmissive.lerp(new THREE.Color(preset.waterEmissive), lerpK);
+        curTime.hemiSky.lerp(new THREE.Color(preset.hemiSky), lerpK);
+        curTime.hemiGround.lerp(new THREE.Color(preset.hemiGround), lerpK);
+        curTime.sunColor.lerp(new THREE.Color(preset.sunColor), lerpK);
+        curTime.rimColor.lerp(new THREE.Color(preset.rimColor), lerpK);
+        curTime.cloudColor.lerp(new THREE.Color(preset.cloudColor), lerpK);
+        curTime.sunPos.lerp(new THREE.Vector3(...preset.sunPos), lerpK);
+        curTime.hemiInt += (preset.hemiInt - curTime.hemiInt) * lerpK;
+        curTime.sunInt += (preset.sunInt - curTime.sunInt) * lerpK;
+        curTime.rimInt += (preset.rimInt - curTime.rimInt) * lerpK;
+        curTime.lampInt += (preset.lampInt - curTime.lampInt) * lerpK;
+        curTime.exposure += (preset.exposure - curTime.exposure) * lerpK;
+
+        scene.background.copy(curTime.bg);
+        scene.fog.color.copy(curTime.bg);
+        waterMat.color.copy(curTime.water);
+        waterMat.emissive.copy(curTime.waterEmissive);
+        hemiLight.color.copy(curTime.hemiSky);
+        hemiLight.groundColor.copy(curTime.hemiGround);
+        hemiLight.intensity = curTime.hemiInt;
+        sunLight.color.copy(curTime.sunColor);
+        sunLight.intensity = curTime.sunInt;
+        sunLight.position.copy(curTime.sunPos);
+        rimLight.color.copy(curTime.rimColor);
+        rimLight.intensity = curTime.rimInt;
+        cloudMat.color.copy(curTime.cloudColor);
+        renderer.toneMappingExposure = curTime.exposure;
+
+        lampLights.forEach((l) => { l.intensity = curTime.lampInt; });
+        const glowE = 0.25 + curTime.lampInt * 0.58;
+        lampGlowMats.forEach((m) => { m.emissiveIntensity = glowE; });
+
+        // 2. Smooth damped orbit camera
+        const camK = 1 - Math.exp(-6.5 * dt);
+        camState.target.lerp(camState.goalTarget, camK);
+        camState.theta += (camState.goalTheta - camState.theta) * camK;
+        camState.phi += (camState.goalPhi - camState.phi) * camK;
+        camState.radius += (camState.goalRadius - camState.radius) * camK;
+
+        // Gentle idle breathing drift when untouched
+        if (!isDragging && !selectedId && !tourActive) {
+          camState.goalTheta += dt * 0.025;
+        }
+
+        const sinPhi = Math.sin(camState.phi);
+        camera.position.set(
+          camState.target.x + camState.radius * sinPhi * Math.sin(camState.theta),
+          camState.target.y + camState.radius * Math.cos(camState.phi),
+          camState.target.z + camState.radius * sinPhi * Math.cos(camState.theta)
+        );
+        camera.lookAt(camState.target);
+
+        // 3. Gentle water ripple
+        const wPos = waterGeo.attributes.position;
+        for (let i = 0; i < wPos.count; i++) {
+          const wx = wPos.getX(i);
+          const wz = wPos.getZ(i);
+          const wave = Math.sin(wx * 0.35 + t * 1.1) * 0.07 + Math.cos(wz * 0.32 + t * 0.9) * 0.06;
+          wPos.setY(i, waterBaseY[i] + wave);
+        }
+        wPos.needsUpdate = true;
+
+        // 4. Floating clouds & tiny boats
+        clouds.forEach((c) => {
+          c.position.x = c.userData.baseX + Math.sin(t * c.userData.speed + c.userData.phase) * 1.2;
+          c.position.y = c.userData.baseY + Math.sin(t * 0.7 + c.userData.phase) * 0.14;
+        });
+        boats.forEach((b) => {
+          b.position.y = -0.54 + Math.sin(t * 1.6 + b.userData.phase) * 0.04;
+          b.rotation.z = Math.sin(t * 1.3 + b.userData.phase) * 0.06;
+        });
+
+        // 5. Island subtle bob + hover/selection lift + project HTML labels
+        const halfW = window.innerWidth / 2;
+        const halfH = window.innerHeight / 2;
+
+        islandMap.forEach((entry) => {
+          const bob = Math.sin(t * 1.35 + entry.phase) * 0.035;
+          entry.currentY += (entry.targetY - entry.currentY) * (1 - Math.exp(-8 * dt));
+          entry.root.position.y = entry.currentY + bob;
+
+          projVec.set(entry.worldPos.x, entry.root.position.y + 1.85, entry.worldPos.z);
+          projVec.project(camera);
+          if (projVec.z < 1) {
+            const sx = (projVec.x * halfW) + halfW;
+            const sy = (-projVec.y * halfH) + halfH;
+            entry.labelEl.style.left = `${sx.toFixed(1)}px`;
+            entry.labelEl.style.top = `${sy.toFixed(1)}px`;
+            entry.labelEl.style.display = 'inline-flex';
+            entry.labelEl.style.zIndex = String(Math.round((1 - projVec.z) * 100));
+          } else {
+            entry.labelEl.style.display = 'none';
+          }
+        });
+
+        // 6. Animated miniature props
+        animatedProps.forEach((p) => {
+          if (p.type === 'spinY') p.obj.rotation.y += dt * p.speed;
+          else if (p.type === 'floatY') p.obj.position.y = Math.sin(t * p.speed) * p.amp;
+          else if (p.type === 'bob') p.obj.position.y = 0.04 + Math.abs(Math.sin(t * p.speed)) * p.amp;
+          else if (p.type === 'slideX') p.obj.position.x = -0.08 + Math.sin(t * p.speed) * p.amp;
+        });
+
+        // 7. Mascot hop & cocktail-shaker wave animation
+        if (mascotState.hopT < 1) {
+          mascotState.hopT = Math.min(1, mascotState.hopT + dt * 1.9);
+          const u = mascotState.hopT;
+          const ease = 1 - Math.pow(1 - u, 3);
+          mascot.position.lerpVectors(mascotState.startPos, mascotState.targetPos, ease);
+          mascot.position.y += Math.sin(u * Math.PI) * 1.35;
+        } else {
+          const host = islandMap.get(mascotState.islandId);
+          if (host) {
+            mascot.position.y = host.root.position.y + 0.72 + Math.abs(Math.sin(t * 3.2)) * 0.05;
+          }
+        }
+        // Face camera gently & shake cocktail!
+        mascot.lookAt(camera.position.x, mascot.position.y, camera.position.z);
+        armPivot.rotation.z = Math.sin(t * 7.5) * 0.24;
+
+        // Project mascot speech bubble
+        projVec.set(mascot.position.x, mascot.position.y + 0.92, mascot.position.z);
+        projVec.project(camera);
+        mascotBubble.style.left = `${(projVec.x * halfW + halfW).toFixed(1)}px`;
+        mascotBubble.style.top = `${(-projVec.y * halfH + halfH).toFixed(1)}px`;
+
+        // 8. Collaboration arcs fade & traveling glow pulse
+        collabObjects.forEach((co) => {
+          const curOp = co.tubeMat.opacity;
+          const nextOp = curOp + (co.targetOpacity - curOp) * (1 - Math.exp(-7 * dt));
+          co.tubeMat.opacity = nextOp;
+          const vis = nextOp > 0.02;
+          co.tubeMesh.visible = vis;
+          co.bead.visible = vis && nextOp > 0.25;
+          if (co.bead.visible) {
+            const u = (t * 0.34 + co.phase) % 1;
+            co.curve.getPoint(u, co.bead.position);
+            co.beadMat.opacity = nextOp;
+          }
+        });
+
+        renderer.render(scene, camera);
+      }
+
+      // Kick off
+      refreshVisualState();
+      animate();
+
+      // Dismiss loader & intro mascot greeting
+      setTimeout(() => {
+        document.getElementById('loader').classList.add('hidden');
+        setTimeout(() => {
+          mascotBubble.classList.add('show');
+          mascotState.bubbleTimer = setTimeout(() => mascotBubble.classList.remove('show'), 4500);
+        }, 550);
+        setTimeout(() => {
+          document.getElementById('hint-toast').classList.add('fade');
+        }, 6200);
+      }, 420);
+    }
+
+    bootWhenReady();
+  })();
+  </script>
+</body>
+</html>
