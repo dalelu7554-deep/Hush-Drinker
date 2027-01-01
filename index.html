@@ -1930,6 +1930,64 @@
       pointer-events: auto;
     }
 
+    /* Owner Admin Dashboard Modal */
+    .modal-admin {
+      width: 680px;
+    }
+
+    .admin-toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin: 10px 0;
+    }
+
+    .admin-table-wrap {
+      max-height: 330px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .admin-row-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(118, 100, 88, 0.14);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-row-card.checked-in {
+      background: #F1FAF2;
+      border-color: rgba(109, 159, 113, 0.55);
+    }
+
+    .admin-badge-ok {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(109, 159, 113, 0.18);
+      color: #2E6B36;
+    }
+
+    .admin-badge-wait {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(217, 107, 56, 0.14);
+      color: var(--terracotta);
+    }
+
     @media (max-width: 520px) {
       .social-links-grid, .landmark-grid {
         grid-template-columns: 1fr;
@@ -2146,6 +2204,7 @@
         <span data-i18n="musicBtnLabel">沙發音樂</span>
       </button>
       <button class="icon-btn" id="btn-info" data-i18n-title="btnInfoTitle" title="酒館資訊與地圖">📍</button>
+      <button class="icon-btn" id="btn-admin" data-i18n-title="btnAdminTitle" title="店主管理後台（報名名單＆匯出 CSV）">🔑</button>
       <button class="icon-btn" id="btn-reset" data-i18n-title="btnResetTitle" title="重設視角 (R)">↺</button>
     </div>
   </footer>
@@ -2626,6 +2685,94 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       </div>
 
       <div id="events-list-container" style="max-height:360px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Owner Admin Dashboard Modal (Passcode Protected) -->
+  <div class="modal-backdrop" id="admin-modal">
+    <div class="modal-card modal-admin">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h2 data-i18n="adminTitle">🔑 店主管理後台</h2>
+        <button class="drawer-close" id="admin-close">✕</button>
+      </div>
+      <p class="modal-sub" data-i18n="adminSub">查看酒精路跑報名名單、現場報到核銷、瀏覽登島者名冊並一鍵匯出 Excel CSV。</p>
+
+      <!-- Passcode Lock View -->
+      <form id="admin-lock-view">
+        <div class="field-group">
+          <label class="field-label" for="admin-pass-input" data-i18n="adminPassLabel">請輸入店主後台密碼</label>
+          <input class="field-input" id="admin-pass-input" type="password" autocomplete="off" placeholder="預設密碼：hush11" />
+        </div>
+        <div style="font-size:11.5px;color:var(--ink-muted);margin-bottom:12px;" data-i18n="adminPassHint">
+          💡 預設店主密碼為 <code>hush11</code>（解鎖後可於後台自行修改密碼）。
+        </div>
+        <div style="display:flex;justify-content:flex-end;">
+          <button type="submit" class="btn-primary" data-i18n="adminUnlockBtn">🔓 解鎖管理後台</button>
+        </div>
+      </form>
+
+      <!-- Unlocked Admin Dashboard View -->
+      <div id="admin-panel-view" style="display:none;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-radius:13px;background:rgba(46,35,29,0.05);margin-bottom:12px;font-size:12px;">
+          <span id="admin-source-status" style="font-weight:700;">💾 本地瀏覽器資料</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" id="btn-admin-refresh" style="padding:4px 10px;font-size:11.5px;" data-i18n="adminRefreshBtn">🔄 同步雲端名單</button>
+            <button type="button" class="btn-ghost" id="btn-admin-cloud" style="padding:4px 10px;font-size:11.5px;" data-i18n="btnCloudSettings">☁️ 雲端串接設定</button>
+            <button type="button" class="btn-ghost" id="btn-admin-lock" style="padding:4px 10px;font-size:11.5px;color:#B93E2A;" data-i18n="adminLockBtn">🔒 鎖定</button>
+          </div>
+        </div>
+
+        <div class="stats-kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-num" id="adm-kpi-regs">0</div>
+            <div class="kpi-lbl" data-i18n="admKpiRegs">路跑報名筆數</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num" id="adm-kpi-checked">0</div>
+            <div class="kpi-lbl" data-i18n="admKpiChecked">現場已報到</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-num" id="adm-kpi-islanders">0</div>
+            <div class="kpi-lbl" data-i18n="admKpiIslanders">登島護照名單</div>
+          </div>
+        </div>
+
+        <div class="ev-tabs" id="admin-tabs" style="margin-top:4px;">
+          <button type="button" class="choice-chip selected" data-adm-tab="regs" data-i18n="admTabRegs">🏃 路跑報名名單</button>
+          <button type="button" class="choice-chip" data-adm-tab="islanders" data-i18n="admTabIslanders">🪪 登島者名冊</button>
+          <button type="button" class="choice-chip" data-adm-tab="settings" data-i18n="admTabSettings">⚙️ 修改密碼</button>
+        </div>
+
+        <!-- Tab 1: Registrations -->
+        <div id="adm-tab-regs">
+          <div class="admin-toolbar">
+            <select class="field-select" id="adm-filter-event" style="width:auto;min-width:170px;padding:7px 10px;font-size:12px;">
+              <option value="all" data-i18n="admAllEvents">全部場次</option>
+            </select>
+            <input class="field-input" id="adm-search" type="search" style="flex:1;min-width:160px;padding:7px 11px;font-size:12px;" placeholder="搜尋號碼布 / 暱稱 / Email / 手機…" />
+            <button type="button" class="btn-primary" id="btn-export-regs-csv" style="padding:7px 12px;font-size:12px;" data-i18n="admExportRegs">📥 匯出報名 CSV</button>
+          </div>
+          <div class="admin-table-wrap" id="adm-regs-list"></div>
+        </div>
+
+        <!-- Tab 2: Islanders -->
+        <div id="adm-tab-islanders" style="display:none;">
+          <div class="admin-toolbar">
+            <input class="field-input" id="adm-search-isl" type="search" style="flex:1;min-width:180px;padding:7px 11px;font-size:12px;" placeholder="搜尋護照 ID / 暱稱 / Email…" />
+            <button type="button" class="btn-primary" id="btn-export-isl-csv" style="padding:7px 12px;font-size:12px;" data-i18n="admExportIsl">📥 匯出登島者 CSV</button>
+          </div>
+          <div class="admin-table-wrap" id="adm-isl-list"></div>
+        </div>
+
+        <!-- Tab 3: Change Passcode -->
+        <form id="adm-tab-settings" style="display:none;padding:10px 0;">
+          <div class="field-group">
+            <label class="field-label" for="adm-new-pass" data-i18n="admNewPassLabel">設定新的店主後台密碼（至少 4 碼）</label>
+            <input class="field-input" id="adm-new-pass" type="password" minlength="4" maxlength="32" required placeholder="輸入新密碼" />
+          </div>
+          <button type="submit" class="btn-primary" data-i18n="admSavePassBtn">💾 更新後台密碼</button>
+        </form>
+      </div>
     </div>
   </div>
 
@@ -5163,6 +5310,158 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       I18N[lang].weeklyEvents = pack.weeklyEvents;
     });
 
+    // ==================== OWNER ADMIN DASHBOARD 4-LANG I18N ====================
+    const EXTRA_I18N_V8 = {
+      'zh-TW': {
+        btnAdminTitle: '店主管理後台（報名名單＆匯出 CSV）',
+        adminTitle: '🔑 店主管理後台',
+        adminSub: '查看酒精路跑報名名單、現場報到核銷、瀏覽登島者名冊並一鍵匯出 Excel CSV。',
+        adminPassLabel: '請輸入店主後台密碼',
+        adminPassHint: '💡 預設店主密碼為 hush11（解鎖後可於後台自行修改密碼）。',
+        adminUnlockBtn: '🔓 解鎖管理後台',
+        adminRefreshBtn: '🔄 同步雲端名單',
+        adminLockBtn: '🔒 鎖定',
+        admKpiRegs: '路跑報名筆數',
+        admKpiChecked: '現場已報到',
+        admKpiIslanders: '登島護照名單',
+        admTabRegs: '🏃 路跑報名名單',
+        admTabIslanders: '🪪 登島者名冊',
+        admTabSettings: '⚙️ 修改密碼',
+        admAllEvents: '全部場次',
+        admExportRegs: '📥 匯出報名 CSV',
+        admExportIsl: '📥 匯出登島者 CSV',
+        admNewPassLabel: '設定新的店主後台密碼（至少 4 碼）',
+        admSavePassBtn: '💾 更新後台密碼',
+        admCheckIn: '✅ 報到核銷',
+        admCheckedIn: '✅ 已報到',
+        admUndoCheckIn: '↩ 取消報到',
+        admDelete: '🗑️ 移除',
+        admEmptyRegs: '目前尚無符合條件的報名資料（客人報名後或串接 Supabase 同步後就會顯示在這裡）。',
+        admEmptyIsl: '目前尚無登島者護照紀錄。',
+        admStatusChecked: '已報到',
+        admStatusPending: '待報到',
+        admToastWrongPass: '❌ 密碼錯誤（預設密碼為 hush11）',
+        admToastUnlocked: '🔓 已解鎖店主管理後台',
+        admToastLocked: '🔒 已鎖定管理後台',
+        admToastPassSaved: '💾 店主後台密碼已更新！',
+        admToastSynced: '🔄 已完成名單同步',
+        admToastExported: '📥 已匯出 CSV（Excel 可直接開啟）',
+        admToastNoExport: '目前沒有可匯出的資料'
+      },
+      en: {
+        btnAdminTitle: 'Owner Admin Dashboard (Registrations & CSV Export)',
+        adminTitle: '🔑 Owner Admin Dashboard',
+        adminSub: 'View pub crawl registrations, check in guests at the door, browse islanders & export Excel CSV.',
+        adminPassLabel: 'Enter Owner Passcode',
+        adminPassHint: '💡 Default owner passcode is hush11 (you can change it after unlocking).',
+        adminUnlockBtn: '🔓 Unlock Dashboard',
+        adminRefreshBtn: '🔄 Sync Cloud',
+        adminLockBtn: '🔒 Lock',
+        admKpiRegs: 'Registrations',
+        admKpiChecked: 'Checked In',
+        admKpiIslanders: 'Islander Passports',
+        admTabRegs: '🏃 Pub Crawl List',
+        admTabIslanders: '🪪 Islanders Roster',
+        admTabSettings: '⚙️ Passcode',
+        admAllEvents: 'All Events',
+        admExportRegs: '📥 Export Regs CSV',
+        admExportIsl: '📥 Export Islanders CSV',
+        admNewPassLabel: 'Set New Owner Passcode (min 4 chars)',
+        admSavePassBtn: '💾 Save Passcode',
+        admCheckIn: '✅ Check In',
+        admCheckedIn: '✅ Checked In',
+        admUndoCheckIn: '↩ Undo',
+        admDelete: '🗑️ Remove',
+        admEmptyRegs: 'No matching registrations yet. Sign-ups appear here locally or via Supabase sync.',
+        admEmptyIsl: 'No islander passport records yet.',
+        admStatusChecked: 'Checked In',
+        admStatusPending: 'Confirmed',
+        admToastWrongPass: '❌ Wrong passcode (default: hush11)',
+        admToastUnlocked: '🔓 Owner Admin Dashboard unlocked',
+        admToastLocked: '🔒 Admin Dashboard locked',
+        admToastPassSaved: '💾 Owner passcode updated!',
+        admToastSynced: '🔄 Roster & registrations synced',
+        admToastExported: '📥 CSV exported (UTF-8 BOM ready for Excel)',
+        admToastNoExport: 'No rows available to export'
+      },
+      ja: {
+        btnAdminTitle: 'オーナー管理画面（申込一覧＆CSV出力）',
+        adminTitle: '🔑 オーナー管理画面',
+        adminSub: 'ほろ酔いラン申込一覧の確認、当日チェックイン、上陸者名簿の閲覧と Excel CSV 出力ができます。',
+        adminPassLabel: 'オーナーパスワードを入力',
+        adminPassHint: '💡 初期パスワードは hush11 です（ログイン後に変更可能）。',
+        adminUnlockBtn: '🔓 管理画面を開く',
+        adminRefreshBtn: '🔄 クラウド同期',
+        adminLockBtn: '🔒 ロック',
+        admKpiRegs: 'ラン申込件数',
+        admKpiChecked: '受付済み',
+        admKpiIslanders: '上陸パスポート',
+        admTabRegs: '🏃 ラン申込一覧',
+        admTabIslanders: '🪪 上陸者名簿',
+        admTabSettings: '⚙️ パスワード変更',
+        admAllEvents: 'すべての回',
+        admExportRegs: '📥 申込CSV出力',
+        admExportIsl: '📥 上陸者CSV出力',
+        admNewPassLabel: '新しいパスワード（4文字以上）',
+        admSavePassBtn: '💾 パスワード更新',
+        admCheckIn: '✅ 受付完了',
+        admCheckedIn: '✅ 受付済み',
+        admUndoCheckIn: '↩ 取消',
+        admDelete: '🗑️ 削除',
+        admEmptyRegs: '該当する申込データはまだありません。',
+        admEmptyIsl: '上陸パスポート記録はまだありません。',
+        admStatusChecked: '受付済',
+        admStatusPending: '未受付',
+        admToastWrongPass: '❌ パスワードが違います（初期値：hush11）',
+        admToastUnlocked: '🔓 オーナー管理画面を解除しました',
+        admToastLocked: '🔒 管理画面をロックしました',
+        admToastPassSaved: '💾 パスワードを更新しました！',
+        admToastSynced: '🔄 リストを同期しました',
+        admToastExported: '📥 CSVをダウンロードしました',
+        admToastNoExport: '出力できるデータがありません'
+      },
+      ko: {
+        btnAdminTitle: '사장님 관리자 대시보드 (신청 명단 & CSV 내보내기)',
+        adminTitle: '🔑 사장님 관리자 대시보드',
+        adminSub: '알코올 러닝 신청 명단 확인, 현장 체크인 처리, 입도자 명부 조회 및 Excel CSV 내보내기.',
+        adminPassLabel: '관리자 비밀번호 입력',
+        adminPassHint: '💡 기본 비밀번호는 hush11 입니다 (잠금 해제 후 변경 가능).',
+        adminUnlockBtn: '🔓 관리자 잠금 해제',
+        adminRefreshBtn: '🔄 클라우드 동기화',
+        adminLockBtn: '🔒 잠금',
+        admKpiRegs: '술런 신청 건수',
+        admKpiChecked: '현장 체크인',
+        admKpiIslanders: '입도 여권 명단',
+        admTabRegs: '🏃 신청 명단',
+        admTabIslanders: '🪪 입도자 명부',
+        admTabSettings: '⚙️ 비밀번호 변경',
+        admAllEvents: '전체 회차',
+        admExportRegs: '📥 신청 CSV 내보내기',
+        admExportIsl: '📥 입도자 CSV 내보내기',
+        admNewPassLabel: '새 관리자 비밀번호 (4자 이상)',
+        admSavePassBtn: '💾 비밀번호 저장',
+        admCheckIn: '✅ 체크인',
+        admCheckedIn: '✅ 체크인 완료',
+        admUndoCheckIn: '↩ 취소',
+        admDelete: '🗑️ 삭제',
+        admEmptyRegs: '조건에 맞는 신청 내역이 아직 없습니다.',
+        admEmptyIsl: '아직 입도 여권 기록이 없습니다.',
+        admStatusChecked: '체크인됨',
+        admStatusPending: '대기 중',
+        admToastWrongPass: '❌ 비밀번호가 올바르지 않습니다 (기본값: hush11)',
+        admToastUnlocked: '🔓 관리자 대시보드 잠금이 해제되었습니다',
+        admToastLocked: '🔒 관리자 대시보드를 잠갔습니다',
+        admToastPassSaved: '💾 관리자 비밀번호가 변경되었습니다!',
+        admToastSynced: '🔄 명단을 동기화했습니다',
+        admToastExported: '📥 CSV 파일이 다운로드되었습니다',
+        admToastNoExport: '내보낼 데이터가 없습니다'
+      }
+    };
+
+    Object.keys(EXTRA_I18N_V8).forEach((lang) => {
+      Object.assign(I18N[lang].ui, EXTRA_I18N_V8[lang]);
+    });
+
     function getFigureTypeLabel(figType) {
       const ui = getUI();
       const map = {
@@ -7480,6 +7779,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         if (typeof renderInfoLandmarks === 'function') renderInfoLandmarks();
         if (typeof renderEventsHub === 'function' && eventsModal.classList.contains('open')) renderEventsHub();
         if (typeof updateEventsSubBtn === 'function') updateEventsSubBtn();
+        if (typeof renderAdminDashboard === 'function' && adminModal.classList.contains('open')) renderAdminDashboard();
       }
 
       // ==================== 3D PUB CRAWL TRACK + AUTH + CLOUD SYNC ====================
@@ -9532,6 +9832,358 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         });
       });
 
+      // ==================== OWNER ADMIN DASHBOARD (PASSCODE + CHECK-IN + CSV EXPORT) ====================
+      const ADMIN_DEFAULT_PASSCODE = 'hush11';
+      const adminModal = document.getElementById('admin-modal');
+      const adminLockView = document.getElementById('admin-lock-view');
+      const adminPanelView = document.getElementById('admin-panel-view');
+      let adminUnlocked = false;
+      let activeAdminTab = 'regs';
+      let adminCloudRegs = [];
+      let adminCloudIslanders = [];
+      let checkedInSet = new Set();
+
+      try {
+        adminUnlocked = sessionStorage.getItem('hush_admin_unlocked') === '1';
+        checkedInSet = new Set(JSON.parse(localStorage.getItem('hush_admin_checked') || '[]'));
+      } catch (e) {}
+
+      function getAdminPasscode() {
+        try {
+          return localStorage.getItem('hush_admin_pass') || ADMIN_DEFAULT_PASSCODE;
+        } catch (e) {
+          return ADMIN_DEFAULT_PASSCODE;
+        }
+      }
+
+      function saveCheckedInSet() {
+        try { localStorage.setItem('hush_admin_checked', JSON.stringify(Array.from(checkedInSet))); } catch (e) {}
+      }
+
+      function getMergedAdminRegs() {
+        const map = new Map();
+        // Local registrations first
+        userRegs.forEach((r) => {
+          map.set(r.bibNo, {
+            bibNo: r.bibNo,
+            eventId: r.eventId,
+            islanderId: r.islanderId || '',
+            nickname: r.nickname || '',
+            avatar: r.avatar || '🥃',
+            email: r.email || '',
+            phone: r.phone || '',
+            division: r.division || 'chill',
+            note: r.note || '',
+            status: checkedInSet.has(r.bibNo) ? 'checked_in' : 'confirmed',
+            createdAt: r.createdAt || '',
+            source: 'local'
+          });
+        });
+        // Merge Supabase cloud registrations (cloud wins on shared fields)
+        adminCloudRegs.forEach((r) => {
+          if (r.status === 'cancelled') return;
+          const isChecked = r.status === 'checked_in' || checkedInSet.has(r.bib_no);
+          map.set(r.bib_no, {
+            bibNo: r.bib_no,
+            eventId: r.event_id,
+            islanderId: r.islander_id || '',
+            nickname: r.nickname || '',
+            avatar: '🍸',
+            email: r.email || '',
+            phone: r.phone || '',
+            division: r.division || 'chill',
+            note: r.note || '',
+            status: isChecked ? 'checked_in' : (r.status || 'confirmed'),
+            createdAt: r.created_at || '',
+            source: 'cloud'
+          });
+        });
+        return Array.from(map.values()).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+      }
+
+      function getMergedAdminIslanders() {
+        const map = new Map();
+        savedRoster.forEach((p) => map.set(p.id, { ...p, source: 'local' }));
+        if (currentUser) map.set(currentUser.id, { ...currentUser, source: 'local' });
+        adminCloudIslanders.forEach((r) => {
+          map.set(r.islander_id, {
+            id: r.islander_id,
+            nickname: r.nickname,
+            email: r.email || '',
+            phone: r.phone || '',
+            avatar: r.avatar || '🥃',
+            figureType: r.figure_type || 'male',
+            vibe: r.vibe || 'explorer',
+            isAdult: !!r.is_adult,
+            joinedAt: r.updated_at || '',
+            source: 'cloud'
+          });
+        });
+        return Array.from(map.values());
+      }
+
+      async function pullAdminCloudData(notify = false) {
+        if (cloudCfg.supabaseUrl && cloudCfg.supabaseAnonKey) {
+          try {
+            const headers = {
+              'apikey': cloudCfg.supabaseAnonKey,
+              'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`
+            };
+            const [r1, r2] = await Promise.all([
+              fetch(`${cloudCfg.supabaseUrl}/rest/v1/pub_crawl_registrations?select=*&order=created_at.desc&limit=500`, { headers }),
+              fetch(`${cloudCfg.supabaseUrl}/rest/v1/islanders?select=*&order=updated_at.desc&limit=500`, { headers })
+            ]);
+            if (r1.ok) adminCloudRegs = await r1.json();
+            if (r2.ok) adminCloudIslanders = await r2.json();
+          } catch (e) {}
+        }
+        renderAdminDashboard();
+        if (notify) showToast(getUI().admToastSynced);
+      }
+
+      function escapeCsvCell(v) {
+        const s = String(v == null ? '' : v);
+        return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+      }
+
+      function downloadCsv(filename, headers, rows) {
+        if (!rows.length) {
+          showToast(getUI().admToastNoExport);
+          return;
+        }
+        const csvLines = [headers.map(escapeCsvCell).join(',')];
+        rows.forEach((r) => csvLines.push(r.map(escapeCsvCell).join(',')));
+        const blob = new Blob(['\uFEFF' + csvLines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast(getUI().admToastExported);
+      }
+
+      function renderAdminDashboard() {
+        const ui = getUI();
+        adminLockView.style.display = adminUnlocked ? 'none' : 'block';
+        adminPanelView.style.display = adminUnlocked ? 'block' : 'none';
+        if (!adminUnlocked) return;
+
+        document.getElementById('admin-source-status').textContent = getCloudStatusText();
+
+        // Populate event filter options cleanly
+        const evFilterEl = document.getElementById('adm-filter-event');
+        const prevFilter = evFilterEl.value || 'all';
+        evFilterEl.innerHTML = `<option value="all">${ui.admAllEvents}</option>` + PUB_CRAWL_EVENTS.map((ev) => {
+          const tx = getCrawlEventText(ev.id);
+          return `<option value="${ev.id}">${ev.code} · ${tx.title}</option>`;
+        }).join('');
+        evFilterEl.value = prevFilter;
+
+        const allRegs = getMergedAdminRegs();
+        const allIsl = getMergedAdminIslanders();
+        const checkedCount = allRegs.filter((r) => r.status === 'checked_in').length;
+
+        document.getElementById('adm-kpi-regs').textContent = String(allRegs.length);
+        document.getElementById('adm-kpi-checked').textContent = String(checkedCount);
+        document.getElementById('adm-kpi-islanders').textContent = String(allIsl.length);
+
+        // Render Tab 1: Registrations
+        const filterEv = evFilterEl.value;
+        const q = (document.getElementById('adm-search').value || '').trim().toLowerCase();
+        const filteredRegs = allRegs.filter((r) => {
+          if (filterEv !== 'all' && r.eventId !== filterEv) return false;
+          if (!q) return true;
+          return `${r.bibNo} ${r.nickname} ${r.email} ${r.phone} ${r.note}`.toLowerCase().includes(q);
+        });
+
+        const regsListEl = document.getElementById('adm-regs-list');
+        if (!filteredRegs.length) {
+          regsListEl.innerHTML = `<div style="font-size:12.5px;color:var(--ink-muted);padding:16px;text-align:center;border-radius:14px;background:rgba(46,35,29,0.04);">${ui.admEmptyRegs}</div>`;
+        } else {
+          regsListEl.innerHTML = filteredRegs.map((r) => {
+            const evTx = getCrawlEventText(r.eventId);
+            const isChecked = r.status === 'checked_in';
+            const dtStr = r.createdAt ? r.createdAt.slice(0, 16).replace('T', ' ') : '';
+            return `
+              <div class="admin-row-card ${isChecked ? 'checked-in' : ''}">
+                <div style="min-width:0;flex:1;">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                    <strong style="font-family:'Fredoka',sans-serif;color:var(--terracotta);">#${r.bibNo}</strong>
+                    <span class="${isChecked ? 'admin-badge-ok' : 'admin-badge-wait'}">${isChecked ? ui.admStatusChecked : ui.admStatusPending}</span>
+                    <span class="route-mini" style="font-size:10.5px;">${getDivisionLabel(r.division)}</span>
+                    ${r.source === 'cloud' ? '<span class="route-mini" style="font-size:10px;background:#E8F4FA;color:#2E6A8F;">☁️ Cloud</span>' : ''}
+                  </div>
+                  <div style="font-size:13px;font-weight:800;">${r.nickname} <span style="font-weight:500;color:var(--ink-muted);font-size:12px;">(${r.email}${r.phone ? ' · ' + r.phone : ''})</span></div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">🏃 ${evTx ? evTx.title : r.eventId}${dtStr ? ' · ' + dtStr : ''}</div>
+                  ${r.note ? `<div style="font-size:11.5px;color:var(--ink);margin-top:3px;">💬 ${r.note}</div>` : ''}
+                </div>
+                <div style="display:flex;gap:6px;align-items:center;flex-shrink:0;">
+                  <button type="button" class="${isChecked ? 'btn-ghost' : 'btn-primary'}" style="padding:5px 10px;font-size:11.5px;" data-adm-checkin="${r.bibNo}">
+                    ${isChecked ? ui.admUndoCheckIn : ui.admCheckIn}
+                  </button>
+                  <button type="button" class="btn-ghost" style="padding:5px 9px;font-size:11.5px;color:#B93E2A;" data-adm-del="${r.bibNo}">
+                    ${ui.admDelete}
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+
+          regsListEl.querySelectorAll('[data-adm-checkin]').forEach((b) => {
+            b.addEventListener('click', async () => {
+              const bib = b.dataset.admCheckin;
+              const nowChecked = !checkedInSet.has(bib);
+              if (nowChecked) checkedInSet.add(bib);
+              else checkedInSet.delete(bib);
+              saveCheckedInSet();
+              const cloudMatch = adminCloudRegs.find((x) => x.bib_no === bib);
+              if (cloudMatch) cloudMatch.status = nowChecked ? 'checked_in' : 'confirmed';
+              if (cloudCfg.supabaseUrl && cloudCfg.supabaseAnonKey) {
+                fetch(`${cloudCfg.supabaseUrl}/rest/v1/pub_crawl_registrations?bib_no=eq.${encodeURIComponent(bib)}`, {
+                  method: 'PATCH',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': cloudCfg.supabaseAnonKey,
+                    'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`
+                  },
+                  body: JSON.stringify({ status: nowChecked ? 'checked_in' : 'confirmed' })
+                }).catch(() => {});
+              }
+              renderAdminDashboard();
+            });
+          });
+
+          regsListEl.querySelectorAll('[data-adm-del]').forEach((b) => {
+            b.addEventListener('click', () => {
+              const bib = b.dataset.admDel;
+              const targetLocal = userRegs.find((x) => x.bibNo === bib);
+              userRegs = userRegs.filter((x) => x.bibNo !== bib);
+              adminCloudRegs = adminCloudRegs.filter((x) => x.bib_no !== bib);
+              checkedInSet.delete(bib);
+              saveLocalStore();
+              saveCheckedInSet();
+              updateAuthHud();
+              updateIslanderStats();
+              if (targetLocal) syncRegistrationToCloud(targetLocal, 'cancel');
+              else if (cloudCfg.supabaseUrl && cloudCfg.supabaseAnonKey) {
+                fetch(`${cloudCfg.supabaseUrl}/rest/v1/pub_crawl_registrations?bib_no=eq.${encodeURIComponent(bib)}`, {
+                  method: 'PATCH',
+                  headers: {
+                    'Content-Type': 'application/json',
+                    'apikey': cloudCfg.supabaseAnonKey,
+                    'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`
+                  },
+                  body: JSON.stringify({ status: 'cancelled' })
+                }).catch(() => {});
+              }
+              renderAdminDashboard();
+            });
+          });
+        }
+
+        // Render Tab 2: Islanders
+        const qi = (document.getElementById('adm-search-isl').value || '').trim().toLowerCase();
+        const filteredIsl = allIsl.filter((p) => !qi || `${p.id} ${p.nickname} ${p.email || ''} ${p.phone || ''}`.toLowerCase().includes(qi));
+        const islListEl = document.getElementById('adm-isl-list');
+        if (!filteredIsl.length) {
+          islListEl.innerHTML = `<div style="font-size:12.5px;color:var(--ink-muted);padding:16px;text-align:center;border-radius:14px;background:rgba(46,35,29,0.04);">${ui.admEmptyIsl}</div>`;
+        } else {
+          islListEl.innerHTML = filteredIsl.map((p) => `
+            <div class="admin-row-card">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <div style="font-size:22px;width:36px;height:36px;border-radius:11px;background:#FFF4E4;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${p.avatar || '🥃'}</div>
+                <div style="min-width:0;">
+                  <div style="font-size:13px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span>${p.nickname}</span>
+                    <span style="font-family:'Fredoka',sans-serif;font-size:11px;color:var(--ink-muted);">${p.id}</span>
+                    <span class="route-mini" style="font-size:10px;">${getFigureTypeLabel(p.figureType || 'male')}</span>
+                  </div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);">${p.email || '-'}${p.phone ? ' · ' + p.phone : ''} · ${getVibeLabel(p.vibe || 'explorer')}</div>
+                </div>
+              </div>
+              <span class="admin-badge-ok">${p.isAdult !== false ? '18+' : 'Zero-Proof'}</span>
+            </div>
+          `).join('');
+        }
+      }
+
+      document.getElementById('btn-admin').addEventListener('click', () => {
+        adminModal.classList.add('open');
+        if (adminUnlocked) pullAdminCloudData(false);
+        else {
+          renderAdminDashboard();
+          setTimeout(() => document.getElementById('admin-pass-input').focus(), 120);
+        }
+      });
+      document.getElementById('admin-close').addEventListener('click', () => adminModal.classList.remove('open'));
+      adminModal.addEventListener('click', (e) => { if (e.target === adminModal) adminModal.classList.remove('open'); });
+
+      adminLockView.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const val = document.getElementById('admin-pass-input').value.trim();
+        if (val === getAdminPasscode()) {
+          adminUnlocked = true;
+          try { sessionStorage.setItem('hush_admin_unlocked', '1'); } catch (err) {}
+          document.getElementById('admin-pass-input').value = '';
+          showToast(getUI().admToastUnlocked);
+          pullAdminCloudData(false);
+        } else {
+          showToast(getUI().admToastWrongPass);
+        }
+      });
+
+      document.getElementById('btn-admin-lock').addEventListener('click', () => {
+        adminUnlocked = false;
+        try { sessionStorage.removeItem('hush_admin_unlocked'); } catch (err) {}
+        renderAdminDashboard();
+        showToast(getUI().admToastLocked);
+      });
+
+      document.getElementById('btn-admin-refresh').addEventListener('click', () => pullAdminCloudData(true));
+      document.getElementById('btn-admin-cloud').addEventListener('click', openCloudModal);
+
+      document.querySelectorAll('#admin-tabs [data-adm-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeAdminTab = btn.dataset.admTab;
+          document.querySelectorAll('#admin-tabs [data-adm-tab]').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          document.getElementById('adm-tab-regs').style.display = activeAdminTab === 'regs' ? 'block' : 'none';
+          document.getElementById('adm-tab-islanders').style.display = activeAdminTab === 'islanders' ? 'block' : 'none';
+          document.getElementById('adm-tab-settings').style.display = activeAdminTab === 'settings' ? 'block' : 'none';
+        });
+      });
+
+      document.getElementById('adm-filter-event').addEventListener('change', renderAdminDashboard);
+      document.getElementById('adm-search').addEventListener('input', renderAdminDashboard);
+      document.getElementById('adm-search-isl').addEventListener('input', renderAdminDashboard);
+
+      document.getElementById('btn-export-regs-csv').addEventListener('click', () => {
+        const rows = getMergedAdminRegs().map((r) => {
+          const evTx = getCrawlEventText(r.eventId);
+          return [r.bibNo, r.eventId, evTx ? evTx.title : r.eventId, r.islanderId, r.nickname, r.email, r.phone, r.division, r.note, r.status, r.createdAt];
+        });
+        const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+        downloadCsv(`hush-pub-crawl-${stamp}.csv`, ['BibNo', 'EventID', 'EventTitle', 'IslanderID', 'Nickname', 'Email', 'Phone', 'Division', 'Note', 'Status', 'CreatedAt'], rows);
+      });
+
+      document.getElementById('btn-export-isl-csv').addEventListener('click', () => {
+        const rows = getMergedAdminIslanders().map((p) => [p.id, p.nickname, p.email || '', p.phone || '', p.avatar || '', p.figureType || 'male', p.vibe || '', p.isAdult !== false ? 'YES' : 'NO', p.joinedAt || '']);
+        const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+        downloadCsv(`hush-islanders-${stamp}.csv`, ['IslanderID', 'Nickname', 'Email', 'Phone', 'Avatar', 'FigureType', 'Vibe', 'IsAdult18', 'JoinedAt'], rows);
+      });
+
+      document.getElementById('adm-tab-settings').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const np = document.getElementById('adm-new-pass').value.trim();
+        if (np.length < 4) return;
+        try { localStorage.setItem('hush_admin_pass', np); } catch (err) {}
+        document.getElementById('adm-new-pass').value = '';
+        showToast(getUI().admToastPassSaved);
+      });
+
       document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
       });
@@ -9571,6 +10223,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           rosterModal.classList.remove('open');
           musicPopover.classList.remove('open');
           eventsModal.classList.remove('open');
+          adminModal.classList.remove('open');
           return;
         }
         const tag = document.activeElement ? document.activeElement.tagName : '';
