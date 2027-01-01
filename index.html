@@ -2139,6 +2139,10 @@
         <span data-i18n="btnEvents">📣 週末活動推播</span>
       </button>
 
+      <button class="btn-pill btn-standalone" id="btn-city-guide" data-i18n="btnCityGuide" data-i18n-title="btnCityGuideTitle" title="高雄前金・三民・前鎮 酒吧／餐廳／飯店指南">
+        🏙️ 三區食宿
+      </button>
+
       <button class="btn-pill btn-standalone" id="btn-auth" data-i18n-title="btnAuthTitle" title="登島者護照登入">
         <span id="btn-auth-label">🪪 登島登入</span>
       </button>
@@ -2688,6 +2692,33 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
     </div>
   </div>
 
+  <!-- Kaohsiung 3-District (Qianjin / Sanmin / Qianzhen) Bars, Dining & Hotels Guide Modal -->
+  <div class="modal-backdrop" id="city-guide-modal">
+    <div class="modal-card modal-admin">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h2 data-i18n="cityGuideTitle">🏙️ 高雄三區熱門酒吧・餐廳・飯店指南</h2>
+        <button class="drawer-close" id="city-guide-close">✕</button>
+      </div>
+      <p class="modal-sub" data-i18n="cityGuideSub">精選高雄市區「前金區・三民區・前鎮區」21 間真實人氣酒吧、必吃餐廳與質感飯店，住宿吃飯配鹽埕小聲點續攤一站搞定！</p>
+
+      <div class="ev-tabs" id="cg-dist-tabs" style="margin-bottom:7px;">
+        <button type="button" class="choice-chip selected" data-cg-dist="all" data-i18n="cgDistAll">全部三區</button>
+        <button type="button" class="choice-chip" data-cg-dist="qianjin" data-i18n="cgDistQianjin">🏙️ 前金區</button>
+        <button type="button" class="choice-chip" data-cg-dist="sanmin" data-i18n="cgDistSanmin">🚆 三民區</button>
+        <button type="button" class="choice-chip" data-cg-dist="qianzhen" data-i18n="cgDistQianzhen">⚓ 前鎮區（亞灣）</button>
+      </div>
+
+      <div class="ev-tabs" id="cg-cat-tabs" style="margin-top:0;">
+        <button type="button" class="choice-chip selected" data-cg-cat="all" data-i18n="cgCatAll">全部類型</button>
+        <button type="button" class="choice-chip" data-cg-cat="bar" data-i18n="cgCatBar">🍸 熱門酒吧</button>
+        <button type="button" class="choice-chip" data-cg-cat="dining" data-i18n="cgCatDining">🍽️ 人氣餐廳</button>
+        <button type="button" class="choice-chip" data-cg-cat="hotel" data-i18n="cgCatHotel">🏨 質感飯店</button>
+      </div>
+
+      <div id="city-guide-list" style="max-height:360px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
   <!-- Owner Admin Dashboard Modal (Passcode Protected) -->
   <div class="modal-backdrop" id="admin-modal">
     <div class="modal-card modal-admin">
@@ -3183,10 +3214,71 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           { title: '每週五微醺推播提醒', desc: '開啟「📣 週末活動推播」即可訂閱週五推播通知，並直接串聯「逛完市集→小聲點外食配特調」完美路線！' }
         ],
         mascotLine: '想知道這週末高雄有哪些市集跟展覽？點開「📣 週末活動推播」我馬上報給你！'
+      },
+      // ===== 3 KAOHSIUNG DISTRICT HUBS: QIANJIN, SANMIN, QIANZHEN =====
+      {
+        id: 'dist-qianjin',
+        num: '20',
+        q: -2, r: -1,
+        pillar: 'B',
+        emoji: '🏙️',
+        title: '前金微醺食宿島',
+        subtitle: '漢來大飯店 × PAVO × 講古吧',
+        clayColor: 0xD8A89A,
+        rimColor: 0xB88577,
+        elevation: 0.27,
+        quote: '跨過愛河就是高雄經典繁華的前金區！五星級漢來大飯店、池畔 PAVO 餐酒館與復古台菜講古吧，一站串起愛河東岸微醺生活圈。',
+        policies: [
+          { title: '🍸 熱門酒吧：PAVO ＆ 講古吧', desc: '漢來 11F 池畔輕奢餐酒館 PAVO Lounge Bistro、古早味入酒的台菜餐酒館「講古吧」，並銜接 LIL GAZ、窗吧與無聲的所在。' },
+          { title: '🍽️ 人氣餐廳：漢來海港＆名人坊', desc: '前金區成功一路 266 號匯聚經典海味自助餐「漢來海港」與粵菜名店「名人坊」，聚餐慶生首選。' },
+          { title: '🏨 指標飯店：高雄漢來大飯店', desc: '結合漢神百貨的五星地標飯店，下樓逛街用餐、搭車 5 分鐘過愛河即達鹽埕小聲點喝深夜特調。' },
+          { title: '🚇 捷運橘線 O4 市議會站', desc: '搭橘線一站直達 O2 鹽埕埔站，是外地旅人玩愛河與鹽埕酒吧最順路的住宿熱區。' }
+        ],
+        mascotLine: '住前金漢來大飯店過個愛河就到小聲點，PAVO 跟講古吧也超推 🏙️'
+      },
+      {
+        id: 'dist-sanmin',
+        num: '21',
+        q: 0, r: -2,
+        pillar: 'B',
+        emoji: '🚆',
+        title: '三民人氣食宿島',
+        subtitle: 'Error404 × 老新台菜 × JOHO',
+        clayColor: 0xB4A9CF,
+        rimColor: 0x9185AF,
+        elevation: 0.26,
+        quote: '高雄車站、河堤社區與高醫生活圈的核心三民區！茶酒名店 Bar Error404、老新台菜手路菜到高人氣 JOHO HOTEL 一次收錄。',
+        policies: [
+          { title: '🍸 熱門酒吧：Bar Error404 ＆ Vintage 釀', desc: '自立一路爆紅寵物友善茶酒吧「Bar Error404」（生煎包配紅烏龍調酒），與義華路復古歐風「Vintage 釀 Bistro」。' },
+          { title: '🍽️ 人氣餐廳：老新台菜・二木・C\'est Bon', desc: '十全三路「老新台菜」時髦手路菜、自立一路日系「二木咖啡」與河堤社區浪漫餐酒館「C\'est Bon」。' },
+          { title: '🏨 質感飯店：JOHO HOTEL ＆ 康橋站前館', desc: '中山一路精品設計旅店「JOHO HOTEL」與建國二路免費下午茶宵夜吃到飽「康橋商旅高雄站前館」。' },
+          { title: '🚆 高雄車站南北交通樞紐', desc: '台鐵與高捷紅線交會，下火車先入住三民精品旅店，晚上輕鬆轉乘橘線前進鹽埕微醺夜！' }
+        ],
+        mascotLine: '三民區有超紅的茶酒吧 Error404、老新台菜跟 JOHO 精品旅店喔 🚆'
+      },
+      {
+        id: 'dist-qianzhen',
+        num: '22',
+        q: 0, r: 2,
+        pillar: 'B',
+        emoji: '⚓',
+        title: '前鎮亞灣食宿島',
+        subtitle: '承億 × 洲際 × 晶英 × BAR KAO',
+        clayColor: 0x8EB6CC,
+        rimColor: 0x6A93AA,
+        elevation: 0.28,
+        quote: '高雄最璀璨的亞洲新灣區！承億高空懸挑透明泳池、洲際與晶英頂級奢華酒店，搭配高空 BAR KAO 與碼頭日落貝隆餐酒館。',
+        policies: [
+          { title: '🍸 熱門酒吧：BAR KAO・貝隆・在水一方', desc: '承億 27F 360° 環景泰式餐酒館「BAR KAO」、亞灣遊艇碼頭夕陽海景「貝隆餐酒館」與愛河灣「在水一方」。' },
+          { title: '🍽️ 頂級餐廳：THOMAS CHIEN ＆ Ukai-tei', desc: '成功二路名廚簡天才法式名店「THOMAS CHIEN」，以及晶英行館米其林水準鐵板燒「Ukai-tei」與獺祭吧。' },
+          { title: '🏨 奢華飯店：承億・洲際・晶英行館', desc: '全台唯一高空透明泳池「高雄承億酒店」、Art Deco「高雄洲際酒店」與藝術精品「晶英國際行館」。' },
+          { title: '🚊 輕軌串連亞灣至鹽埕愛河', desc: '搭高雄輕軌沿高雄港灣北上 3 站即達真愛碼頭 C11，從頂級飯店散步來小聲點超愜意！' }
+        ],
+        mascotLine: '前鎮亞灣有承億高空泳池、洲際與晶英，搭輕軌過來小聲點只要幾分鐘 ⚓'
       }
     ];
 
-    // 24 Curated Collaboration Lines (協作線)
+    // 27 Curated Collaboration Lines (協作線)
     const COLLABS = [
       { from: 'center', to: 'bespoke', label: '吧台即興風味對談', desc: '坐在核心吧台與調酒師面對面聊口味，即時微調每一杯無酒單特調的酸甜與酒感。' },
       { from: 'center', to: 'vessels', label: '驚喜器皿出杯儀式', desc: '吧台後方藏著各式茶壺、酒甕與奇想酒杯，每次出杯都為整桌帶來驚呼與話題。' },
@@ -3211,7 +3303,10 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       { from: 'bar-lilgaz', to: 'bar-thanga', label: '前金雙風格老宅跑吧', desc: '從地下 Speakeasy 散步到滿室台灣老窗花的窗吧，一次收藏高雄前金兩種經典魅力。' },
       { from: 'bar-thanga', to: 'bar-voiceover', label: '老窗花 × 電影老宅深夜片單', desc: '沿中華路串起窗吧與無聲的所在，與鹽埕小聲點共構 2 公里內最迷人的高雄老宅酒吧網。' },
       { from: 'kh-events', to: 'kpmc', label: '週末市集 × 高流港灣聯動', desc: '白天逛駁二市集與高流海風小市，傍晚直接接續高流港灣夜景與音樂展演。' },
-      { from: 'kh-events', to: 'center', label: '週末活動推播 → 深夜續攤基地', desc: '收到 WeKenGo 高雄週末活動推播後，逛完市集順手買鹽埕小吃走進五福四路 11 號小聲點乾杯！' }
+      { from: 'kh-events', to: 'center', label: '週末活動推播 → 深夜續攤基地', desc: '收到 WeKenGo 高雄週末活動推播後，逛完市集順手買鹽埕小吃走進五福四路 11 號小聲點乾杯！' },
+      { from: 'dist-qianjin', to: 'bar-lilgaz', label: '前金飯店入住 → 五福路微醺圈', desc: '入住漢來大飯店吃漢來海港或 PAVO，下樓散步串連 LIL GAZ、窗吧與愛河畔小聲點。' },
+      { from: 'dist-sanmin', to: 'tea-fruit', label: '三民 × 鹽埕・高雄台灣茶酒軸線', desc: '三民 Bar Error404 與鹽埕小聲點同為台灣茶酒迷必訪口袋名單，搭捷運輕鬆連跑！' },
+      { from: 'dist-qianzhen', to: 'kh-events', label: '亞灣輕軌奢華住宿 → 港灣週末派對', desc: '入住前鎮承億／洲際／晶英，搭輕軌一路暢遊高流週末市集與五福四路深夜微醺！' }
     ];
 
     // ==================== MULTI-LANGUAGE I18N (zh-TW / en / ja / ko) ====================
@@ -5462,6 +5557,363 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       Object.assign(I18N[lang].ui, EXTRA_I18N_V8[lang]);
     });
 
+    // ==================== KAOHSIUNG 3-DISTRICT (QIANJIN / SANMIN / QIANZHEN) GUIDE (4 LANGS) ====================
+    const KAOHSIUNG_CITY_VENUES = [
+      { id: 'v-pavo', dist: 'qianjin', cat: 'bar', islandId: 'dist-qianjin', mapQuery: 'PAVO Lounge Bistro 高雄市前金區成功一路266號' },
+      { id: 'v-jianggu', dist: 'qianjin', cat: 'bar', islandId: 'dist-qianjin', mapQuery: '講古吧 高雄市前金區' },
+      { id: 'v-lilgaz-cg', dist: 'qianjin', cat: 'bar', islandId: 'bar-lilgaz', mapQuery: 'LIL GAZ 高雄市前金區五福三路50號B1' },
+      { id: 'v-thanga-cg', dist: 'qianjin', cat: 'bar', islandId: 'bar-thanga', mapQuery: '窗吧 高雄市前金區中華四路300號' },
+      { id: 'v-voiceover-cg', dist: 'qianjin', cat: 'bar', islandId: 'bar-voiceover', mapQuery: '無聲的所在 高雄市前金區中華三路158號' },
+      { id: 'v-hilai-harbour', dist: 'qianjin', cat: 'dining', islandId: 'dist-qianjin', mapQuery: '漢來海港餐廳 漢來店 高雄市前金區成功一路266號' },
+      { id: 'v-hilai-hotel', dist: 'qianjin', cat: 'hotel', islandId: 'dist-qianjin', mapQuery: '高雄漢來大飯店 高雄市前金區成功一路266號' },
+      { id: 'v-error404', dist: 'sanmin', cat: 'bar', islandId: 'dist-sanmin', mapQuery: 'Bar Error404 高雄市三民區自立一路324號' },
+      { id: 'v-vintage', dist: 'sanmin', cat: 'bar', islandId: 'dist-sanmin', mapQuery: 'Vintage 釀 Bistro 高雄市三民區義華路50號' },
+      { id: 'v-laoxin', dist: 'sanmin', cat: 'dining', islandId: 'dist-sanmin', mapQuery: '老新台菜 十全店 高雄市三民區十全三路265號' },
+      { id: 'v-eemoo', dist: 'sanmin', cat: 'dining', islandId: 'dist-sanmin', mapQuery: '二木咖啡 高雄市三民區自立一路189號' },
+      { id: 'v-cestbon', dist: 'sanmin', cat: 'dining', islandId: 'dist-sanmin', mapQuery: 'Cest Bon 河堤店 高雄市三民區明哲路' },
+      { id: 'v-joho', dist: 'sanmin', cat: 'hotel', islandId: 'dist-sanmin', mapQuery: 'JOHO HOTEL 高雄市三民區中山一路306號' },
+      { id: 'v-kindness', dist: 'sanmin', cat: 'hotel', islandId: 'dist-sanmin', mapQuery: '康橋商旅 高雄站前館 高雄市三民區建國二路295號' },
+      { id: 'v-barkao', dist: 'qianzhen', cat: 'bar', islandId: 'dist-qianzhen', mapQuery: 'BAR KAO 泰式餐酒館 高雄市前鎮區林森四路189號27樓' },
+      { id: 'v-belon', dist: 'qianzhen', cat: 'bar', islandId: 'dist-qianzhen', mapQuery: '貝隆餐酒館 高雄市前鎮區成功二路39-1號' },
+      { id: 'v-thomas', dist: 'qianzhen', cat: 'dining', islandId: 'dist-qianzhen', mapQuery: 'THOMAS CHIEN RESTAURANT 高雄市前鎮區成功二路11號' },
+      { id: 'v-ukai', dist: 'qianzhen', cat: 'dining', islandId: 'dist-qianzhen', mapQuery: 'Ukai-tei Kaohsiung 高雄市前鎮區中山二路199號' },
+      { id: 'v-taiurban', dist: 'qianzhen', cat: 'hotel', islandId: 'dist-qianzhen', mapQuery: '高雄承億酒店 高雄市前鎮區林森四路189號' },
+      { id: 'v-intercon', dist: 'qianzhen', cat: 'hotel', islandId: 'dist-qianzhen', mapQuery: '高雄洲際酒店 高雄市前鎮區新光路33號' },
+      { id: 'v-silksclub', dist: 'qianzhen', cat: 'hotel', islandId: 'dist-qianzhen', mapQuery: '高雄晶英國際行館 高雄市前鎮區中山二路199號' }
+    ];
+
+    const EXTRA_I18N_V9 = {
+      'zh-TW': {
+        ui: {
+          brandDesc: '愛河全景 × 鹽埕・前金・三民・前鎮 酒吧／餐廳／飯店｜22 座島 × 27 協作線',
+          loaderSub: '22 座六角黏土小島 × 愛河水岸 × 高雄四大市區食宿酒吧地圖',
+          statIslands: '🏝️ <strong>22</strong> 座黏土六角島',
+          statHighlights: '📋 <strong>88</strong> 項酒館與城市亮點',
+          statCollabs: '🔗 <strong>27</strong> 條微醺協作線',
+          pillarB: '市區酒吧食宿',
+          btnCityGuide: '🏙️ 三區食宿',
+          btnCityGuideTitle: '高雄前金・三民・前鎮 酒吧／餐廳／飯店指南',
+          cityGuideTitle: '🏙️ 高雄三區熱門酒吧・餐廳・飯店指南',
+          cityGuideSub: '精選高雄市區「前金區・三民區・前鎮區」21 間真實人氣酒吧、必吃餐廳與指標飯店，住宿吃飯配鹽埕小聲點續攤一站搞定！',
+          cgDistAll: '全部三區',
+          cgDistQianjin: '🏙️ 前金區',
+          cgDistSanmin: '🚆 三民區',
+          cgDistQianzhen: '⚓ 前鎮區（亞灣）',
+          cgCatAll: '全部類型',
+          cgCatBar: '🍸 熱門酒吧',
+          cgCatDining: '🍽️ 人氣餐廳',
+          cgCatHotel: '🏨 質感飯店',
+          cgOpenGuideCta: '🏙️ 展開本區完整酒吧・餐廳・飯店名單 ↗',
+          cgFlyIsland: '📍 飛往 3D 島',
+          cgOpenMap: '🗺️ Google 地圖'
+        },
+        cityVenues: {
+          'v-pavo': { name: 'PAVO Lounge Bistro', addr: '前金區成功一路 266 號 11F（漢來大飯店）', desc: '南洋殖民輕奢池畔餐酒館，精緻排餐與創意調酒超適合約會微醺。' },
+          'v-jianggu': { name: '講古吧', addr: '前金區（近漢神百貨＆高流）', desc: '把古早味紅豆冰、冬瓜糖等台味記憶入酒的復古台菜餐酒館。' },
+          'v-lilgaz-cg': { name: 'LIL GAZ 地下酒吧', addr: '前金區五福三路 50 號 B1', desc: 'BAR GAZ 體系低調地下室 Speakeasy，過高雄橋即達的創意調酒名店。' },
+          'v-thanga-cg': { name: '窗吧 Thang-á-bar', addr: '前金區中華四路 300 號 1F', desc: '60–70 年代台灣鐵窗花老宅酒吧，台味創意調酒充滿故事感。' },
+          'v-voiceover-cg': { name: '無聲的所在 Voice-over', addr: '前金區中華三路 158 號', desc: '電影與黑膠音樂主題老宅酒吧，與鹽埕小聲點絕配的文青續攤首選。' },
+          'v-hilai-harbour': { name: '漢來海港餐廳／名人坊', addr: '前金區成功一路 266 號（漢來大飯店）', desc: '高雄指標海鮮百匯自助餐與米其林星級血統粵菜名店，聚餐首選。' },
+          'v-hilai-hotel': { name: '高雄漢來大飯店', addr: '前金區成功一路 266 號', desc: '結合漢神百貨的經典五星地標飯店，離愛河與鹽埕小聲點車程 5 分鐘。' },
+          'v-error404': { name: 'Bar Error404', addr: '三民區自立一路 324 號', desc: '三民區爆紅台灣茶酒餐酒館（紅烏龍調酒＋生煎包），更是寵物友善酒吧！' },
+          'v-vintage': { name: 'Vintage 釀 Bistro', addr: '三民區義華路 50 號', desc: '文山特區周邊復古歐風工業餐酒館，手作義大利麵配厚實創意調酒。' },
+          'v-laoxin': { name: '老新台菜（十全店）', addr: '三民區十全三路 265 號', desc: '復古時髦空間演繹高雄經典手路台菜與海鮮宴席，招待外地朋友必吃。' },
+          'v-eemoo': { name: '二木咖啡 Eemoo Coffee', addr: '三民區自立一路 189 號', desc: '三民區人氣日系溫潤木質手沖咖啡廳，下午喝咖啡晚上再去微醺。' },
+          'v-cestbon': { name: "C'est Bon 河堤店", addr: '三民區明哲路（河堤社區）', desc: '河堤社區浪漫歐陸餐酒餐廳，主打排餐、燉飯與佐餐調酒。' },
+          'v-joho': { name: 'JOHO HOTEL', addr: '三民區中山一路 306 號', desc: '高雄車站旁極具設計美學的精品旅店，高水準早餐與細膩服務廣受好評。' },
+          'v-kindness': { name: '康橋商旅 高雄站前館', addr: '三民區建國二路 295 號', desc: '交通超便利的高 CP 值人氣商旅，以豐富免費下午茶與宵夜吃到飽聞名。' },
+          'v-barkao': { name: 'BAR KAO 泰式高空餐酒館', addr: '前鎮區林森四路 189 號 27F（承億酒店）', desc: '360° 俯瞰亞灣與高雄港夜景的高空泰式餐酒館，約會慶生氣氛滿分。' },
+          'v-belon': { name: '貝隆餐酒館 Belon', addr: '前鎮區成功二路 39-1 號（亞灣遊艇碼頭）', desc: '面海第一排遊艇碼頭日落海景餐酒館，生鮮海味與美酒宛如置身歐洲。' },
+          'v-thomas': { name: 'THOMAS CHIEN RESTAURANT', addr: '前鎮區成功二路 11 號', desc: '名廚簡天才打造的南台灣頂級法式 Fine Dining 代表與專業侍酒搭配。' },
+          'v-ukai': { name: 'Ukai-tei Kaohsiung ＆ 獺祭吧', addr: '前鎮區中山二路 199 號（晶英國際行館）', desc: '引進日本米其林星級水準鐵板燒、西餐與專屬獺祭清酒吧。' },
+          'v-taiurban': { name: '高雄承億酒店 TAI Urban Resort', addr: '前鎮區林森四路 189 號', desc: '全台唯一高空懸挑透明無邊際泳池與圖書館共構的五星藝術度假酒店。' },
+          'v-intercon': { name: '高雄洲際酒店 InterContinental', addr: '前鎮區新光路 33 號', desc: '與遠雄 THE ONE 共構的 Art Deco 頂級奢華酒店，亞灣指標住宿。' },
+          'v-silksclub': { name: '高雄晶英國際行館 Silks Club', addr: '前鎮區中山二路 199 號', desc: '以當代藝術收藏著稱的低調奢華精品酒店，搭輕軌直通愛河與鹽埕。' }
+        }
+      },
+      en: {
+        ui: {
+          brandDesc: 'Love River × Yancheng, Qianjin, Sanmin & Qianzhen Guide | 22 Islands × 27 Links',
+          loaderSub: '22 Clay Hex Islands × Love River × Kaohsiung 4-District Guide',
+          statIslands: '🏝️ <strong>22</strong> Clay Hex Islands',
+          statHighlights: '📋 <strong>88</strong> Bar & City Highlights',
+          statCollabs: '🔗 <strong>27</strong> Synergy Lines',
+          pillarB: 'City Bars & Stays',
+          btnCityGuide: '🏙️ 3-District Guide',
+          btnCityGuideTitle: 'Qianjin, Sanmin & Qianzhen Bars, Dining & Hotels',
+          cityGuideTitle: '🏙️ Kaohsiung 3-District Bars, Dining & Hotels',
+          cityGuideSub: '21 verified real bars, restaurants & top hotels across Qianjin, Sanmin & Qianzhen—pair your stay & dinner with Hush.Drinker!',
+          cgDistAll: 'All 3 Districts',
+          cgDistQianjin: '🏙️ Qianjin',
+          cgDistSanmin: '🚆 Sanmin',
+          cgDistQianzhen: '⚓ Qianzhen (Bay)',
+          cgCatAll: 'All Types',
+          cgCatBar: '🍸 Top Bars',
+          cgCatDining: '🍽️ Dining',
+          cgCatHotel: '🏨 Hotels',
+          cgOpenGuideCta: '🏙️ Browse Full Bars, Dining & Hotels List ↗',
+          cgFlyIsland: '📍 3D Island',
+          cgOpenMap: '🗺️ Google Maps'
+        },
+        islands: {
+          'dist-qianjin': {
+            title: 'Qianjin Hub Island',
+            subtitle: 'Grand Hi-Lai × PAVO × Jiang-Gu Bar',
+            quote: 'Just across Love River lies vibrant Qianjin—home to Grand Hi-Lai Hotel, poolside PAVO Lounge Bistro, and nostalgic Taiwanese cocktail spots.',
+            policies: [
+              { title: '🍸 Bars: PAVO & Jiang-Gu Bar', desc: '11F poolside PAVO Lounge Bistro at Grand Hi-Lai plus retro Taiwanese cocktail bistro Jiang-Gu Bar, linked to LIL GAZ & Thang-á-bar.' },
+              { title: '🍽️ Dining: Hi-Lai Harbour & Celebrity Cuisine', desc: 'Iconic seafood buffet and Michelin-pedigree Cantonese dining at No. 266 Chenggong 1st Rd.' },
+              { title: '🏨 Hotel: Grand Hi-Lai Hotel', desc: 'Landmark 5-star hotel atop Hanshin Dept. Store—just 5 mins by car across Love River to Hush.Drinker.' },
+              { title: '🚇 MRT O4 City Council Link', desc: 'One single Orange Line MRT stop straight to O2 Yanchengpu for effortless bar hopping.' }
+            ],
+            mascotLine: 'Staying at Grand Hi-Lai in Qianjin? Just cross Love River to Hush.Drinker—and check out PAVO too! 🏙️'
+          },
+          'dist-sanmin': {
+            title: 'Sanmin Hub Island',
+            subtitle: 'Bar Error404 × Lao Xin × JOHO Hotel',
+            quote: 'Kaohsiung Station’s energetic Sanmin District—famous for tea-cocktail hit Bar Error404, elevated Taiwanese cuisine & boutique stays.',
+            policies: [
+              { title: '🍸 Bars: Bar Error404 & Vintage Bistro', desc: 'Pet-friendly Taiwanese tea-cocktail hotspot Bar Error404 (Zili 1st Rd) and retro European Vintage Bistro (Yihua Rd).' },
+              { title: '🍽️ Dining: Lao Xin, Eemoo & C\'est Bon', desc: 'Stylish Taiwanese banquet dishes at Lao Xin, Japanese wood-tone Eemoo Coffee & riverside C\'est Bon Bistro.' },
+              { title: '🏨 Hotels: JOHO & Kindness Station', desc: 'Design-forward boutique JOHO HOTEL and fan-favorite Kindness Hotel (free afternoon tea & midnight snacks!).' },
+              { title: '🚆 Kaohsiung Station Transit Hub', desc: 'Check in steps from the railway & Red Line MRT, then hop over to Yancheng for midnight cocktails.' }
+            ],
+            mascotLine: 'Sanmin packs tea-bar Error404, Lao Xin Taiwanese dining & boutique JOHO Hotel! 🚆'
+          },
+          'dist-qianzhen': {
+            title: 'Qianzhen Bay Hub Island',
+            subtitle: 'TAI Urban × InterContinental × BAR KAO',
+            quote: 'Kaohsiung’s glittering Asia New Bay Area—cantilevered sky infinity pools, 5-star luxury towers, rooftop Thai cocktails & marina sunsets.',
+            policies: [
+              { title: '🍸 Bars: BAR KAO & Belon Marina', desc: '360° rooftop Thai cocktail lounge BAR KAO (27F TAI Urban Resort) and sunset yacht-marina Belon Bistro.' },
+              { title: '🍽️ Fine Dining: THOMAS CHIEN & Ukai-tei', desc: 'Chef Thomas Chien’s French fine dining landmark and Silks Club’s Michelin-caliber Ukai-tei Teppanyaki & Dassai Bar.' },
+              { title: '🏨 Luxury Hotels: TAI Urban, InterContinental & Silks Club', desc: 'Taiwan’s iconic transparent sky-pool resort, Art Deco InterContinental & art-curated Silks Club.' },
+              { title: '🚊 Light Rail Direct to Yancheng', desc: 'Glide north along the harbor on Kaohsiung LRT to C11 Love Pier and stroll straight to Hush.Drinker!' }
+            ],
+            mascotLine: 'Qianzhen Bay’s luxury hotels & sky bars are just a breezy Light Rail ride from Hush.Drinker! ⚓'
+          }
+        },
+        collabs: [
+          { label: 'Qianjin 5-Star Stay → Wufu Bars', desc: 'Stay at Grand Hi-Lai or dine at PAVO, then stroll across Love River into the Wufu cocktail belt.' },
+          { label: 'Sanmin × Yancheng Tea-Cocktail Trail', desc: 'Pair Sanmin’s Bar Error404 with Yancheng’s Hush.Drinker for Kaohsiung’s ultimate Taiwanese tea-cocktail tour.' },
+          { label: 'Bay Luxury Stays → Harbor Weekend Fun', desc: 'Stay at Qianzhen’s TAI Urban, InterContinental or Silks Club and ride LRT straight to Pier-2 & Hush!' }
+        ],
+        cityVenues: {
+          'v-pavo': { name: 'PAVO Lounge Bistro', addr: '11F, No. 266 Chenggong 1st Rd, Qianjin (Grand Hi-Lai)', desc: 'Tropical-luxe poolside hotel bistro serving steaks, seafood & refined cocktails.' },
+          'v-jianggu': { name: 'Jiang-Gu Bar (講古吧)', addr: 'Qianjin Dist. (near Hanshin & KPMC)', desc: 'Nostalgic Taiwanese bistro infusing classic local treats into playful cocktails & wok dishes.' },
+          'v-lilgaz-cg': { name: 'LIL GAZ Basement Bar', addr: 'B1, No. 50 Wufu 3rd Rd, Qianjin', desc: 'Intimate basement speakeasy from the acclaimed BAR GAZ lineage right across Love River.' },
+          'v-thanga-cg': { name: 'Thang-á-bar (窗吧)', addr: '1F, No. 300 Zhonghua 4th Rd, Qianjin', desc: '1960s–70s Taiwanese iron window-grille heritage bar pouring creative local flavors.' },
+          'v-voiceover-cg': { name: 'Voice-over (無聲的所在)', addr: 'No. 158 Zhonghua 3rd Rd, Qianjin', desc: 'Cinema & vinyl-inspired heritage house bar—an atmospheric companion to Hush.Drinker.' },
+          'v-hilai-harbour': { name: 'Hi-Lai Harbour / Celebrity Cuisine', addr: 'No. 266 Chenggong 1st Rd, Qianjin', desc: 'Kaohsiung’s famed seafood buffet and Michelin-pedigree Cantonese restaurant.' },
+          'v-hilai-hotel': { name: 'Grand Hi-Lai Hotel', addr: 'No. 266 Chenggong 1st Rd, Qianjin', desc: 'Iconic 5-star landmark atop Hanshin Dept. Store, 5 mins from Love River & Hush.' },
+          'v-error404': { name: 'Bar Error404', addr: 'No. 324 Zili 1st Rd, Sanmin', desc: 'Buzzing pet-friendly Taiwanese tea-cocktail bistro famous for red-oolong pours & pan-fried buns.' },
+          'v-vintage': { name: 'Vintage Bistro (釀)', addr: 'No. 50 Yihua Rd, Sanmin', desc: 'Cozy retro-industrial bistro near Wenshan serving handmade pasta & spirit-forward drinks.' },
+          'v-laoxin': { name: 'Lao Xin Taiwanese Cuisine (Shiquan)', addr: 'No. 265 Shiquan 3rd Rd, Sanmin', desc: 'Stylish retro-modern Taiwanese banquet classics—a must-visit for out-of-town guests.' },
+          'v-eemoo': { name: 'Eemoo Coffee (二木咖啡)', addr: 'No. 189 Zili 1st Rd, Sanmin', desc: 'Warm Japanese wood-toned specialty coffee shop for relaxed daytime pours.' },
+          'v-cestbon': { name: "C'est Bon Bistro (Heti)", addr: 'Mingzhe Rd, Sanmin (Heti Community)', desc: 'Romantic European-style neighborhood bistro with steaks, risottos & cocktails.' },
+          'v-joho': { name: 'JOHO HOTEL', addr: 'No. 306 Zhongshan 1st Rd, Sanmin', desc: 'Refined boutique design hotel near Kaohsiung Station praised for stellar hospitality & breakfast.' },
+          'v-kindness': { name: 'Kindness Hotel (Kaohsiung Station)', addr: 'No. 295 Jianguo 2nd Rd, Sanmin', desc: 'High-value traveler favorite famous for complimentary afternoon tea & midnight snack buffets.' },
+          'v-barkao': { name: 'BAR KAO Rooftop Thai Bistro', addr: '27F, No. 189 Linsen 4th Rd, Qianzhen (TAI Urban)', desc: '360° panoramic rooftop Thai restaurant & cocktail bar overlooking Asia New Bay Area.' },
+          'v-belon': { name: 'Belon Bistro & Bar', addr: 'No. 39-1 Chenggong 2nd Rd, Qianzhen (Yacht Marina)', desc: 'Waterfront marina bistro with stunning harbor sunsets, fresh oysters & European dishes.' },
+          'v-thomas': { name: 'THOMAS CHIEN RESTAURANT', addr: 'No. 11 Chenggong 2nd Rd, Qianzhen', desc: 'Southern Taiwan’s acclaimed French fine-dining flagship by Chef Thomas Chien.' },
+          'v-ukai': { name: 'Ukai-tei Kaohsiung & Dassai Bar', addr: 'No. 199 Zhongshan 2nd Rd, Qianzhen (Silks Club)', desc: 'Michelin-level Japanese teppanyaki, grill & dedicated Dassai sake bar.' },
+          'v-taiurban': { name: 'TAI Urban Resort (承億酒店)', addr: 'No. 189 Linsen 4th Rd, Qianzhen', desc: '5-star cultural resort featuring Taiwan’s famous cantilevered transparent sky infinity pool.' },
+          'v-intercon': { name: 'InterContinental Kaohsiung', addr: 'No. 33 Xinguang Rd, Qianzhen', desc: 'Art Deco luxury landmark tower right in the heart of Asia New Bay Area.' },
+          'v-silksclub': { name: 'Silks Club (晶英國際行館)', addr: 'No. 199 Zhongshan 2nd Rd, Qianzhen', desc: 'Ultra-refined contemporary art boutique hotel linked to Yancheng via Kaohsiung LRT.' }
+        }
+      },
+      ja: {
+        ui: {
+          brandDesc: '愛河夜景 × 塩埕・前金・三民・前鎮 バー／グルメ／ホテル｜22 島 × 27 連携線',
+          loaderSub: '22 の六角クレイ島 × 愛河 × 高雄 4 区バー＆グルメ＆ホテルマップ',
+          statIslands: '🏝️ <strong>22</strong> のクレイ六角島',
+          statHighlights: '📋 <strong>88</strong> の魅力ポイント',
+          statCollabs: '🔗 <strong>27</strong> 本の連携ライン',
+          pillarB: '市内バー＆宿',
+          btnCityGuide: '🏙️ 3区グルメ宿',
+          btnCityGuideTitle: '高雄・前金・三民・前鎮 バー／レストラン／ホテルガイド',
+          cityGuideTitle: '🏙️ 高雄3区 人気バー・レストラン・ホテルガイド',
+          cityGuideSub: '前金区・三民区・前鎮区の実在人気スポット21軒を厳選！宿泊＆ディナーから塩埕・小聲點の〆の一杯まで完全網羅。',
+          cgDistAll: '3区すべて',
+          cgDistQianjin: '🏙️ 前金区',
+          cgDistSanmin: '🚆 三民区',
+          cgDistQianzhen: '⚓ 前鎮区（亜湾）',
+          cgCatAll: '全ジャンル',
+          cgCatBar: '🍸 人気バー',
+          cgCatDining: '🍽️ レストラン',
+          cgCatHotel: '🏨 ホテル',
+          cgOpenGuideCta: '🏙️ この区のバー・レストラン・ホテル一覧を開く ↗',
+          cgFlyIsland: '📍 3D島へ',
+          cgOpenMap: '🗺️ Google マップ'
+        },
+        islands: {
+          'dist-qianjin': {
+            title: '前金グルメ＆宿島',
+            subtitle: '漢来大飯店 × PAVO × 講古吧',
+            quote: '愛河を渡ってすぐの前金区！五つ星「漢来大飯店」、プールサイドバー「PAVO」と台湾レトロ酒場が集結。',
+            policies: [
+              { title: '🍸 人気バー：PAVO＆講古吧', desc: '漢来11Fプールサイドの PAVO Lounge Bistro や懐かしの台湾菓子カクテルの講古吧。' },
+              { title: '🍽️ 名店レストラン：漢来海港＆名人坊', desc: '成功一路 266 号の豪華海鮮ビュッフェ＆広東料理名店でディナーを満喫。' },
+              { title: '🏨 名門ホテル：高雄漢来大飯店', desc: '漢神百貨店直結の五つ星ランドマーク。愛河と小聲點まで車で約5分。' },
+              { title: '🚇 MRT O4 市議会駅直結', desc: 'オレンジ線で隣駅の O2 塩埕埔駅へ1駅直通、バー巡りに最適。' }
+            ],
+            mascotLine: '前金の漢来大飯店に泊まったら、愛河を渡って小聲點へ遊びに来てね 🏙️'
+          },
+          'dist-sanmin': {
+            title: '三民グルメ＆宿島',
+            subtitle: 'Error404 × 老新台菜 × JOHO',
+            quote: '高雄駅を擁する三民区！話題の台湾茶バー「Error404」、絶品「老新台菜」、デザインホテル「JOHO」が集まるエリア。',
+            policies: [
+              { title: '🍸 人気バー：Bar Error404＆Vintage 釀', desc: '紅烏龍茶カクテル＆焼き小籠包が話題のペット歓迎バー Error404 とレトロ欧風ビストロ。' },
+              { title: '🍽️ 人気店：老新台菜・二木珈琲・C\'est Bon', desc: '洗練された台湾料理「老新台菜」、和モダン「二木珈琲」、河堤エリアの欧風レストラン。' },
+              { title: '🏨 人気ホテル：JOHO＆康橋站前館', desc: '美意識あふれるブティックホテル JOHO と無料夜食ビュッフェで有名な康橋商旅。' },
+              { title: '🚆 高雄駅の交通ハブ', desc: '台鉄・MRTレッド線の拠点から、夜はオレンジ線へ乗り換えて塩埕へ。' }
+            ],
+            mascotLine: '三民区は台湾茶バー Error404、老新台菜、JOHO ホテルがおすすめだよ 🚆'
+          },
+          'dist-qianzhen': {
+            title: '前鎮・亜湾ラグジュアリー島',
+            subtitle: '承億 × 洲際 × 晶英 × BAR KAO',
+            quote: '高雄最先端のアジア新湾区！高空透明インフィニティプールの承億酒店や洲際・晶英ホテル、絶景ルーフトップバーが勢揃い。',
+            policies: [
+              { title: '🍸 絶景バー：BAR KAO＆貝隆マリーナ', desc: '承億27Fの360°夜景タイ料理バー BAR KAO とヨットハーバーの夕景ビストロ貝隆。' },
+              { title: '🍽️ ファインダイニング：THOMAS CHIEN＆Ukai-tei', desc: '南台湾最高峰フレンチと晶英行館のミシュラン水準鉄板焼＆獺祭バー。' },
+              { title: '🏨 五つ星ホテル：承億・洲際・晶英行館', desc: '高空透明プールで話題の承億、アールデコ調のインターコンチネンタル、アートな晶英。' },
+              { title: '🚊 軽軌で愛河・塩埕へ直通', desc: '港湾を走るLRT軽軌で真愛碼頭 C11 まで数分、ラグジュアリー旅の〆に小聲點へ！' }
+            ],
+            mascotLine: '前鎮・亜湾の五つ星ホテルから軽軌ですぐ！小聲點で高雄の夜を締めくくろう ⚓'
+          }
+        },
+        collabs: [
+          { label: '前金ステイ → 五福路バー巡り', desc: '漢来大飯店や PAVO を拠点に、愛河を渡って五福路のバー街道へ直結。' },
+          { label: '三民 × 塩埕・台湾茶カクテル線', desc: '三民の Bar Error404 と塩埕の小聲點を巡る、台湾茶酒ファン垂涎のルート。' },
+          { label: '亜湾高級ホテル → 港湾ナイト', desc: '前鎮の承億・洲際・晶英から軽軌で高流マルシェ＆五福四路の深夜バーへ！' }
+        ],
+        cityVenues: {
+          'v-pavo': { name: 'PAVO Lounge Bistro', addr: '前金区成功一路 266 号 11F（漢来大飯店）', desc: 'プールサイドの大人リゾートビストロ。上質なステーキと創作カクテルが人気。' },
+          'v-jianggu': { name: '講古吧', addr: '前金区（漢神百貨・高流近く）', desc: '懐かしの台湾お菓子をカクテルにアレンジしたレトロ台湾料理ビストロ。' },
+          'v-lilgaz-cg': { name: 'LIL GAZ 地下バー', addr: '前金区五福三路 50 号 B1', desc: 'BAR GAZ 系列の隠れ家地下スピークイージー。愛河を渡ってすぐ。' },
+          'v-thanga-cg': { name: '窗吧 Thang-á-bar', addr: '前金区中華四路 300 号 1F', desc: '1960〜70年代の台湾鉄窓花に囲まれて味わうローカル創作カクテル。' },
+          'v-voiceover-cg': { name: '無聲的所在 Voice-over', addr: '前金区中華三路 158 号', desc: '映画とレコードがテーマの名門老宅バー。小聲點との2軒目相性抜群。' },
+          'v-hilai-harbour': { name: '漢来海港餐廳／名人坊', addr: '前金区成功一路 266 号（漢来大飯店）', desc: '高雄定番の豪華シーフードビュッフェ＆名門広東料理レストラン。' },
+          'v-hilai-hotel': { name: '高雄漢来大飯店', addr: '前金区成功一路 266 号', desc: '漢神百貨店併設の老舗五つ星ランドマークホテル。愛河・塩埕へ車で5分。' },
+          'v-error404': { name: 'Bar Error404', addr: '三民区自立一路 324 号', desc: '台湾紅烏龍茶カクテル＆焼き小籠包で話題のペット同伴OKバー。' },
+          'v-vintage': { name: 'Vintage 釀 Bistro', addr: '三民区義華路 50 号', desc: '手作りパスタと本格カクテルが楽しめるレトロ工業風隠れ家ビストロ。' },
+          'v-laoxin': { name: '老新台菜（十全店）', addr: '三民区十全三路 265 号', desc: 'レトロモダンな空間で味わう高雄屈指の伝統台湾料理＆海鮮宴席。' },
+          'v-eemoo': { name: '二木咖啡 Eemoo Coffee', addr: '三民区自立一路 189 号', desc: '温かな木の質感に癒やされる日系ハンドドリップカフェ。' },
+          'v-cestbon': { name: "C'est Bon 河堤店", addr: '三民区明哲路（河堤エリア）', desc: '河堤コミュニティで愛されるロマンチックな欧風レストラン＆バー。' },
+          'v-joho': { name: 'JOHO HOTEL', addr: '三民区中山一路 306 号', desc: '高雄駅近くの高評価デザインホテル。朝食とホスピタリティが抜群。' },
+          'v-kindness': { name: '康橋商旅 高雄站前館', addr: '三民区建國二路 295 号', desc: '無料アフタヌーンティー＆夜食食べ放題で旅人に大人気の高コスパ宿。' },
+          'v-barkao': { name: 'BAR KAO タイ高空ビストロ', addr: '前鎮区林森四路 189 号 27F（承億酒店）', desc: '亜湾360度パノラマ夜景を望むルーフトップタイ料理＆カクテルバー。' },
+          'v-belon': { name: '貝隆餐酒館 Belon', addr: '前鎮区成功二路 39-1 号（ヨットマリーナ）', desc: '夕日が海に沈むヨットハーバー沿いのリゾート感あふれるシーフードビストロ。' },
+          'v-thomas': { name: 'THOMAS CHIEN RESTAURANT', addr: '前鎮区成功二路 11 号', desc: '名シェフ簡天才氏による南台湾を代表する本格フレンチファインダイニング。' },
+          'v-ukai': { name: 'Ukai-tei Kaohsiung＆獺祭バー', addr: '前鎮区中山二路 199 号（晶英行館）', desc: 'ミシュラン水準の鉄板焼きと希少な獺祭が楽しめる極上ダイニング。' },
+          'v-taiurban': { name: '高雄承億酒店 TAI Urban Resort', addr: '前鎮区林森四路 189 号', desc: '高空透明インフィニティプールと図書館を併設する五つ星アートホテル。' },
+          'v-intercon': { name: 'インターコンチネンタル高雄', addr: '前鎮区新光路 33 号', desc: 'アールデコ様式が美しいアジア新湾区のラグジュアリーランドマーク。' },
+          'v-silksclub': { name: 'シルクス・クラブ（晶英国際行館）', addr: '前鎮区中山二路 199 号', desc: '現代アートに包まれる大人の極上ホテル。軽軌で塩埕へ楽々アクセス。' }
+        }
+      },
+      ko: {
+        ui: {
+          brandDesc: '아이허 파노라마 × 옌청·첸진·싼민·첸전 바/맛집/호텔｜22 섬 × 27 연결선',
+          loaderSub: '22개 육각 클레이 섬 × 아이허 × 가오슝 4개 구 바·맛집·호텔 맵',
+          statIslands: '🏝️ <strong>22</strong>개 클레이 육각 섬',
+          statHighlights: '📋 <strong>88</strong>개 바 & 도시 하이라이트',
+          statCollabs: '🔗 <strong>27</strong>개 시너지 연결선',
+          pillarB: '시내 바·맛집·호텔',
+          btnCityGuide: '🏙️ 3구 맛집·숙소',
+          btnCityGuideTitle: '가오슝 첸진·싼민·첸전 인기 바/레스토랑/호텔 가이드',
+          cityGuideTitle: '🏙️ 가오슝 3구 인기 바·레스토랑·호텔 가이드',
+          cityGuideSub: '첸진구·싼민구·첸전구의 검증된 실제 인기 바·맛집·호텔 21곳! 숙박과 저녁 식사 후 옌청 소성점 2차까지 한눈에.',
+          cgDistAll: '전체 3개 구',
+          cgDistQianjin: '🏙️ 첸진구',
+          cgDistSanmin: '🚆 싼민구',
+          cgDistQianzhen: '⚓ 첸전구 (야완)',
+          cgCatAll: '전체 유형',
+          cgCatBar: '🍸 인기 바',
+          cgCatDining: '🍽️ 맛집·레스토랑',
+          cgCatHotel: '🏨 추천 호텔',
+          cgOpenGuideCta: '🏙️ 이 지역 바·레스토랑·호텔 전체 보기 ↗',
+          cgFlyIsland: '📍 3D 섬으로',
+          cgOpenMap: '🗺️ Google 지도'
+        },
+        islands: {
+          'dist-qianjin': {
+            title: '첸진 바·맛집·숙소 섬',
+            subtitle: '한라이 호텔 × PAVO × 장구바',
+            quote: '아이허 건너 바로 이어지는 가오슝 중심 첸진구! 5성급 한라이 호텔, 풀사이드 PAVO 바와 대만 레트로 바가 모인 곳.',
+            policies: [
+              { title: '🍸 인기 바: PAVO & 장구바', desc: '한라이 11층 풀사이드 PAVO 라운지, 대만 옛 간식 칵테일의 장구바, 그리고 LIL GAZ·창바 연결.' },
+              { title: '🍽️ 대표 맛집: 한라이 하버 & 명인방', desc: '성공1로 266호의 대표 해산물 뷔페와 광둥요리 명가로 모임에 최적.' },
+              { title: '🏨 랜드마크 호텔: 가오슝 한라이 호텔', desc: '한신 백화점과 연결된 5성급 호텔로 아이허와 소성점까지 차로 5분.' },
+              { title: '🚇 MRT O4 시의회역 직결', desc: '오렌지선 1정거장이면 O2 옌청푸역 도착! 바 호핑 숙소로 최고입니다.' }
+            ],
+            mascotLine: '첸진 한라이 호텔에 묵으시면 아이허만 건너 소성점으로 놀러 오세요 🏙️'
+          },
+          'dist-sanmin': {
+            title: '싼민 바·맛집·숙소 섬',
+            subtitle: 'Error404 × 라오신 대만요리 × JOHO',
+            quote: '가오슝역과 허티 커뮤니티를 품은 싼민구! 대만 티 칵테일 핫플 Error404, 라오신 대만요리, JOHO 부티크 호텔까지.',
+            policies: [
+              { title: '🍸 인기 바: Bar Error404 & Vintage', desc: '홍우롱 티 칵테일과 군만두로 핫한 반려동물 환영 바 Error404와 레트로 유러피언 비스트로.' },
+              { title: '🍽️ 인기 맛집: 라오신·이무커피·C\'est Bon', desc: '모던 레트로 대만요리 라오신, 일본식 원목 이무커피, 허티 지역 로맨틱 비스트로.' },
+              { title: '🏨 추천 호텔: JOHO & 킨드니스 역전점', desc: '감각적인 부티크 JOHO 호텔과 무료 애프터눈티·야식 뷔페로 유명한 킨드니스 호텔.' },
+              { title: '🚆 가오슝역 교통 허브', desc: '기차역·레드선 숙소에 짐을 풀고 밤엔 오렌지선으로 옌청 심야 투어!' }
+            ],
+            mascotLine: '싼민구엔 핫한 티 바 Error404, 라오신 대만요리, JOHO 호텔이 있어요 🚆'
+          },
+          'dist-qianzhen': {
+            title: '첸전 야완 럭셔리 섬',
+            subtitle: '타이 어반 × 인터컨티넨탈 × BAR KAO',
+            quote: '가오슝 가장 화려한 아시아 뉴 베이(야완)! 고공 투명 인피니티풀 타이 어반 리조트, 인터컨티넨탈·실크스 클럽과 루프탑 바.',
+            policies: [
+              { title: '🍸 루프탑·마리나 바: BAR KAO & 벨롱', desc: '타이 어반 27층 360도 야경 타이 바 BAR KAO와 요트 마리나 일몰 명소 벨롱 비스트로.' },
+              { title: '🍽️ 파인다이닝: THOMAS CHIEN & 우카이테이', desc: '남부 대만 최고 프렌치 파인다이닝과 실크스 클럽 미슐랭급 철판구이·닷사이 바.' },
+              { title: '🏨 5성급 호텔: 타이 어반·인터컨티넨탈·실크스', desc: '투명 고공 풀장 타이 어반, 아트데코 인터컨티넨탈, 현대미술 부티크 실크스 클럽.' },
+              { title: '🚊 경전철로 옌청·아이허 직통', desc: '항구 경전철 3정거장이면 진아이부두 C11 도착! 럭셔리 여행의 완벽한 2차 코스.' }
+            ],
+            mascotLine: '첸전 야완 5성급 호텔에서 경전철 타고 몇 분이면 소성점 도착이에요 ⚓'
+          }
+        },
+        collabs: [
+          { label: '첸진 5성급 숙소 → 우푸로 바 존', desc: '한라이 호텔·PAVO에서 아이허 다리만 건너 우푸로 칵테일 거리로 바로 연결.' },
+          { label: '싼민 × 옌청 대만 티 칵테일 투어', desc: '싼민 Bar Error404와 옌청 소성점을 잇는 대만 차 칵테일 마니아 필수 루트.' },
+          { label: '야완 럭셔리 스테이 → 항구 주말', desc: '첸전 타이 어반·인터컨티넨탈·실크스 클럽에서 경전철로 보얼 마켓과 소성점 직행!' }
+        ],
+        cityVenues: {
+          'v-pavo': { name: 'PAVO 라운지 비스트로', addr: '첸진구 성공1로 266호 11층 (한라이 호텔)', desc: '풀사이드 트로피컬 럭셔리 라운지 바. 스테이크와 시그니처 칵테일이 일품.' },
+          'v-jianggu': { name: '장구바 (講古吧)', addr: '첸진구 (한신백화점·KPMC 인근)', desc: '대만 추억의 간식을 칵테일로 재해석한 레트로 대만 요리 비스트로.' },
+          'v-lilgaz-cg': { name: 'LIL GAZ 지하 바', addr: '첸진구 우푸3로 50호 B1', desc: 'BAR GAZ 계보의 감각적인 지하 스피크이지. 아이허 건너 도보권.' },
+          'v-thanga-cg': { name: '창바 Thang-á-bar (窗吧)', addr: '첸진구 중화4로 300호 1층', desc: '60~70년대 대만 꽃창살 노택 감성과 로컬 창작 칵테일.' },
+          'v-voiceover-cg': { name: '무성의 소재 Voice-over', addr: '첸진구 중화3로 158호', desc: '영화와 바이닐 음악 테마 노택 바. 소성점과 최고의 2차 조합.' },
+          'v-hilai-harbour': { name: '한라이 하버 / 명인방', addr: '첸진구 성공1로 266호 (한라이 호텔)', desc: '가오슝 대표 해산물 뷔페 및 미슐랭 계보 광둥 요리 명가.' },
+          'v-hilai-hotel': { name: '가오슝 한라이 대반점', addr: '첸진구 성공1로 266호', desc: '한신백화점과 연결된 5성급 랜드마크 호텔. 소성점까지 차량 5분.' },
+          'v-error404': { name: 'Bar Error404', addr: '싼민구 즈리1로 324호', desc: '홍우롱 티 칵테일과 군만두로 인기 폭발한 반려동물 동반 가능 바.' },
+          'v-vintage': { name: 'Vintage 비스트로 (釀)', addr: '싼민구 이화로 50호', desc: '수제 파스타와 묵직한 칵테일을 즐기는 레트로 인더스트리얼 숨은 맛집.' },
+          'v-laoxin': { name: '라오신 대만요리 (스취안점)', addr: '싼민구 스취안3로 265호', desc: '세련된 레트로 공간에서 즐기는 가오슝 정통 대만 요리 & 해산물.' },
+          'v-eemoo': { name: '이무 커피 (二木咖啡)', addr: '싼민구 즈리1로 189호', desc: '따뜻한 일본식 원목 인테리어의 핸드드립 스페셜티 카페.' },
+          'v-cestbon': { name: "C'est Bon 허티점", addr: '싼민구 밍저로 (허티 커뮤니티)', desc: '허티 동네의 로맨틱한 유러피언 스테이크·파스타 & 칵테일 레스토랑.' },
+          'v-joho': { name: 'JOHO HOTEL', addr: '싼민구 중산1로 306호', desc: '가오슝역 인근 디자인 부티크 호텔. 훌륭한 조식과 세심한 서비스로 인기.' },
+          'v-kindness': { name: '킨드니스 호텔 가오슝 역전관', addr: '싼민구 젠궈2로 295호', desc: '무료 애프터눈티와 야식 뷔페로 여행객들에게 가성비 최고로 꼽히는 호텔.' },
+          'v-barkao': { name: 'BAR KAO 타이 루프탑 바', addr: '첸전구 린선4로 189호 27층 (타이 어반)', desc: '360도 야완 항구 야경을 감상하는 고공 태국 요리 & 칵테일 바.' },
+          'v-belon': { name: '벨롱 비스트로 (Belon)', addr: '첸전구 성공2로 39-1호 (요트 마리나)', desc: '항구 일몰을 정면으로 바라보는 이국적인 요트 마리나 시푸드 바.' },
+          'v-thomas': { name: 'THOMAS CHIEN 레스토랑', addr: '첸전구 성공2로 11호', desc: '남부 대만을 대표하는 셰프 토마스 첸의 하이엔드 프렌치 파인다이닝.' },
+          'v-ukai': { name: '우카이테이 & 닷사이 바', addr: '첸전구 중산2로 199호 (실크스 클럽)', desc: '일본 미슐랭급 철판구이·그릴과 프리미엄 닷사이 사케 바.' },
+          'v-taiurban': { name: '타이 어반 리조트 (承億酒店)', addr: '첸전구 린선4로 189호', desc: '대만 유일 고공 투명 인피니티풀과 도서관이 결합된 5성급 아트 리조트.' },
+          'v-intercon': { name: '인터컨티넨탈 가오슝', addr: '첸전구 신광로 33호', desc: '아시아 뉴 베이 중심의 아트데코 최고급 럭셔리 호텔.' },
+          'v-silksclub': { name: '실크스 클럽 (晶英國際行館)', addr: '첸전구 중산2로 199호', desc: '현대미술 컬렉션으로 유명한 하이엔드 부티크 호텔. 경전철로 옌청 직결.' }
+        }
+      }
+    };
+
+    Object.keys(EXTRA_I18N_V9).forEach((lang) => {
+      const pack = EXTRA_I18N_V9[lang];
+      Object.assign(I18N[lang].ui, pack.ui);
+      if (pack.islands && I18N[lang].islands) Object.assign(I18N[lang].islands, pack.islands);
+      if (pack.collabs && I18N[lang].collabs) I18N[lang].collabs.push(...pack.collabs);
+      I18N[lang].cityVenues = pack.cityVenues;
+    });
+
     function getFigureTypeLabel(figType) {
       const ui = getUI();
       const map = {
@@ -7017,6 +7469,83 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
             lampLights.push(evPt);
             break;
           }
+
+          case 'dist-qianjin': {
+            const podium = createRoundedBox(1.48, 0.34, 1.12, 0.08, clayMat(0xEFE2CF));
+            g.add(podium);
+            const tower = createRoundedBox(0.92, 1.28, 0.68, 0.07, clayMat(0xE8D2B5));
+            tower.position.set(-0.18, 0.32, -0.12);
+            g.add(tower);
+            [0.62, 0.94, 1.26].forEach((wy) => {
+              const win = createRoundedBox(0.74, 0.14, 0.71, 0.02, makeLampGlow(0xFFE29E));
+              win.position.set(-0.18, wy, -0.12);
+              g.add(win);
+            });
+            const crown = createRoundedBox(0.56, 0.16, 0.44, 0.04, clayMat(0xD99B4E));
+            crown.position.set(-0.18, 1.60, -0.12);
+            g.add(crown);
+            const pool = createRoundedBox(0.62, 0.08, 0.56, 0.05, makeLampGlow(0x7ED8EE));
+            pool.position.set(0.42, 0.34, 0.24);
+            g.add(pool);
+            const umb = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.12, 10), clayMat(0xE87A5D));
+            umb.position.set(0.52, 0.66, 0.32);
+            umb.castShadow = true;
+            g.add(umb);
+            const uPole = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.30, 6), clayMat(0xFFF6EB));
+            uPole.position.set(0.52, 0.50, 0.32);
+            g.add(uPole);
+            break;
+          }
+
+          case 'dist-sanmin': {
+            const hotel = createRoundedBox(0.86, 1.12, 0.64, 0.07, clayMat(0x6D637A));
+            hotel.position.set(-0.28, 0.04, -0.22);
+            g.add(hotel);
+            [0.36, 0.66, 0.94].forEach((wy) => {
+              const w = createRoundedBox(0.68, 0.12, 0.67, 0.02, makeLampGlow(0xFFDDA1));
+              w.position.set(-0.28, wy, -0.22);
+              g.add(w);
+            });
+            const canopy = createRoundedBox(0.92, 0.14, 0.62, 0.14, clayMat(0xFFF8EE));
+            canopy.position.set(0.32, 0.56, 0.26);
+            g.add(canopy);
+            [[0.02, 0.26], [0.62, 0.26]].forEach(([cx, cz]) => {
+              const col = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.56, 10), clayMat(0xE8DEC8));
+              col.position.set(cx, 0.28, cz);
+              g.add(col);
+            });
+            const neon404 = createRoundedBox(0.58, 0.18, 0.06, 0.03, makeLampGlow(0x9CE8D4));
+            neon404.position.set(-0.28, 1.24, -0.22);
+            g.add(neon404);
+            const dish = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.14, 0.14, 14), clayMat(0xD96B38));
+            dish.position.set(-0.36, 0.09, 0.44);
+            dish.castShadow = true;
+            g.add(dish);
+            break;
+          }
+
+          case 'dist-qianzhen': {
+            const mainTower = createRoundedBox(0.78, 1.38, 0.68, 0.06, clayMat(0xD8CFC2));
+            mainTower.position.set(-0.26, 0.04, -0.18);
+            g.add(mainTower);
+            const skyPool = createRoundedBox(0.92, 0.16, 0.46, 0.05, makeLampGlow(0x74DCFA));
+            skyPool.position.set(0.24, 1.22, -0.12);
+            g.add(skyPool);
+            const barKao = createRoundedBox(0.68, 0.20, 0.52, 0.05, makeLampGlow(0xFFC875));
+            barKao.position.set(-0.26, 1.46, -0.18);
+            g.add(barKao);
+            const icTower = createRoundedBox(0.52, 1.06, 0.52, 0.06, clayMat(0x526E8A));
+            icTower.position.set(0.52, 0.04, 0.34);
+            g.add(icTower);
+            const icGlow = createRoundedBox(0.38, 0.72, 0.55, 0.02, makeLampGlow(0xFFE5A8));
+            icGlow.position.set(0.52, 0.24, 0.34);
+            g.add(icGlow);
+            const yacht = createRoundedBox(0.46, 0.12, 0.20, 0.07, clayMat(0xFFFFFF));
+            yacht.position.set(-0.34, 0.06, 0.54);
+            yacht.rotation.y = 0.32;
+            g.add(yacht);
+            break;
+          }
         }
       }
 
@@ -7514,6 +8043,16 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           </button>
         ` : '');
 
+        const isDistHub = islandId === 'dist-qianjin' || islandId === 'dist-sanmin' || islandId === 'dist-qianzhen';
+        if (isDistHub) {
+          const cgBtn = document.createElement('button');
+          cgBtn.type = 'button';
+          cgBtn.className = 'btn-primary';
+          cgBtn.style.cssText = 'width:100%;margin-top:4px;background:linear-gradient(135deg,#A65C7A,#84425E);';
+          cgBtn.textContent = ui.cgOpenGuideCta;
+          cgBtn.addEventListener('click', () => openCityGuide(islandId.replace('dist-', '')));
+          drawerPolicies.appendChild(cgBtn);
+        }
         const openEvBtn = document.getElementById('btn-drawer-open-events');
         if (openEvBtn) {
           openEvBtn.addEventListener('click', () => openEventsHub());
@@ -7780,6 +8319,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         if (typeof renderEventsHub === 'function' && eventsModal.classList.contains('open')) renderEventsHub();
         if (typeof updateEventsSubBtn === 'function') updateEventsSubBtn();
         if (typeof renderAdminDashboard === 'function' && adminModal.classList.contains('open')) renderAdminDashboard();
+        if (typeof renderCityGuide === 'function' && cityGuideModal.classList.contains('open')) renderCityGuide();
       }
 
       // ==================== 3D PUB CRAWL TRACK + AUTH + CLOUD SYNC ====================
@@ -10184,6 +10724,78 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         showToast(getUI().admToastPassSaved);
       });
 
+      // ==================== KAOHSIUNG 3-DISTRICT GUIDE MODAL ====================
+      const cityGuideModal = document.getElementById('city-guide-modal');
+      let cgDist = 'all';
+      let cgCat = 'all';
+
+      function renderCityGuide() {
+        const ui = getUI();
+        const dict = (I18N[currentLang] && I18N[currentLang].cityVenues) || I18N['zh-TW'].cityVenues;
+        const distLabels = { qianjin: ui.cgDistQianjin, sanmin: ui.cgDistSanmin, qianzhen: ui.cgDistQianzhen };
+        const catLabels = { bar: ui.cgCatBar, dining: ui.cgCatDining, hotel: ui.cgCatHotel };
+
+        document.querySelectorAll('#cg-dist-tabs [data-cg-dist]').forEach((b) => {
+          b.classList.toggle('selected', b.dataset.cgDist === cgDist);
+        });
+        document.querySelectorAll('#cg-cat-tabs [data-cg-cat]').forEach((b) => {
+          b.classList.toggle('selected', b.dataset.cgCat === cgCat);
+        });
+
+        const list = KAOHSIUNG_CITY_VENUES.filter((v) =>
+          (cgDist === 'all' || v.dist === cgDist) && (cgCat === 'all' || v.cat === cgCat)
+        );
+
+        const el = document.getElementById('city-guide-list');
+        el.innerHTML = list.map((v) => {
+          const tx = dict[v.id];
+          const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(v.mapQuery)}`;
+          return `
+            <div class="ev-card">
+              <div class="ev-card-top">
+                <h3 class="ev-title">${tx.name}</h3>
+                <div style="display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;">
+                  <span class="ev-tag">${distLabels[v.dist]}</span>
+                  <span class="ev-tag hot">${catLabels[v.cat]}</span>
+                </div>
+              </div>
+              <div class="ev-meta">
+                <div>📍 ${tx.addr}</div>
+                <div style="margin-top:3px;color:var(--ink);">${tx.desc}</div>
+              </div>
+              <div style="display:flex;justify-content:flex-end;gap:7px;margin-top:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-ghost" style="padding:4px 10px;font-size:11px;" data-cg-fly="${v.islandId}">${ui.cgFlyIsland}</button>
+                <a href="${mapUrl}" target="_blank" rel="noopener" class="btn-primary" style="padding:4px 11px;font-size:11px;text-decoration:none;">${ui.cgOpenMap}</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        el.querySelectorAll('[data-cg-fly]').forEach((b) => {
+          b.addEventListener('click', () => {
+            cityGuideModal.classList.remove('open');
+            selectIsland(b.dataset.cgFly);
+          });
+        });
+      }
+
+      function openCityGuide(dist = 'all', cat = 'all') {
+        cgDist = dist;
+        cgCat = cat;
+        renderCityGuide();
+        cityGuideModal.classList.add('open');
+      }
+
+      document.getElementById('btn-city-guide').addEventListener('click', () => openCityGuide('all', 'all'));
+      document.getElementById('city-guide-close').addEventListener('click', () => cityGuideModal.classList.remove('open'));
+      cityGuideModal.addEventListener('click', (e) => { if (e.target === cityGuideModal) cityGuideModal.classList.remove('open'); });
+      document.querySelectorAll('#cg-dist-tabs [data-cg-dist]').forEach((b) => {
+        b.addEventListener('click', () => { cgDist = b.dataset.cgDist; renderCityGuide(); });
+      });
+      document.querySelectorAll('#cg-cat-tabs [data-cg-cat]').forEach((b) => {
+        b.addEventListener('click', () => { cgCat = b.dataset.cgCat; renderCityGuide(); });
+      });
+
       document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
       });
@@ -10224,6 +10836,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           musicPopover.classList.remove('open');
           eventsModal.classList.remove('open');
           adminModal.classList.remove('open');
+          cityGuideModal.classList.remove('open');
           return;
         }
         const tag = document.activeElement ? document.activeElement.tagName : '';
