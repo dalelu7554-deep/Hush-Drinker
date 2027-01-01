@@ -912,10 +912,458 @@
       font-size: 11.5px;
     }
 
+    /* Pub Crawl & Islander Auth HUD + Modals */
+    .btn-crawl {
+      background: linear-gradient(135deg, #E88142, #D45B2C);
+      color: #FFFBF4 !important;
+      border: 1.5px solid rgba(255, 224, 194, 0.9) !important;
+      box-shadow: 0 6px 18px rgba(212, 91, 44, 0.34);
+    }
+
+    .btn-crawl:hover {
+      background: linear-gradient(135deg, #EF8D4F, #DC6434) !important;
+      transform: translateY(-1px);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #FFE58F;
+      box-shadow: 0 0 0 0 rgba(255, 229, 143, 0.8);
+      animation: dotPulse 1.8s infinite;
+      display: inline-block;
+    }
+
+    @keyframes dotPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 229, 143, 0.8); }
+      70% { box-shadow: 0 0 0 7px rgba(255, 229, 143, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 229, 143, 0); }
+    }
+
+    .btn-auth-logged {
+      background: #2E231D !important;
+      color: #FFFBF4 !important;
+      border-color: rgba(255, 232, 200, 0.5) !important;
+    }
+
+    .auth-count-badge {
+      background: var(--terracotta);
+      color: #FFFBF4;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 2px;
+    }
+
+    /* 3D Race Track Preview Banner */
+    .crawl-banner {
+      position: fixed;
+      top: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 38;
+      background: rgba(46, 35, 29, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #FFFBF4;
+      border: 1.5px solid rgba(255, 214, 153, 0.42);
+      border-radius: 20px;
+      padding: 10px 14px;
+      box-shadow: 0 16px 40px rgba(24, 14, 8, 0.32);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      max-width: calc(100vw - 32px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .crawl-banner.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .crawl-banner-stops {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .stop-chip {
+      border: 1px solid rgba(255, 214, 153, 0.35);
+      background: rgba(255, 251, 244, 0.12);
+      color: #FFFBF4;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .stop-chip:hover {
+      background: #E88142;
+      border-color: #FFD699;
+    }
+
+    /* Form & Passport & Event Cards */
+    .modal-wide {
+      width: 540px;
+    }
+
+    .field-group {
+      margin-bottom: 11px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s ease;
+    }
+
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--terracotta);
+    }
+
+    .avatar-picker {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-opt {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      border: 2px solid var(--border);
+      background: #FFFFFF;
+      font-size: 20px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.18s ease;
+    }
+
+    .avatar-opt.selected {
+      border-color: var(--terracotta);
+      background: #FFF0DF;
+      transform: scale(1.08);
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(217, 107, 56, 0.08);
+      border: 1px solid rgba(217, 107, 56, 0.22);
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink);
+      cursor: pointer;
+      margin: 12px 0;
+    }
+
+    .check-row input {
+      margin-top: 2px;
+      accent-color: var(--terracotta);
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      border: none;
+      background: linear-gradient(135deg, #E27A3E, #C95B2B);
+      color: #FFFBF4;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(201, 91, 43, 0.28);
+      transition: all 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(201, 91, 43, 0.36);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-ghost {
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: #FFF7EC;
+    }
+
+    .passport-card {
+      background: linear-gradient(145deg, #352720, #231813);
+      color: #FFFBF4;
+      border-radius: 20px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 14px 30px rgba(35, 24, 19, 0.28);
+      margin-bottom: 14px;
+    }
+
+    .passport-card::after {
+      content: 'HUSH';
+      position: absolute;
+      right: -8px;
+      bottom: -14px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 56px;
+      font-weight: 700;
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .passport-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .passport-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 251, 244, 0.14);
+      border: 1.5px solid rgba(255, 214, 153, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 251, 244, 0.14);
+      color: #FFE4B5;
+      margin-top: 8px;
+    }
+
+    .event-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(118, 100, 88, 0.14);
+      border-radius: 18px;
+      padding: 14px 15px;
+      margin-bottom: 11px;
+      box-shadow: 0 4px 14px rgba(56, 36, 20, 0.05);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .event-card:hover {
+      border-color: rgba(217, 107, 56, 0.42);
+    }
+
+    .event-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .event-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #FFF1DF;
+      color: var(--terracotta);
+      white-space: nowrap;
+    }
+
+    .event-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .event-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-bottom: 9px;
+    }
+
+    .event-route-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .route-mini {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #F7EFE3;
+      color: var(--ink);
+    }
+
+    .event-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .spots-bar {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--sage);
+    }
+
+    /* Digital Race Bib / Wristband Ticket */
+    .bib-card {
+      background: linear-gradient(145deg, #FFF5E4, #FDE3C2);
+      border: 2px dashed #D96B38;
+      border-radius: 22px;
+      padding: 18px;
+      position: relative;
+      box-shadow: 0 12px 28px rgba(217, 107, 56, 0.18);
+    }
+
+    .bib-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1.5px dashed rgba(217, 107, 56, 0.35);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+    }
+
+    .bib-number {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--terracotta);
+      letter-spacing: 0.04em;
+    }
+
+    .bib-body {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bib-qr {
+      width: 78px;
+      height: 78px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 6px;
+      border: 1px solid rgba(46, 35, 29, 0.14);
+      flex-shrink: 0;
+    }
+
+    .code-snippet {
+      background: #241C18;
+      color: #F8E8D4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      border-radius: 12px;
+      overflow-x: auto;
+      max-height: 160px;
+      white-space: pre;
+      margin-top: 6px;
+    }
+
+    .app-toast {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #2E231D;
+      color: #FFFBF4;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 95;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 10px 28px rgba(24, 14, 8, 0.3);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .app-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media (max-width: 768px) {
       .lang-pill .btn-pill {
         padding: 5px 8px;
         font-size: 11px;
+      }
+      .crawl-banner {
+        top: 130px;
+        padding: 8px 11px;
+        font-size: 11.5px;
+      }
+      .bib-body {
+        flex-direction: column;
+        align-items: flex-start;
       }
       .brand-card {
         padding: 9px 12px;
@@ -1015,8 +1463,26 @@
       <button class="btn-pill btn-standalone" id="btn-matcher" data-i18n="btnMatcher" data-i18n-title="btnMatcherTitle" title="體驗小聲點無酒單客製調酒">
         🍸 3秒客製特調
       </button>
+
+      <button class="btn-pill btn-standalone btn-crawl" id="btn-crawl" data-i18n-title="btnCrawlTitle" title="鹽埕微醺酒精路跑活動與報名">
+        <span class="pulse-dot"></span><span data-i18n="btnCrawl">🏃 酒精路跑</span>
+      </button>
+
+      <button class="btn-pill btn-standalone" id="btn-auth" data-i18n-title="btnAuthTitle" title="登島者護照登入">
+        <span id="btn-auth-label">🪪 登島登入</span>
+      </button>
     </div>
   </header>
+
+  <!-- 3D Pub Crawl Track Preview Banner -->
+  <div class="crawl-banner" id="crawl-banner">
+    <span style="font-weight:900;color:#FFD699;" id="crawl-banner-title">🏃 賽道預覽</span>
+    <div class="crawl-banner-stops" id="crawl-banner-stops"></div>
+    <button class="btn-primary" id="crawl-banner-join" style="padding:6px 12px;font-size:11.5px;" data-i18n="crawlBannerJoin">立即報名此場</button>
+    <button class="btn-ghost" id="crawl-banner-exit" style="padding:5px 10px;font-size:11.5px;background:rgba(255,255,255,0.14);color:#FFFBF4;border-color:rgba(255,255,255,0.3);" data-i18n="crawlBannerExit">結束預覽</button>
+  </div>
+
+  <div class="app-toast" id="app-toast"></div>
 
   <!-- Bottom HUD -->
   <footer class="hud-bottom">
@@ -1163,6 +1629,237 @@
         <strong>快捷鍵操作：</strong><br />
         <code>← / →</code> 切換島嶼・<code>L</code> 切換協作線・<code>R</code> 重設鏡頭・<code>Esc</code> 關閉視窗
       </div>
+    </div>
+  </div>
+
+  <!-- Islander Passport Login Modal -->
+  <div class="modal-backdrop" id="auth-modal">
+    <div class="modal-card modal-wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h2 data-i18n="authTitle">🪪 登島者微醺護照</h2>
+        <button class="drawer-close" id="auth-close">✕</button>
+      </div>
+      <p class="modal-sub" id="auth-sub" data-i18n="authSub">登入專屬微醺護照，即可報名鹽埕酒精路跑、領取電子號碼布並同步雲端紀錄。</p>
+
+      <!-- Logged-out Login Form -->
+      <form id="auth-form">
+        <div class="field-group">
+          <label class="field-label" data-i18n="authAvatarLabel">選擇你的微醺頭像</label>
+          <div class="avatar-picker" id="avatar-picker">
+            <button type="button" class="avatar-opt selected" data-avatar="🥃">🥃</button>
+            <button type="button" class="avatar-opt" data-avatar="🍸">🍸</button>
+            <button type="button" class="avatar-opt" data-avatar="🫖">🫖</button>
+            <button type="button" class="avatar-opt" data-avatar="🍊">🍊</button>
+            <button type="button" class="avatar-opt" data-avatar="🍗">🍗</button>
+            <button type="button" class="avatar-opt" data-avatar="🌊">🌊</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="auth-name" data-i18n="authNameLabel">登島暱稱 *</label>
+          <input class="field-input" id="auth-name" type="text" required maxlength="24" placeholder="例如：鹽埕微醺王 / Alex" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="auth-email" data-i18n="authEmailLabel">Email（接收號碼布與雲端同步用）*</label>
+          <input class="field-input" id="auth-email" type="email" required placeholder="you@example.com" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="auth-phone" data-i18n="authPhoneLabel">手機號碼（報到聯絡用，選填）</label>
+          <input class="field-input" id="auth-phone" type="tel" maxlength="20" placeholder="09xx-xxx-xxx" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="auth-vibe" data-i18n="authVibeLabel">你的微醺稱號</label>
+          <select class="field-select" id="auth-vibe">
+            <option value="explorer" data-i18n="vibeExplorer">鹽埕微醺探險家</option>
+            <option value="tea" data-i18n="vibeTea">台灣茶酒品飲師</option>
+            <option value="foodie" data-i18n="vibeFoodie">外食鹽酥雞外交官</option>
+            <option value="mocktail" data-i18n="vibeMocktail">零酒精安全駕駛官</option>
+          </select>
+        </div>
+        <label class="check-row">
+          <input type="checkbox" id="auth-adult" />
+          <span data-i18n="authAdultCheck">我已年滿 18 歲，瞭解理性飲酒原則（未滿 18 歲僅限報名無酒精組別；酒後絕不開車）。</span>
+        </label>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <button type="button" class="btn-ghost" id="btn-open-cloud-from-login" data-i18n="btnCloudSettings">☁️ 雲端串接設定</button>
+          <button type="submit" class="btn-primary" id="auth-submit-btn" data-i18n="authSubmit">🪪 領取護照並登島</button>
+        </div>
+      </form>
+
+      <!-- Logged-in Passport View -->
+      <div id="passport-view" style="display:none;">
+        <div class="passport-card">
+          <div class="passport-top">
+            <div class="passport-avatar" id="pp-avatar">🥃</div>
+            <div>
+              <div style="font-family:'Fredoka',sans-serif;font-size:11px;letter-spacing:0.12em;color:#FFD699;" id="pp-id">HUSH-0001</div>
+              <div style="font-size:18px;font-weight:900;" id="pp-name"></div>
+              <div style="font-size:12px;opacity:0.82;" id="pp-meta"></div>
+            </div>
+          </div>
+          <div class="sync-pill" id="pp-sync-pill">💾 本地 Demo 模式</div>
+        </div>
+
+        <div class="section-heading" style="margin-top:10px;">
+          <span data-i18n="ppMyRuns">我的酒精路跑報名</span>
+          <span id="pp-run-count">0</span>
+        </div>
+        <div id="pp-runs-list"></div>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:16px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-ghost" id="btn-open-cloud" data-i18n="btnCloudSettings">☁️ 雲端串接設定</button>
+            <button type="button" class="btn-ghost" id="btn-go-crawl" data-i18n="btnGoCrawl">🏃 查看路跑場次</button>
+          </div>
+          <button type="button" class="btn-ghost" id="btn-logout" style="color:#B93E2A;" data-i18n="btnLogout">登出護照</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pub Crawl Events & Registration & Digital Bib Modal -->
+  <div class="modal-backdrop" id="crawl-modal">
+    <div class="modal-card modal-wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h2 id="crawl-modal-title" data-i18n="crawlTitle">🏃 鹽埕微醺酒精路跑</h2>
+        <button class="drawer-close" id="crawl-close">✕</button>
+      </div>
+      <p class="modal-sub" id="crawl-modal-sub" data-i18n="crawlSub">不定期舉辦的鹽埕小島巡禮！選擇場次預覽 3D 發光賽道，登入護照即可免費預約報名並領取電子號碼布。</p>
+
+      <!-- View 1: Event List -->
+      <div id="crawl-list-view">
+        <div id="crawl-events-container"></div>
+        <div style="font-size:11.5px;color:var(--ink-muted);line-height:1.5;margin-top:6px;" data-i18n="crawlSafetyNote">
+          ⚠️ 理性飲酒提醒：禁止酒駕・未滿 18 歲請勿飲酒；所有場次均備有「無酒精友善組」與捷運鹽埕埔返家動線。
+        </div>
+      </div>
+
+      <!-- View 2: Registration Form -->
+      <form id="crawl-reg-view" style="display:none;">
+        <div style="margin-bottom:12px;">
+          <button type="button" class="btn-ghost" id="crawl-reg-back" style="padding:5px 11px;font-size:11.5px;" data-i18n="crawlBackList">← 返回場次列表</button>
+        </div>
+        <div class="event-card" id="crawl-reg-summary" style="background:#FFF8EE;"></div>
+
+        <div class="field-group">
+          <label class="field-label" data-i18n="crawlDivLabel">選擇參賽組別 *</label>
+          <div class="choice-grid" id="crawl-division-grid">
+            <button type="button" class="choice-chip selected" data-div="chill" data-i18n="divChill">🚶 微醺散步組</button>
+            <button type="button" class="choice-chip" data-div="strong" data-i18n="divStrong">🔥 重酒感挑戰組</button>
+            <button type="button" class="choice-chip" data-div="zero" data-i18n="divZero">🍹 無酒精友善組</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="crawl-note" data-i18n="crawlNoteLabel">口味許願／帶什麼外食／過敏備註（選填）</label>
+          <input class="field-input" id="crawl-note" type="text" maxlength="120" placeholder="例如：想喝烏龍茶酒、會帶鹽酥雞一起分食！" />
+        </div>
+
+        <label class="check-row">
+          <input type="checkbox" id="crawl-confirm-age" required />
+          <span data-i18n="crawlConfirmAge">我確認遵守理性飲酒規範：含酒精組別須年滿 18 歲且絕不酒駕，並同意活動現場核對登島電子號碼布。</span>
+        </label>
+
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:10px;">
+          <button type="submit" class="btn-primary" id="crawl-submit-btn" data-i18n="crawlSubmit">🎟️ 確認報名並領取電子號碼布</button>
+        </div>
+      </form>
+
+      <!-- View 3: Digital Race Bib / Wristband -->
+      <div id="crawl-bib-view" style="display:none;">
+        <div style="margin-bottom:12px;">
+          <button type="button" class="btn-ghost" id="crawl-bib-back" style="padding:5px 11px;font-size:11.5px;" data-i18n="crawlBackList">← 返回場次列表</button>
+        </div>
+        <div class="bib-card" id="crawl-bib-card"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:14px;">
+          <button type="button" class="btn-ghost" id="crawl-bib-cancel" style="color:#B93E2A;" data-i18n="crawlCancelReg">取消此場報名</button>
+          <button type="button" class="btn-primary" id="crawl-bib-preview3d" data-i18n="crawlPreviewTrack">🗺️ 在 3D 島嶼檢視賽道</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloud Sync Settings Modal (Supabase + Google Sheets Webhook) -->
+  <div class="modal-backdrop" id="cloud-modal">
+    <div class="modal-card modal-wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h2 data-i18n="cloudTitle">☁️ 真實收單雲端串接（Supabase / Sheets）</h2>
+        <button class="drawer-close" id="cloud-close">✕</button>
+      </div>
+      <p class="modal-sub" data-i18n="cloudSub">填入您的 Supabase 或 Google Sheets Apps Script Webhook 即可啟用跨裝置真實報名收單；未填入時自動使用本地 Demo 模式。</p>
+
+      <form id="cloud-form">
+        <div class="field-group">
+          <label class="field-label" for="cfg-sb-url">Supabase Project URL</label>
+          <input class="field-input" id="cfg-sb-url" type="url" placeholder="https://xxxx.supabase.co" />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cfg-sb-key">Supabase Anon Public Key</label>
+          <input class="field-input" id="cfg-sb-key" type="text" placeholder="eyJhbGciOiJIUzI1NiIs..." />
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="cfg-gs-url">Google Sheets Apps Script Web App URL</label>
+          <input class="field-input" id="cfg-gs-url" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0;">
+          <button type="button" class="btn-ghost" id="btn-cloud-clear" data-i18n="cloudClear">清除設定（回 Demo 模式）</button>
+          <button type="submit" class="btn-primary" data-i18n="cloudSave">💾 儲存並啟用雲端同步</button>
+        </div>
+      </form>
+
+      <details style="margin-top:10px;">
+        <summary style="font-size:12px;font-weight:800;cursor:pointer;color:var(--terracotta);" data-i18n="cloudSqlSummary">📋 展開／複製 Supabase 建表 SQL</summary>
+        <div class="code-snippet" id="snippet-sql">create table if not exists islanders (
+  islander_id text primary key,
+  nickname text not null,
+  email text not null,
+  phone text,
+  avatar text,
+  vibe text,
+  is_adult boolean default true,
+  updated_at timestamptz default now()
+);
+
+create table if not exists pub_crawl_registrations (
+  bib_no text primary key,
+  event_id text not null,
+  islander_id text not null,
+  nickname text not null,
+  email text not null,
+  phone text,
+  division text not null,
+  note text,
+  status text default 'confirmed',
+  created_at timestamptz default now()
+);
+
+alter table islanders enable row level security;
+alter table pub_crawl_registrations enable row level security;
+create policy "public_upsert_islanders" on islanders for all using (true) with check (true);
+create policy "public_all_regs" on pub_crawl_registrations for all using (true) with check (true);</div>
+        <button type="button" class="btn-ghost" id="btn-copy-sql" style="margin-top:6px;padding:5px 10px;font-size:11.5px;" data-i18n="cloudCopy">📋 一鍵複製</button>
+      </details>
+
+      <details style="margin-top:10px;">
+        <summary style="font-size:12px;font-weight:800;cursor:pointer;color:var(--terracotta);" data-i18n="cloudGsSummary">📊 展開／複製 Google Apps Script Webhook 程式碼</summary>
+        <div class="code-snippet" id="snippet-gs">function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var data = JSON.parse(e.postData.contents);
+  var sheetName = data.type === 'islander' ? 'Islanders' : 'PubCrawl';
+  var sheet = ss.getSheetByName(sheetName) || ss.insertSheet(sheetName);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(data.type === 'islander'
+      ? ['Timestamp','IslanderID','Nickname','Email','Phone','Avatar','Vibe','Adult']
+      : ['Timestamp','Action','BibNo','EventID','EventTitle','IslanderID','Nickname','Email','Phone','Division','Note']);
+  }
+  if (data.type === 'islander') {
+    sheet.appendRow([new Date(), data.islander_id, data.nickname, data.email, data.phone || '', data.avatar, data.vibe, data.is_adult]);
+  } else {
+    sheet.appendRow([new Date(), data.action || 'register', data.bib_no, data.event_id, data.event_title, data.islander_id, data.nickname, data.email, data.phone || '', data.division, data.note || '']);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
+}</div>
+        <button type="button" class="btn-ghost" id="btn-copy-gs" style="margin-top:6px;padding:5px 10px;font-size:11.5px;" data-i18n="cloudCopy">📋 一鍵複製</button>
+      </details>
     </div>
   </div>
 
@@ -2269,6 +2966,437 @@
         ]
       }
     };
+
+    // ==================== PUB CRAWL EVENTS & CLOUD CONFIG & EXTRA 4-LANG I18N ====================
+    // Optional: Hardcode your Supabase / Google Sheets Apps Script URL here for all GitHub Pages visitors
+    const CLOUD_DEFAULTS = {
+      supabaseUrl: '',
+      supabaseAnonKey: '',
+      googleSheetsUrl: ''
+    };
+
+    const PUB_CRAWL_EVENTS = [
+      {
+        id: 'run-love-river',
+        code: 'R1',
+        route: ['mrt-yancheng', 'love-river', 'byof', 'vessels', 'center'],
+        capacity: 24,
+        baseBooked: 14,
+        trackColor: 0xFF7B3B
+      },
+      {
+        id: 'run-kpmc-after',
+        code: 'R2',
+        route: ['kpmc', 'love-river', 'delivery', 'bespoke', 'center'],
+        capacity: 20,
+        baseBooked: 12,
+        trackColor: 0xF5B642
+      },
+      {
+        id: 'run-tea-chill',
+        code: 'R3',
+        route: ['tea-fruit', 'mocktail', 'smoke-free', 'cozy-lounge', 'center'],
+        capacity: 18,
+        baseBooked: 9,
+        trackColor: 0x62C3A5
+      }
+    ];
+
+    const EXTRA_I18N = {
+      'zh-TW': {
+        ui: {
+          btnCrawl: '🏃 酒精路跑',
+          btnCrawlTitle: '鹽埕微醺酒精路跑活動與報名',
+          btnAuthTitle: '登島者護照登入',
+          btnAuthLogin: '🪪 登島登入',
+          crawlBannerJoin: '立即報名此場',
+          crawlBannerExit: '結束預覽',
+          authTitle: '🪪 登島者微醺護照',
+          authSub: '登入專屬微醺護照，即可報名鹽埕酒精路跑、領取電子號碼布並同步雲端紀錄。',
+          authAvatarLabel: '選擇你的微醺頭像',
+          authNameLabel: '登島暱稱 *',
+          authEmailLabel: 'Email（接收號碼布與雲端同步用）*',
+          authPhoneLabel: '手機號碼（報到聯絡用，選填）',
+          authVibeLabel: '你的微醺稱號',
+          vibeExplorer: '鹽埕微醺探險家',
+          vibeTea: '台灣茶酒品飲師',
+          vibeFoodie: '外食鹽酥雞外交官',
+          vibeMocktail: '零酒精安全駕駛官',
+          authAdultCheck: '我已年滿 18 歲，瞭解理性飲酒原則（未滿 18 歲僅限報名無酒精組別；酒後絕不開車）。',
+          btnCloudSettings: '☁️ 雲端串接設定',
+          authSubmit: '🪪 領取護照並登島',
+          ppMyRuns: '我的酒精路跑報名',
+          ppNoRuns: '尚未報名任何酒精路跑場次，去看看最新鹽埕夜跑路線吧！',
+          btnGoCrawl: '🏃 查看路跑場次',
+          btnLogout: '登出護照',
+          crawlTitle: '🏃 鹽埕微醺酒精路跑',
+          crawlSub: '不定期舉辦的鹽埕小島巡禮！選擇場次預覽 3D 發光賽道，登入護照即可免費預約報名並領取電子號碼布。',
+          crawlSafetyNote: '⚠️ 理性飲酒提醒：禁止酒駕・未滿 18 歲請勿飲酒；所有場次均備有「無酒精友善組」與捷運鹽埕埔返家動線。',
+          crawlBackList: '← 返回場次列表',
+          crawlDivLabel: '選擇參賽組別 *',
+          divChill: '🚶 微醺散步組',
+          divStrong: '🔥 重酒感挑戰組',
+          divZero: '🍹 無酒精友善組',
+          crawlNoteLabel: '口味許願／帶什麼外食／過敏備註（選填）',
+          crawlConfirmAge: '我確認遵守理性飲酒規範：含酒精組別須年滿 18 歲且絕不酒駕，並同意活動現場核對登島電子號碼布。',
+          crawlSubmit: '🎟️ 確認報名並領取電子號碼布',
+          crawlCancelReg: '取消此場報名',
+          crawlPreviewTrack: '🗺️ 在 3D 島嶼檢視賽道',
+          crawlBtnPreview: '🗺️ 3D 賽道',
+          crawlBtnJoin: '立即報名',
+          crawlBtnViewBib: '🎟️ 查看號碼布',
+          crawlBtnFull: '名額已滿',
+          crawlSpotsLeft: (left, cap) => `剩餘 ${left} / ${cap} 名額`,
+          crawlRegisteredTag: '✅ 已報名',
+          crawlAdultWarn: '含酒精組別須於護照確認年滿 18 歲，或改選「無酒精友善組」。',
+          bibTitle: 'HUSH 微醺路跑・電子號碼布',
+          bibRunner: '登島跑者',
+          bibDivision: '參賽組別',
+          bibSchedule: '集合時間',
+          bibRoute: '5 站巡禮路線',
+          bibNote: '備註',
+          bibCheckinHint: '報到時於五福四路 11 號出示此號碼布',
+          syncDemo: '💾 本地 Demo 模式（可於設定串接雲端）',
+          syncBoth: '☁️ Supabase + 📊 Sheets 雙雲端已連線',
+          syncSupabase: '☁️ Supabase 雲端資料庫已連線',
+          syncSheets: '📊 Google Sheets Webhook 已連線',
+          cloudTitle: '☁️ 真實收單雲端串接（Supabase / Sheets）',
+          cloudSub: '填入您的 Supabase 或 Google Sheets Apps Script Webhook 即可啟用跨裝置真實報名收單；未填入時自動使用本地 Demo 模式。',
+          cloudClear: '清除設定（回 Demo 模式）',
+          cloudSave: '💾 儲存並啟用雲端同步',
+          cloudSqlSummary: '📋 展開／複製 Supabase 建表 SQL',
+          cloudGsSummary: '📊 展開／複製 Google Apps Script Webhook 程式碼',
+          cloudCopy: '📋 一鍵複製',
+          toastLoggedIn: '🪪 登島成功！歡迎來到 HUSH 微醺島',
+          toastLoggedOut: '👋 已登出微醺護照',
+          toastRegSuccess: '🎟️ 報名成功！專屬電子號碼布已發行',
+          toastRegCancelled: '已取消該場次報名',
+          toastCloudSaved: '☁️ 雲端串接設定已儲存！',
+          toastCloudCleared: '💾 已切回本地 Demo 模式',
+          toastCopied: '📋 已複製到剪貼簿！',
+          toastLoginFirst: '請先登入登島護照，即可一鍵完成路跑報名！',
+          mascotTrackLine: '跟著發光跑道走！五站巡禮最後在五福四路 11 號乾杯衝線 🏁'
+        },
+        crawlEvents: {
+          'run-love-river': {
+            badge: '🔥 熱門場次',
+            title: '愛河微醺夜跑・鹽埕五站巡禮',
+            schedule: '每週五 20:30 集合｜捷運鹽埕埔 O2 → 五福四路 11 號',
+            desc: '從捷運站出發沿著愛河夜色慢步，順路打包鹽埕鹽酥雞，最後在小聲點以茶壺特調乾杯衝線！'
+          },
+          'run-kpmc-after': {
+            badge: '🎵 演唱會限定',
+            title: '高流散場接力・港灣調酒夜跑',
+            schedule: '每月雙週六 21:30 集合｜高流海音館 → 五福四路 11 號',
+            desc: '專為高流與駁二散場設計的港灣微醺接力！一路收集外送宵夜靈感，最後挑戰調酒師即興音樂特調。'
+          },
+          'run-tea-chill': {
+            badge: '🌿 零負擔友善',
+            title: '茶果＆無酒精慢跑・鹽埕散步團',
+            schedule: '每週日 19:30 集合｜鹽埕茶果散步圈 → 沙發談心終點',
+            desc: '不拼酒量只拼風味！主打台灣高山茶酒與華麗無酒精 Mocktail，在全店禁菸的復古沙發區輕鬆完賽。'
+          }
+        }
+      },
+      en: {
+        ui: {
+          btnCrawl: '🏃 Pub Crawl',
+          btnCrawlTitle: 'Yancheng Pub Crawl events & registration',
+          btnAuthTitle: 'Islander Passport Login',
+          btnAuthLogin: '🪪 Islander Login',
+          crawlBannerJoin: 'Register Now',
+          crawlBannerExit: 'Exit Preview',
+          authTitle: '🪪 Islander Passport',
+          authSub: 'Sign in for your HUSH Passport to join Yancheng Pub Crawls, claim your digital race bib, and sync to cloud.',
+          authAvatarLabel: 'Choose your bar avatar',
+          authNameLabel: 'Nickname *',
+          authEmailLabel: 'Email (for bib & cloud sync) *',
+          authPhoneLabel: 'Mobile Phone (optional check-in contact)',
+          authVibeLabel: 'Your Islander Title',
+          vibeExplorer: 'Yancheng Night Explorer',
+          vibeTea: 'Taiwan Tea-Cocktail Connoisseur',
+          vibeFoodie: 'Fried-Chicken Pairing Diplomat',
+          vibeMocktail: 'Zero-Proof Designated Captain',
+          authAdultCheck: 'I am 18+ and agree to drink responsibly (under-18 guests may only join Zero-Proof; never drink and drive).',
+          btnCloudSettings: '☁️ Cloud Sync Setup',
+          authSubmit: '🪪 Claim Passport & Enter',
+          ppMyRuns: 'My Pub Crawl Registrations',
+          ppNoRuns: 'No pub crawls registered yet—explore upcoming Yancheng routes!',
+          btnGoCrawl: '🏃 Browse Pub Crawls',
+          btnLogout: 'Sign Out',
+          crawlTitle: '🏃 Yancheng Pub Crawl',
+          crawlSub: 'Pop-up island-hopping cocktail runs across Yancheng! Preview glowing 3D routes and register with your passport.',
+          crawlSafetyNote: '⚠️ Drink Responsibly: 18+ for alcohol · Never drink & drive · Every event includes a Zero-Proof division & walkable MRT return.',
+          crawlBackList: '← Back to Events',
+          crawlDivLabel: 'Select Division *',
+          divChill: '🚶 Light Sipper Stroll',
+          divStrong: '🔥 Spirit Challenger',
+          divZero: '🍹 Zero-Proof Runner',
+          crawlNoteLabel: 'Flavor wish / snacks you’ll bring / allergies (optional)',
+          crawlConfirmAge: 'I agree to responsible drinking rules (18+ for alcoholic divisions, zero drunk driving) and digital bib check-in.',
+          crawlSubmit: '🎟️ Confirm & Issue Digital Bib',
+          crawlCancelReg: 'Cancel Registration',
+          crawlPreviewTrack: '🗺️ View 3D Race Route',
+          crawlBtnPreview: '🗺️ 3D Route',
+          crawlBtnJoin: 'Register',
+          crawlBtnViewBib: '🎟️ View Race Bib',
+          crawlBtnFull: 'Sold Out',
+          crawlSpotsLeft: (left, cap) => `${left} / ${cap} spots left`,
+          crawlRegisteredTag: '✅ Registered',
+          crawlAdultWarn: 'Alcoholic divisions require 18+ confirmation on your passport, or choose Zero-Proof Runner.',
+          bibTitle: 'HUSH PUB CRAWL · DIGITAL BIB',
+          bibRunner: 'Runner',
+          bibDivision: 'Division',
+          bibSchedule: 'Schedule',
+          bibRoute: '5-Stop Route',
+          bibNote: 'Note',
+          bibCheckinHint: 'Show this bib at No. 11 Wufu 4th Rd for check-in',
+          syncDemo: '💾 Local Demo Mode (Cloud sync ready)',
+          syncBoth: '☁️ Supabase + 📊 Google Sheets Active',
+          syncSupabase: '☁️ Supabase Database Connected',
+          syncSheets: '📊 Google Sheets Webhook Connected',
+          cloudTitle: '☁️ Cloud Sync Setup (Supabase / Sheets)',
+          cloudSub: 'Enter your Supabase or Google Sheets Apps Script Webhook URL for real cross-device sign-ups; leave blank for local Demo Mode.',
+          cloudClear: 'Clear (Back to Demo Mode)',
+          cloudSave: '💾 Save & Enable Sync',
+          cloudSqlSummary: '📋 View / Copy Supabase SQL Schema',
+          cloudGsSummary: '📊 View / Copy Google Apps Script Webhook',
+          cloudCopy: '📋 Copy Code',
+          toastLoggedIn: '🪪 Welcome aboard HUSH Island!',
+          toastLoggedOut: '👋 Signed out of Islander Passport',
+          toastRegSuccess: '🎟️ Registered! Your digital race bib is ready',
+          toastRegCancelled: 'Registration cancelled',
+          toastCloudSaved: '☁️ Cloud sync settings saved!',
+          toastCloudCleared: '💾 Switched back to Local Demo Mode',
+          toastCopied: '📋 Copied to clipboard!',
+          toastLoginFirst: 'Sign in to your Islander Passport first to register!',
+          mascotTrackLine: 'Follow the glowing track—5 stops finishing with a toast at No. 11 Wufu 4th Rd! 🏁'
+        },
+        crawlEvents: {
+          'run-love-river': {
+            badge: '🔥 Most Popular',
+            title: 'Love River Night Crawl · 5-Stop Loop',
+            schedule: 'Fridays 20:30 | MRT Yanchengpu O2 → No. 11 Wufu 4th Rd',
+            desc: 'Stroll from MRT O2 along Love River lights, grab crispy Yancheng street snacks, and finish with a teapot cocktail toast!'
+          },
+          'run-kpmc-after': {
+            badge: '🎵 Concert Special',
+            title: 'KPMC After-Show Harbor Relay',
+            schedule: '2nd & 4th Saturdays 21:30 | KPMC Harbor → No. 11 Wufu 4th Rd',
+            desc: 'Designed for post-concert energy! Follow the bay skyline, gather late-night bites, and challenge the bartender to a live-music bespoke drink.'
+          },
+          'run-tea-chill': {
+            badge: '🌿 Zero-Proof Friendly',
+            title: 'Tea-Fruit & Mocktail Slow Stroll',
+            schedule: 'Sundays 19:30 | Tea-Fruit Loop → Cozy Smoke-Free Lounge',
+            desc: 'All about aroma, never about rushing—high-mountain tea pours and crafted mocktails finishing in the smoke-free retro sofa lounge.'
+          }
+        }
+      },
+      ja: {
+        ui: {
+          btnCrawl: '🏃 ほろ酔いラン',
+          btnCrawlTitle: '塩埕ほろ酔いアルコールラン申込',
+          btnAuthTitle: '上陸パスポートログイン',
+          btnAuthLogin: '🪪 上陸ログイン',
+          crawlBannerJoin: 'この回に申し込む',
+          crawlBannerExit: 'プレビュー終了',
+          authTitle: '🪪 上陸者ほろ酔いパスポート',
+          authSub: '専用パスポートにログインして、塩埕ほろ酔いランの参加登録や電子ゼッケン発行・クラウド同期が使えます。',
+          authAvatarLabel: 'アバターを選択',
+          authNameLabel: 'ニックネーム *',
+          authEmailLabel: 'メールアドレス（ゼッケン・同期用）*',
+          authPhoneLabel: '携帯番号（当日連絡用・任意）',
+          authVibeLabel: 'あなたの称号',
+          vibeExplorer: '塩埕ほろ酔い探検家',
+          vibeTea: '台湾茶カクテル愛好家',
+          vibeFoodie: '持ち込み鹽酥雞マスター',
+          vibeMocktail: 'ノンアル安全運転キャプテン',
+          authAdultCheck: '18歳以上であり、適正飲酒を守ります（18歳未満はノンアル部門のみ参加可能・飲酒運転厳禁）。',
+          btnCloudSettings: '☁️ クラウド連携設定',
+          authSubmit: '🪪 パスポート発行して上陸',
+          ppMyRuns: '参加登録済みのラン',
+          ppNoRuns: 'まだ参加登録がありません。開催中の塩埕ルートをチェックしよう！',
+          btnGoCrawl: '🏃 開催一覧を見る',
+          btnLogout: 'ログアウト',
+          crawlTitle: '🏃 塩埕ほろ酔いアルコールラン',
+          crawlSub: '不定期開催の塩埕アイランド巡り！3D発光コースをプレビューして、パスポートから簡単エントリー＆電子ゼッケン発行。',
+          crawlSafetyNote: '⚠️ 適正飲酒のお願い：18歳未満の飲酒・飲酒運転は厳禁です。全回ノンアルコール部門＆MRT塩埕埔駅アクセス完備。',
+          crawlBackList: '← 開催一覧へ戻る',
+          crawlDivLabel: '参加部門を選択 *',
+          divChill: '🚶 ほろ酔い散歩部門',
+          divStrong: '🔥 しっかり挑戦部門',
+          divZero: '🍹 ノンアル歓迎部門',
+          crawlNoteLabel: '好みの味・持ち込み夜食・アレルギー等（任意）',
+          crawlConfirmAge: '適正飲酒ルール（アルコール部門は18歳以上・飲酒運転禁止）および電子ゼッケン受付に同意します。',
+          crawlSubmit: '🎟️ 申込確定＆電子ゼッケン発行',
+          crawlCancelReg: '参加をキャンセル',
+          crawlPreviewTrack: '🗺️ 3D島でコースを見る',
+          crawlBtnPreview: '🗺️ 3Dコース',
+          crawlBtnJoin: '参加申込',
+          crawlBtnViewBib: '🎟️ ゼッケン表示',
+          crawlBtnFull: '満員御礼',
+          crawlSpotsLeft: (left, cap) => `残り ${left} / ${cap} 名`,
+          crawlRegisteredTag: '✅ 申込済み',
+          crawlAdultWarn: 'アルコール部門はパスポートで18歳以上確認が必要です（またはノンアル部門を選択してください）。',
+          bibTitle: 'HUSH ほろ酔いラン・電子ゼッケン',
+          bibRunner: 'ランナー',
+          bibDivision: '参加部門',
+          bibSchedule: '集合日時',
+          bibRoute: '5スポット巡礼コース',
+          bibNote: 'メモ',
+          bibCheckinHint: '受付時に五福四路 11 号でこのゼッケンをご提示ください',
+          syncDemo: '💾 ローカルデモモード（クラウド設定可）',
+          syncBoth: '☁️ Supabase + 📊 Sheets 両方接続中',
+          syncSupabase: '☁️ Supabase データベース接続中',
+          syncSheets: '📊 Google Sheets Webhook 接続中',
+          cloudTitle: '☁️ クラウド収単連携（Supabase / Sheets）',
+          cloudSub: 'Supabase または Google Sheets Apps Script URL を入力すると実運用同期が有効になります（未入力時はローカルデモ）。',
+          cloudClear: '設定クリア（デモへ戻す）',
+          cloudSave: '💾 保存してクラウド同期を有効化',
+          cloudSqlSummary: '📋 Supabase テーブル作成 SQL を表示／コピー',
+          cloudGsSummary: '📊 Google Apps Script Webhook コードを表示／コピー',
+          cloudCopy: '📋 ワンクリックコピー',
+          toastLoggedIn: '🪪 上陸完了！HUSH ほろ酔い島へようこそ',
+          toastLoggedOut: '👋 ログアウトしました',
+          toastRegSuccess: '🎟️ 申込完了！専用電子ゼッケンを発行しました',
+          toastRegCancelled: '参加登録をキャンセルしました',
+          toastCloudSaved: '☁️ クラウド連携設定を保存しました！',
+          toastCloudCleared: '💾 ローカルデモモードに戻しました',
+          toastCopied: '📋 クリップボードにコピーしました！',
+          toastLoginFirst: 'まずは上陸パスポートにログインしてね！',
+          mascotTrackLine: '光るコースに沿って5スポット巡礼！ゴールは五福四路 11 号で乾杯だ 🏁'
+        },
+        crawlEvents: {
+          'run-love-river': {
+            badge: '🔥 一番人気',
+            title: '愛河ナイトほろ酔いラン・塩埕5巡り',
+            schedule: '毎週金曜 20:30 集合｜MRT塩埕埔駅 O2 → 五福四路 11 号',
+            desc: '愛河の夜景を眺めながら塩埕の唐揚げを調達し、ゴールは小聲點の茶壺カクテルで乾杯！'
+          },
+          'run-kpmc-after': {
+            badge: '🎵 ライブ限定',
+            title: '高流アフター・ハーバー調酒リレー',
+            schedule: '第2・4土曜 21:30 集合｜高流音楽中心 → 五福四路 11 号',
+            desc: '高流ライブ後の余韻そのまま港湾ルートを巡り、最後は演奏曲イメージの即興カクテルに挑戦！'
+          },
+          'run-tea-chill': {
+            badge: '🌿 ノンアル歓迎',
+            title: '台湾茶果＆ノンアルゆったり散歩団',
+            schedule: '毎週日曜 19:30 集合｜茶果ラボ巡り → 禁煙ソファゴール',
+            desc: '強さより香りを楽しむリラックス回！台湾茶カクテル＆本格モクテルで気軽に完走しよう。'
+          }
+        }
+      },
+      ko: {
+        ui: {
+          btnCrawl: '🏃 술런(Pub Crawl)',
+          btnCrawlTitle: '옌청 미식 알코올 러닝 이벤트 & 신청',
+          btnAuthTitle: '입도 여권 로그인',
+          btnAuthLogin: '🪪 입도 로그인',
+          crawlBannerJoin: '이 회차 신청하기',
+          crawlBannerExit: '미리보기 종료',
+          authTitle: '🪪 입도자 취향 여권',
+          authSub: '나만의 HUSH 여권으로 로그인하면 옌청 알코올 러닝 신청, 전자 배번호 발급, 클라우드 동기화를 이용할 수 있어요.',
+          authAvatarLabel: '아바타 선택',
+          authNameLabel: '닉네임 *',
+          authEmailLabel: '이메일 (배번호 및 클라우드 동기화용) *',
+          authPhoneLabel: '휴대폰 번호 (현장 체크인 연락용, 선택)',
+          authVibeLabel: '나의 입도 칭호',
+          vibeExplorer: '옌청 야간 탐험가',
+          vibeTea: '대만 티 칵테일 애호가',
+          vibeFoodie: '닭튀김 페어링 외교관',
+          vibeMocktail: '논알코올 안전운전 캡틴',
+          authAdultCheck: '만 18세 이상이며 건전한 음주 문화를 준수합니다 (18세 미만은 논알코올 부문만 가능 · 음주운전 절대 금지).',
+          btnCloudSettings: '☁️ 클라우드 연동 설정',
+          authSubmit: '🪪 여권 발급 및 입도하기',
+          ppMyRuns: '나의 알코올 러닝 신청 내역',
+          ppNoRuns: '아직 신청한 회차가 없어요. 옌청 야간 코스를 구경해 보세요!',
+          btnGoCrawl: '🏃 러닝 회차 보기',
+          btnLogout: '로그아웃',
+          crawlTitle: '🏃 옌청 미식 알코올 러닝',
+          crawlSub: '비정기적으로 열리는 옌청 섬 투어 술런! 3D 발광 트랙을 미리 보고 여권 로그인 후 무료 예약 및 전자 배번호를 받아보세요.',
+          crawlSafetyNote: '⚠️ 건전 음주 안내: 만 18세 미만 음주 및 음주운전 금지 · 모든 회차에 논알코올 부문과 MRT 옌청푸역 귀가 동선이 마련되어 있습니다.',
+          crawlBackList: '← 회차 목록으로',
+          crawlDivLabel: '참가 부문 선택 *',
+          divChill: '🚶 가벼운 산책 부문',
+          divStrong: '🔥 진한 도수 챌린지',
+          divZero: '🍹 논알코올 환영 부문',
+          crawlNoteLabel: '취향 요청 / 가져올 야식 / 알레르기 메모 (선택)',
+          crawlConfirmAge: '건전 음주 규정(알코올 부문 만 18세 이상 · 음주운전 금지) 및 현장 전자 배번호 확인에 동의합니다.',
+          crawlSubmit: '🎟️ 신청 확정 및 전자 배번호 발급',
+          crawlCancelReg: '신청 취소하기',
+          crawlPreviewTrack: '🗺️ 3D 섬에서 코스 보기',
+          crawlBtnPreview: '🗺️ 3D 코스',
+          crawlBtnJoin: '참가 신청',
+          crawlBtnViewBib: '🎟️ 배번호 보기',
+          crawlBtnFull: '마감',
+          crawlSpotsLeft: (left, cap) => `잔여 ${left} / ${cap}석`,
+          crawlRegisteredTag: '✅ 신청 완료',
+          crawlAdultWarn: '알코올 부문은 여권에서 만 18세 이상 확인이 필요합니다 (또는 논알코올 부문을 선택해 주세요).',
+          bibTitle: 'HUSH 알코올 러닝 · 전자 배번호',
+          bibRunner: '참가자',
+          bibDivision: '참가 부문',
+          bibSchedule: '집결 시간',
+          bibRoute: '5스팟 투어 코스',
+          bibNote: '메모',
+          bibCheckinHint: '체크인 시 우푸4로 11호에서 이 배번호를 보여주세요',
+          syncDemo: '💾 로컬 데모 모드 (클라우드 연동 가능)',
+          syncBoth: '☁️ Supabase + 📊 Sheets 이중 연동됨',
+          syncSupabase: '☁️ Supabase DB 연결됨',
+          syncSheets: '📊 Google Sheets Webhook 연결됨',
+          cloudTitle: '☁️ 실서비스 클라우드 연동 (Supabase / Sheets)',
+          cloudSub: 'Supabase 또는 Google Sheets Apps Script URL을 입력하면 실제 다중 기기 접수가 동기화됩니다 (미입력 시 로컬 데모 모드).',
+          cloudClear: '설정 초기화 (데모 모드)',
+          cloudSave: '💾 저장 및 클라우드 동기화 켜기',
+          cloudSqlSummary: '📋 Supabase 테이블 SQL 보기 / 복사',
+          cloudGsSummary: '📊 Google Apps Script Webhook 코드 보기 / 복사',
+          cloudCopy: '📋 원클릭 복사',
+          toastLoggedIn: '🪪 입도 완료! HUSH 아일랜드에 오신 걸 환영해요',
+          toastLoggedOut: '👋 입도 여권에서 로그아웃했습니다',
+          toastRegSuccess: '🎟️ 신청 완료! 전용 전자 배번호가 발급되었습니다',
+          toastRegCancelled: '신청이 취소되었습니다',
+          toastCloudSaved: '☁️ 클라우드 연동 설정이 저장되었습니다!',
+          toastCloudCleared: '💾 로컬 데모 모드로 전환했습니다',
+          toastCopied: '📋 클립보드에 복사했습니다!',
+          toastLoginFirst: '먼저 입도 여권에 로그인하시면 바로 신청할 수 있어요!',
+          mascotTrackLine: '빛나는 트랙을 따라 5개 섬 완주! 피니시는 우푸4로 11호에서 건배해요 🏁'
+        },
+        crawlEvents: {
+          'run-love-river': {
+            badge: '🔥 인기 회차',
+            title: '아이허 야간 술런 · 옌청 5스팟 투어',
+            schedule: '매주 금요일 20:30 집결｜MRT 옌청푸 O2 → 우푸4로 11호',
+            desc: '아이허 강 야경을 따라 걸으며 옌청 닭튀김을 픽업하고, 소성점에서 중식 찻주전자 칵테일로 완주 건배!'
+          },
+          'run-kpmc-after': {
+            badge: '🎵 콘서트 특집',
+            title: '가오슝 음악센터 애프터 하버 릴레이',
+            schedule: '격주 토요일 21:30 집결｜KPMC 항구 → 우푸4로 11호',
+            desc: '공연 직후 열기를 이어가는 항구 야경 릴레이! 심야 야식과 즉흥 뮤직 맞춤 칵테일로 피날레를 장식합니다.'
+          },
+          'run-tea-chill': {
+            badge: '🌿 논알코올 환영',
+            title: '대만 차·과일 & 논알코올 슬로우 산책단',
+            schedule: '매주 일요일 19:30 집결｜티·과일 코스 → 금연 소파 라운지',
+            desc: '주량 대신 향을 즐기는 힐링 회차! 고산차 칵테일과 수제 목테일을 금연 레트로 소파에서 여유롭게 완주해요.'
+          }
+        }
+      }
+    };
+
+    Object.keys(EXTRA_I18N).forEach((lang) => {
+      Object.assign(I18N[lang].ui, EXTRA_I18N[lang].ui);
+      I18N[lang].crawlEvents = EXTRA_I18N[lang].crawlEvents;
+    });
+
+    function getCrawlEventText(eventId) {
+      const pack = I18N[currentLang];
+      if (pack && pack.crawlEvents && pack.crawlEvents[eventId]) {
+        return pack.crawlEvents[eventId];
+      }
+      return I18N['zh-TW'].crawlEvents[eventId];
+    }
 
     let currentLang = 'zh-TW';
     try {
@@ -3768,33 +4896,38 @@
 
       function refreshVisualState() {
         const connected = selectedId ? getConnectedIds(selectedId) : new Set();
+        const crawlEvent = activeCrawlTrackId ? PUB_CRAWL_EVENTS.find((e) => e.id === activeCrawlTrackId) : null;
+        const crawlStops = crawlEvent ? new Set(crawlEvent.route) : null;
 
         islandMap.forEach((entry, id) => {
           const matchesPillar = activePillar === 'all' || entry.data.pillar === activePillar;
           const isSelected = id === selectedId;
           const isConn = connected.has(id);
           const isHovered = id === hoveredId;
+          const isCrawlStop = crawlStops ? crawlStops.has(id) : false;
 
           // Target height lift
           let lift = 0;
-          if (isSelected) lift = 0.42;
+          if (crawlStops) {
+            lift = isCrawlStop ? (isSelected ? 0.44 : 0.28) : -0.22;
+          } else if (isSelected) lift = 0.42;
           else if (isHovered) lift = 0.24;
           else if (isConn) lift = 0.14;
           else if (!matchesPillar) lift = -0.18;
           entry.targetY = entry.data.elevation + lift;
 
           // Label classes
-          entry.labelEl.classList.toggle('active', isSelected);
-          entry.labelEl.classList.toggle('connected', !isSelected && isConn);
-          const dim = (!matchesPillar) || (selectedId && !isSelected && !isConn);
+          entry.labelEl.classList.toggle('active', isSelected || (!!crawlStops && isCrawlStop && id === crawlEvent.route[crawlEvent.route.length - 1]));
+          entry.labelEl.classList.toggle('connected', (!isSelected && isConn) || (!!crawlStops && isCrawlStop));
+          const dim = crawlStops ? !isCrawlStop : ((!matchesPillar) || (selectedId && !isSelected && !isConn));
           entry.labelEl.classList.toggle('dimmed', !!dim);
 
           // Hex ring glow
-          entry.ringMat.opacity = isSelected ? 0.92 : (isHovered ? 0.65 : (isConn ? 0.42 : 0));
+          entry.ringMat.opacity = isSelected ? 0.92 : (isCrawlStop ? 0.82 : (isHovered ? 0.65 : (isConn ? 0.42 : 0)));
 
           // Subtle desaturation/dim for filtered-out islands
           const baseCol = new THREE.Color(entry.data.clayColor);
-          if (!matchesPillar) {
+          if ((!matchesPillar && !crawlStops) || (crawlStops && !isCrawlStop)) {
             baseCol.lerp(new THREE.Color(0x9C948C), 0.58);
           }
           entry.topMat.color.copy(baseCol);
@@ -3802,6 +4935,10 @@
 
         // Collaboration arcs visibility
         collabObjects.forEach((co) => {
+          if (crawlStops) {
+            co.targetOpacity = 0;
+            return;
+          }
           const touchesSelected = selectedId && (co.data.from === selectedId || co.data.to === selectedId);
           const touchesHover = !selectedId && hoveredId && (co.data.from === hoveredId || co.data.to === hoveredId);
           const pillarMatch = activePillar === 'all' ||
@@ -4070,7 +5207,760 @@
 
         // Update cocktail matcher result
         computeRecipe();
+
+        // Update Auth HUD, Passport, Pub Crawl modals & 3D track banner
+        updateAuthHud();
+        if (authModal.classList.contains('open')) renderPassportModal();
+        if (crawlModal.classList.contains('open')) renderCrawlModalCurrentView();
+        if (activeCrawlTrackId) renderCrawlBanner(activeCrawlTrackId);
       }
+
+      // ==================== 3D PUB CRAWL TRACK + AUTH + CLOUD SYNC ====================
+      let activeCrawlTrackId = null;
+      const crawlTrackGroup = new THREE.Group();
+      scene.add(crawlTrackGroup);
+      let crawlTrackCurve = null;
+      let crawlRunners = [];
+      let crawlBeacons = [];
+      let crawlMascotTimer = null;
+
+      const appToast = document.getElementById('app-toast');
+      let appToastTimer = null;
+      function showToast(msg) {
+        appToast.textContent = msg;
+        appToast.classList.add('show');
+        clearTimeout(appToastTimer);
+        appToastTimer = setTimeout(() => appToast.classList.remove('show'), 3200);
+      }
+
+      function clearCrawlTrack3D() {
+        activeCrawlTrackId = null;
+        clearInterval(crawlMascotTimer);
+        while (crawlTrackGroup.children.length > 0) {
+          const ch = crawlTrackGroup.children[0];
+          crawlTrackGroup.remove(ch);
+        }
+        crawlTrackCurve = null;
+        crawlRunners = [];
+        crawlBeacons = [];
+        document.getElementById('crawl-banner').classList.remove('show');
+        refreshVisualState();
+      }
+
+      function renderCrawlBanner(eventId) {
+        const ev = PUB_CRAWL_EVENTS.find((e) => e.id === eventId);
+        if (!ev) return;
+        const tx = getCrawlEventText(eventId);
+        const ui = getUI();
+        document.getElementById('crawl-banner-title').textContent = `🏃 ${tx.title}`;
+        const stopsEl = document.getElementById('crawl-banner-stops');
+        stopsEl.innerHTML = ev.route.map((id, i) => {
+          const isl = islandMap.get(id).data;
+          const islTx = getIslandText(isl);
+          const tag = i === ev.route.length - 1 ? '🏁' : `${i + 1}.`;
+          return `<button type="button" class="stop-chip" data-stop="${id}">${tag} ${islTx.title}</button>`;
+        }).join('');
+        stopsEl.querySelectorAll('[data-stop]').forEach((b) => {
+          b.addEventListener('click', () => {
+            flyToIsland(b.dataset.stop);
+            moveMascotTo(b.dataset.stop, true);
+          });
+        });
+        const existingReg = getUserRegForEvent(eventId);
+        document.getElementById('crawl-banner-join').textContent = existingReg ? ui.crawlBtnViewBib : ui.crawlBannerJoin;
+      }
+
+      function previewCrawlTrack(eventId) {
+        const ev = PUB_CRAWL_EVENTS.find((e) => e.id === eventId);
+        if (!ev) return;
+        stopTour();
+        closeDrawer();
+        clearCrawlTrack3D();
+        activeCrawlTrackId = eventId;
+
+        // Build elevated 3D race track ribbon across the 5 stops
+        const pts = [];
+        ev.route.forEach((id, idx) => {
+          const entry = islandMap.get(id);
+          const p = new THREE.Vector3(entry.worldPos.x, entry.data.elevation + 1.25, entry.worldPos.z);
+          if (idx > 0) {
+            const prev = pts[pts.length - 1];
+            const mid = prev.clone().add(p).multiplyScalar(0.5);
+            mid.y += 1.05;
+            pts.push(mid);
+          }
+          pts.push(p);
+
+          // Clay checkpoint flag pole + glowing orb beacon
+          const beacon = new THREE.Group();
+          const pole = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.032, 0.04, 1.35, 10),
+            clayMat(0xFFF6EB)
+          );
+          pole.position.y = 0.68;
+          pole.castShadow = true;
+          beacon.add(pole);
+
+          const isFinish = idx === ev.route.length - 1;
+          const orbMat = new THREE.MeshStandardMaterial({
+            color: isFinish ? 0xFFE066 : ev.trackColor,
+            emissive: isFinish ? 0xFFB833 : ev.trackColor,
+            emissiveIntensity: 0.9,
+            roughness: 0.25
+          });
+          const orb = new THREE.Mesh(new THREE.SphereGeometry(isFinish ? 0.22 : 0.16, 14, 12), orbMat);
+          orb.position.y = 1.42;
+          beacon.add(orb);
+
+          const ring = new THREE.Mesh(
+            new THREE.TorusGeometry(isFinish ? 0.30 : 0.23, 0.032, 10, 20),
+            orbMat
+          );
+          ring.position.y = 1.42;
+          beacon.add(ring);
+
+          beacon.position.set(entry.worldPos.x, entry.data.elevation + 0.95, entry.worldPos.z);
+          beacon.userData = { baseY: entry.data.elevation + 0.95, phase: idx * 0.9, ring };
+          crawlTrackGroup.add(beacon);
+          crawlBeacons.push(beacon);
+        });
+
+        crawlTrackCurve = new THREE.CatmullRomCurve3(pts);
+        const trackGeo = new THREE.TubeGeometry(crawlTrackCurve, 96, 0.085, 10, false);
+        const trackMat = new THREE.MeshStandardMaterial({
+          color: ev.trackColor,
+          emissive: ev.trackColor,
+          emissiveIntensity: 0.72,
+          roughness: 0.3,
+          transparent: true,
+          opacity: 0.92
+        });
+        const trackMesh = new THREE.Mesh(trackGeo, trackMat);
+        crawlTrackGroup.add(trackMesh);
+
+        // 3 animated glowing runner orbs zipping along track
+        for (let i = 0; i < 3; i++) {
+          const rOrb = new THREE.Mesh(
+            new THREE.SphereGeometry(0.15, 12, 10),
+            new THREE.MeshBasicMaterial({ color: 0xFFF9E6 })
+          );
+          rOrb.userData = { offset: i / 3 };
+          crawlTrackGroup.add(rOrb);
+          crawlRunners.push(rOrb);
+        }
+
+        // Frame the overview & animate mascot hopping along checkpoints
+        resetCamera();
+        camState.goalRadius = window.innerWidth < 768 ? 22.5 : 16.5;
+        renderCrawlBanner(eventId);
+        document.getElementById('crawl-banner').classList.add('show');
+        refreshVisualState();
+
+        let hopIdx = 0;
+        moveMascotTo(ev.route[0], false);
+        mascotBubble.textContent = getUI().mascotTrackLine;
+        mascotBubble.classList.add('show');
+        crawlMascotTimer = setInterval(() => {
+          hopIdx = (hopIdx + 1) % ev.route.length;
+          moveMascotTo(ev.route[hopIdx], false);
+        }, 2200);
+      }
+
+      document.getElementById('crawl-banner-exit').addEventListener('click', clearCrawlTrack3D);
+      document.getElementById('crawl-banner-join').addEventListener('click', () => {
+        if (!activeCrawlTrackId) return;
+        const evId = activeCrawlTrackId;
+        openCrawlModalForEvent(evId);
+      });
+
+      // Cloud Config (Supabase + Google Sheets Webhook)
+      function loadCloudConfig() {
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem('hush_cloud_cfg') || '{}'); } catch (e) {}
+        return {
+          supabaseUrl: (saved.supabaseUrl || CLOUD_DEFAULTS.supabaseUrl || '').trim().replace(/\/+$/, ''),
+          supabaseAnonKey: (saved.supabaseAnonKey || CLOUD_DEFAULTS.supabaseAnonKey || '').trim(),
+          googleSheetsUrl: (saved.googleSheetsUrl || CLOUD_DEFAULTS.googleSheetsUrl || '').trim()
+        };
+      }
+      let cloudCfg = loadCloudConfig();
+
+      function getCloudStatusText() {
+        const ui = getUI();
+        const hasSb = !!(cloudCfg.supabaseUrl && cloudCfg.supabaseAnonKey);
+        const hasGs = !!cloudCfg.googleSheetsUrl;
+        if (hasSb && hasGs) return ui.syncBoth;
+        if (hasSb) return ui.syncSupabase;
+        if (hasGs) return ui.syncSheets;
+        return ui.syncDemo;
+      }
+
+      async function syncIslanderToCloud(profile) {
+        const tasks = [];
+        if (cloudCfg.supabaseUrl && cloudCfg.supabaseAnonKey) {
+          tasks.push(fetch(`${cloudCfg.supabaseUrl}/rest/v1/islanders`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': cloudCfg.supabaseAnonKey,
+              'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`,
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify({
+              islander_id: profile.id,
+              nickname: profile.nickname,
+              email: profile.email,
+              phone: profile.phone || '',
+              avatar: profile.avatar,
+              vibe: profile.vibe,
+              is_adult: !!profile.isAdult
+            })
+          }).catch(() => {}));
+        }
+        if (cloudCfg.googleSheetsUrl) {
+          tasks.push(fetch(cloudCfg.googleSheetsUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              type: 'islander',
+              islander_id: profile.id,
+              nickname: profile.nickname,
+              email: profile.email,
+              phone: profile.phone || '',
+              avatar: profile.avatar,
+              vibe: profile.vibe,
+              is_adult: !!profile.isAdult
+            })
+          }).catch(() => {}));
+        }
+        if (tasks.length) await Promise.all(tasks);
+      }
+
+      async function syncRegistrationToCloud(reg, action = 'register') {
+        const evTx = getCrawlEventText(reg.eventId);
+        const tasks = [];
+        if (cloudCfg.supabaseUrl && cloudCfg.supabaseAnonKey) {
+          if (action === 'cancel') {
+            tasks.push(fetch(`${cloudCfg.supabaseUrl}/rest/v1/pub_crawl_registrations?bib_no=eq.${encodeURIComponent(reg.bibNo)}`, {
+              method: 'PATCH',
+              headers: {
+                'Content-Type': 'application/json',
+                'apikey': cloudCfg.supabaseAnonKey,
+                'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`
+              },
+              body: JSON.stringify({ status: 'cancelled' })
+            }).catch(() => {}));
+          } else {
+            tasks.push(fetch(`${cloudCfg.supabaseUrl}/rest/v1/pub_crawl_registrations`, {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                'apikey': cloudCfg.supabaseAnonKey,
+                'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`,
+                'Prefer': 'resolution=merge-duplicates'
+              },
+              body: JSON.stringify({
+                bib_no: reg.bibNo,
+                event_id: reg.eventId,
+                islander_id: reg.islanderId,
+                nickname: reg.nickname,
+                email: reg.email,
+                phone: reg.phone || '',
+                division: reg.division,
+                note: reg.note || '',
+                status: 'confirmed'
+              })
+            }).catch(() => {}));
+          }
+        }
+        if (cloudCfg.googleSheetsUrl) {
+          tasks.push(fetch(cloudCfg.googleSheetsUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              type: 'pub_crawl',
+              action,
+              bib_no: reg.bibNo,
+              event_id: reg.eventId,
+              event_title: evTx ? evTx.title : reg.eventId,
+              islander_id: reg.islanderId,
+              nickname: reg.nickname,
+              email: reg.email,
+              phone: reg.phone || '',
+              division: reg.division,
+              note: reg.note || ''
+            })
+          }).catch(() => {}));
+        }
+        if (tasks.length) await Promise.all(tasks);
+      }
+
+      let cloudEventCounts = {};
+      async function fetchCloudEventCounts() {
+        if (!cloudCfg.supabaseUrl || !cloudCfg.supabaseAnonKey) return;
+        try {
+          const res = await fetch(`${cloudCfg.supabaseUrl}/rest/v1/pub_crawl_registrations?select=event_id&status=eq.confirmed`, {
+            headers: {
+              'apikey': cloudCfg.supabaseAnonKey,
+              'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`
+            }
+          });
+          if (!res.ok) return;
+          const rows = await res.json();
+          const counts = {};
+          rows.forEach((r) => { counts[r.event_id] = (counts[r.event_id] || 0) + 1; });
+          cloudEventCounts = counts;
+          if (crawlModal.classList.contains('open') && crawlViewMode === 'list') {
+            renderCrawlEventList();
+          }
+        } catch (e) {}
+      }
+
+      // Islander Auth & Registration Local Store
+      let currentUser = null;
+      let userRegs = [];
+      try {
+        currentUser = JSON.parse(localStorage.getItem('hush_islander') || 'null');
+        userRegs = JSON.parse(localStorage.getItem('hush_crawl_regs') || '[]');
+      } catch (e) {}
+
+      function saveLocalStore() {
+        try {
+          if (currentUser) localStorage.setItem('hush_islander', JSON.stringify(currentUser));
+          else localStorage.removeItem('hush_islander');
+          localStorage.setItem('hush_crawl_regs', JSON.stringify(userRegs));
+        } catch (e) {}
+      }
+
+      function getUserRegForEvent(eventId) {
+        if (!currentUser) return null;
+        return userRegs.find((r) => r.eventId === eventId && r.email === currentUser.email) || null;
+      }
+
+      function getEventRemainingSpots(ev) {
+        const cloudAdded = cloudEventCounts[ev.id] || 0;
+        const localAdded = userRegs.filter((r) => r.eventId === ev.id).length;
+        const booked = cloudCfg.supabaseUrl ? Math.max(ev.baseBooked + cloudAdded, ev.baseBooked + localAdded) : (ev.baseBooked + localAdded);
+        return Math.max(0, ev.capacity - booked);
+      }
+
+      function getDivisionLabel(div) {
+        const ui = getUI();
+        return { chill: ui.divChill, strong: ui.divStrong, zero: ui.divZero }[div] || ui.divChill;
+      }
+
+      function getVibeLabel(vibe) {
+        const ui = getUI();
+        return { explorer: ui.vibeExplorer, tea: ui.vibeTea, foodie: ui.vibeFoodie, mocktail: ui.vibeMocktail }[vibe] || ui.vibeExplorer;
+      }
+
+      // Deterministic crisp SVG pattern for Digital Race Bib check-in code
+      function makeBibSvg(seedStr) {
+        let hash = 2166136261;
+        for (let i = 0; i < seedStr.length; i++) {
+          hash ^= seedStr.charCodeAt(i);
+          hash = Math.imul(hash, 16777619);
+        }
+        let rects = '';
+        const n = 7;
+        for (let y = 0; y < n; y++) {
+          for (let x = 0; x < n; x++) {
+            const isCorner = (x < 2 && y < 2) || (x > n - 3 && y < 2) || (x < 2 && y > n - 3);
+            const bit = ((hash >> ((y * n + x) % 28)) & 1) === 1;
+            if (isCorner || bit) {
+              rects += `<rect x="${x * 10}" y="${y * 10}" width="9" height="9" rx="1.5" fill="#2E231D" />`;
+            }
+          }
+        }
+        return `<svg viewBox="0 0 70 70" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+      }
+
+      const btnAuth = document.getElementById('btn-auth');
+      const btnAuthLabel = document.getElementById('btn-auth-label');
+      const authModal = document.getElementById('auth-modal');
+      const authForm = document.getElementById('auth-form');
+      const passportView = document.getElementById('passport-view');
+      const crawlModal = document.getElementById('crawl-modal');
+      const cloudModal = document.getElementById('cloud-modal');
+
+      let selectedAvatar = '🥃';
+      let pendingCrawlEventId = null;
+      let crawlViewMode = 'list'; // 'list' | 'reg' | 'bib'
+      let activeModalEventId = null;
+      let selectedDivision = 'chill';
+
+      function updateAuthHud() {
+        const ui = getUI();
+        if (currentUser) {
+          const myCount = userRegs.filter((r) => r.email === currentUser.email).length;
+          btnAuth.classList.add('btn-auth-logged');
+          btnAuthLabel.innerHTML = `${currentUser.avatar} ${currentUser.nickname}${myCount > 0 ? `<span class="auth-count-badge">${myCount}</span>` : ''}`;
+        } else {
+          btnAuth.classList.remove('btn-auth-logged');
+          btnAuthLabel.textContent = ui.btnAuthLogin;
+        }
+      }
+
+      function renderPassportModal() {
+        const ui = getUI();
+        if (currentUser) {
+          authForm.style.display = 'none';
+          passportView.style.display = 'block';
+          document.getElementById('pp-avatar').textContent = currentUser.avatar;
+          document.getElementById('pp-id').textContent = `PASSPORT · ${currentUser.id}`;
+          document.getElementById('pp-name').textContent = currentUser.nickname;
+          document.getElementById('pp-meta').textContent = `${getVibeLabel(currentUser.vibe)} · ${currentUser.email}`;
+          document.getElementById('pp-sync-pill').textContent = getCloudStatusText();
+
+          const myRegs = userRegs.filter((r) => r.email === currentUser.email);
+          document.getElementById('pp-run-count').textContent = ui.drawerItemsUnit(myRegs.length);
+          const listEl = document.getElementById('pp-runs-list');
+          if (myRegs.length === 0) {
+            listEl.innerHTML = `<div style="font-size:12.5px;color:var(--ink-muted);padding:12px;border-radius:14px;background:rgba(46,35,29,0.04);">${ui.ppNoRuns}</div>`;
+          } else {
+            listEl.innerHTML = myRegs.map((reg) => {
+              const evTx = getCrawlEventText(reg.eventId);
+              return `
+                <button type="button" class="collab-item" style="margin-bottom:8px;" data-open-bib="${reg.eventId}">
+                  <div class="collab-top">
+                    <span>🎟️ ${reg.bibNo}</span>
+                    <span>${getDivisionLabel(reg.division)} ↗</span>
+                  </div>
+                  <div class="collab-desc"><strong>${evTx.title}</strong><br />${evTx.schedule}</div>
+                </button>
+              `;
+            }).join('');
+            listEl.querySelectorAll('[data-open-bib]').forEach((b) => {
+              b.addEventListener('click', () => {
+                authModal.classList.remove('open');
+                openBibView(b.dataset.openBib);
+              });
+            });
+          }
+        } else {
+          authForm.style.display = 'block';
+          passportView.style.display = 'none';
+        }
+      }
+
+      document.querySelectorAll('#avatar-picker .avatar-opt').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#avatar-picker .avatar-opt').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          selectedAvatar = btn.dataset.avatar;
+        });
+      });
+
+      authForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const nickname = document.getElementById('auth-name').value.trim();
+        const email = document.getElementById('auth-email').value.trim().toLowerCase();
+        const phone = document.getElementById('auth-phone').value.trim();
+        const vibe = document.getElementById('auth-vibe').value;
+        const isAdult = document.getElementById('auth-adult').checked;
+        if (!nickname || !email) return;
+
+        const numId = String(1000 + Math.abs(email.split('').reduce((a, c) => ((a << 5) - a + c.charCodeAt(0)) | 0, 0)) % 9000);
+        currentUser = {
+          id: `HUSH-${numId}`,
+          nickname,
+          email,
+          phone,
+          avatar: selectedAvatar,
+          vibe,
+          isAdult,
+          joinedAt: new Date().toISOString()
+        };
+        saveLocalStore();
+        updateAuthHud();
+        renderPassportModal();
+        showToast(getUI().toastLoggedIn);
+        syncIslanderToCloud(currentUser);
+
+        if (pendingCrawlEventId) {
+          const evId = pendingCrawlEventId;
+          pendingCrawlEventId = null;
+          authModal.classList.remove('open');
+          openCrawlModalForEvent(evId);
+        }
+      });
+
+      document.getElementById('btn-logout').addEventListener('click', () => {
+        currentUser = null;
+        saveLocalStore();
+        updateAuthHud();
+        renderPassportModal();
+        showToast(getUI().toastLoggedOut);
+      });
+
+      btnAuth.addEventListener('click', () => {
+        pendingCrawlEventId = null;
+        renderPassportModal();
+        authModal.classList.add('open');
+      });
+      document.getElementById('auth-close').addEventListener('click', () => authModal.classList.remove('open'));
+      authModal.addEventListener('click', (e) => { if (e.target === authModal) authModal.classList.remove('open'); });
+      document.getElementById('btn-go-crawl').addEventListener('click', () => {
+        authModal.classList.remove('open');
+        openCrawlList();
+      });
+
+      // Pub Crawl Modal Views
+      function showCrawlView(mode) {
+        crawlViewMode = mode;
+        document.getElementById('crawl-list-view').style.display = mode === 'list' ? 'block' : 'none';
+        document.getElementById('crawl-reg-view').style.display = mode === 'reg' ? 'block' : 'none';
+        document.getElementById('crawl-bib-view').style.display = mode === 'bib' ? 'block' : 'none';
+      }
+
+      function renderCrawlEventList() {
+        const ui = getUI();
+        const containerEl = document.getElementById('crawl-events-container');
+        containerEl.innerHTML = PUB_CRAWL_EVENTS.map((ev) => {
+          const tx = getCrawlEventText(ev.id);
+          const left = getEventRemainingSpots(ev);
+          const existing = getUserRegForEvent(ev.id);
+          const routeHtml = ev.route.map((id, i) => {
+            const isl = islandMap.get(id).data;
+            return `<span class="route-mini">${i + 1}. ${isl.emoji} ${getIslandText(isl).title}</span>`;
+          }).join('');
+          const actionBtn = existing
+            ? `<button type="button" class="btn-primary" style="padding:7px 13px;font-size:12px;" data-bib="${ev.id}">${ui.crawlBtnViewBib}</button>`
+            : (left > 0
+                ? `<button type="button" class="btn-primary" style="padding:7px 13px;font-size:12px;" data-join="${ev.id}">${ui.crawlBtnJoin}</button>`
+                : `<button type="button" class="btn-primary" disabled style="padding:7px 13px;font-size:12px;">${ui.crawlBtnFull}</button>`);
+
+          return `
+            <div class="event-card">
+              <div class="event-head">
+                <h3 class="event-title">${tx.title}</h3>
+                <span class="event-badge">${existing ? ui.crawlRegisteredTag : tx.badge}</span>
+              </div>
+              <div class="event-meta">
+                <div>🕰️ ${tx.schedule}</div>
+                <div style="margin-top:3px;">${tx.desc}</div>
+              </div>
+              <div class="event-route-pills">${routeHtml}</div>
+              <div class="event-actions">
+                <span class="spots-bar">${ui.crawlSpotsLeft(left, ev.capacity)}</span>
+                <div style="display:flex;gap:7px;">
+                  <button type="button" class="btn-ghost" style="padding:6px 11px;font-size:12px;" data-preview="${ev.id}">${ui.crawlBtnPreview}</button>
+                  ${actionBtn}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        containerEl.querySelectorAll('[data-preview]').forEach((b) => {
+          b.addEventListener('click', () => {
+            crawlModal.classList.remove('open');
+            previewCrawlTrack(b.dataset.preview);
+          });
+        });
+        containerEl.querySelectorAll('[data-join]').forEach((b) => {
+          b.addEventListener('click', () => openCrawlModalForEvent(b.dataset.join));
+        });
+        containerEl.querySelectorAll('[data-bib]').forEach((b) => {
+          b.addEventListener('click', () => openBibView(b.dataset.bib));
+        });
+      }
+
+      function renderCrawlRegForm(eventId) {
+        activeModalEventId = eventId;
+        const ev = PUB_CRAWL_EVENTS.find((e) => e.id === eventId);
+        const tx = getCrawlEventText(eventId);
+        const ui = getUI();
+        document.getElementById('crawl-reg-summary').innerHTML = `
+          <div style="font-weight:900;font-size:14.5px;margin-bottom:4px;">${tx.title}</div>
+          <div style="font-size:12px;color:var(--ink-muted);">🕰️ ${tx.schedule}</div>
+          <div style="font-size:12px;color:var(--terracotta);font-weight:700;margin-top:4px;">${currentUser.avatar} ${currentUser.nickname} (${currentUser.id}) · ${ui.crawlSpotsLeft(getEventRemainingSpots(ev), ev.capacity)}</div>
+        `;
+        document.getElementById('crawl-confirm-age').checked = !!currentUser.isAdult;
+      }
+
+      function renderBibCard(eventId) {
+        activeModalEventId = eventId;
+        const reg = getUserRegForEvent(eventId);
+        if (!reg) {
+          openCrawlList();
+          return;
+        }
+        const ev = PUB_CRAWL_EVENTS.find((e) => e.id === eventId);
+        const tx = getCrawlEventText(eventId);
+        const ui = getUI();
+        const routeStr = ev.route.map((id, i) => `${i + 1}.${getIslandText(islandMap.get(id).data).title}`).join(' → ');
+
+        document.getElementById('crawl-bib-card').innerHTML = `
+          <div class="bib-header">
+            <div>
+              <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:var(--ink-muted);">${ui.bibTitle}</div>
+              <div class="bib-number">#${reg.bibNo}</div>
+            </div>
+            <span class="event-badge" style="background:#2E231D;color:#FFE4B5;">${getDivisionLabel(reg.division)}</span>
+          </div>
+          <div class="bib-body">
+            <div style="font-size:12.5px;line-height:1.7;color:var(--ink);flex:1;">
+              <div style="font-weight:900;font-size:15px;margin-bottom:4px;">${tx.title}</div>
+              <div><strong>${ui.bibRunner}：</strong>${reg.avatar} ${reg.nickname} (${reg.islanderId})</div>
+              <div><strong>${ui.bibSchedule}：</strong>${tx.schedule}</div>
+              <div><strong>${ui.bibRoute}：</strong>${routeStr}</div>
+              ${reg.note ? `<div><strong>${ui.bibNote}：</strong>${reg.note}</div>` : ''}
+              <div style="margin-top:6px;font-size:11px;color:var(--ink-muted);">${ui.bibCheckinHint} · ${getCloudStatusText()}</div>
+            </div>
+            <div class="bib-qr" title="${reg.bibNo}">${makeBibSvg(reg.bibNo + reg.email)}</div>
+          </div>
+        `;
+      }
+
+      function renderCrawlModalCurrentView() {
+        if (crawlViewMode === 'list') renderCrawlEventList();
+        else if (crawlViewMode === 'reg' && activeModalEventId) renderCrawlRegForm(activeModalEventId);
+        else if (crawlViewMode === 'bib' && activeModalEventId) renderBibCard(activeModalEventId);
+      }
+
+      function openCrawlList() {
+        showCrawlView('list');
+        renderCrawlEventList();
+        crawlModal.classList.add('open');
+        fetchCloudEventCounts();
+      }
+
+      function openCrawlModalForEvent(eventId) {
+        if (!currentUser) {
+          pendingCrawlEventId = eventId;
+          crawlModal.classList.remove('open');
+          renderPassportModal();
+          authModal.classList.add('open');
+          showToast(getUI().toastLoginFirst);
+          return;
+        }
+        const existing = getUserRegForEvent(eventId);
+        if (existing) {
+          openBibView(eventId);
+          return;
+        }
+        showCrawlView('reg');
+        renderCrawlRegForm(eventId);
+        crawlModal.classList.add('open');
+      }
+
+      function openBibView(eventId) {
+        showCrawlView('bib');
+        renderBibCard(eventId);
+        crawlModal.classList.add('open');
+      }
+
+      document.querySelectorAll('#crawl-division-grid .choice-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('#crawl-division-grid .choice-chip').forEach((c) => c.classList.remove('selected'));
+          chip.classList.add('selected');
+          selectedDivision = chip.dataset.div;
+        });
+      });
+
+      document.getElementById('crawl-reg-view').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentUser || !activeModalEventId) return;
+        const ui = getUI();
+        if (selectedDivision !== 'zero' && !currentUser.isAdult) {
+          showToast(ui.crawlAdultWarn);
+          return;
+        }
+        const ev = PUB_CRAWL_EVENTS.find((x) => x.id === activeModalEventId);
+        const seq = String(Math.floor(100 + Math.random() * 900));
+        const reg = {
+          bibNo: `HUSH-${ev.code}-${seq}`,
+          eventId: ev.id,
+          islanderId: currentUser.id,
+          nickname: currentUser.nickname,
+          avatar: currentUser.avatar,
+          email: currentUser.email,
+          phone: currentUser.phone || '',
+          division: selectedDivision,
+          note: document.getElementById('crawl-note').value.trim(),
+          createdAt: new Date().toISOString()
+        };
+        userRegs.push(reg);
+        saveLocalStore();
+        updateAuthHud();
+        document.getElementById('crawl-note').value = '';
+        openBibView(ev.id);
+        if (activeCrawlTrackId === ev.id) renderCrawlBanner(ev.id);
+        showToast(ui.toastRegSuccess);
+        syncRegistrationToCloud(reg, 'register');
+      });
+
+      document.getElementById('crawl-bib-cancel').addEventListener('click', () => {
+        const reg = getUserRegForEvent(activeModalEventId);
+        if (!reg) return;
+        userRegs = userRegs.filter((r) => r.bibNo !== reg.bibNo);
+        saveLocalStore();
+        updateAuthHud();
+        if (activeCrawlTrackId === reg.eventId) renderCrawlBanner(reg.eventId);
+        showToast(getUI().toastRegCancelled);
+        syncRegistrationToCloud(reg, 'cancel');
+        openCrawlList();
+      });
+
+      document.getElementById('crawl-bib-preview3d').addEventListener('click', () => {
+        const evId = activeModalEventId;
+        crawlModal.classList.remove('open');
+        if (evId) previewCrawlTrack(evId);
+      });
+
+      document.getElementById('btn-crawl').addEventListener('click', openCrawlList);
+      document.getElementById('crawl-close').addEventListener('click', () => crawlModal.classList.remove('open'));
+      crawlModal.addEventListener('click', (e) => { if (e.target === crawlModal) crawlModal.classList.remove('open'); });
+      document.getElementById('crawl-reg-back').addEventListener('click', openCrawlList);
+      document.getElementById('crawl-bib-back').addEventListener('click', openCrawlList);
+
+      // Cloud Settings Modal Handlers
+      function openCloudModal() {
+        document.getElementById('cfg-sb-url').value = cloudCfg.supabaseUrl;
+        document.getElementById('cfg-sb-key').value = cloudCfg.supabaseAnonKey;
+        document.getElementById('cfg-gs-url').value = cloudCfg.googleSheetsUrl;
+        cloudModal.classList.add('open');
+      }
+      document.getElementById('btn-open-cloud').addEventListener('click', openCloudModal);
+      document.getElementById('btn-open-cloud-from-login').addEventListener('click', openCloudModal);
+      document.getElementById('cloud-close').addEventListener('click', () => cloudModal.classList.remove('open'));
+      cloudModal.addEventListener('click', (e) => { if (e.target === cloudModal) cloudModal.classList.remove('open'); });
+
+      document.getElementById('cloud-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        cloudCfg = {
+          supabaseUrl: document.getElementById('cfg-sb-url').value.trim().replace(/\/+$/, ''),
+          supabaseAnonKey: document.getElementById('cfg-sb-key').value.trim(),
+          googleSheetsUrl: document.getElementById('cfg-gs-url').value.trim()
+        };
+        try { localStorage.setItem('hush_cloud_cfg', JSON.stringify(cloudCfg)); } catch (err) {}
+        cloudModal.classList.remove('open');
+        if (authModal.classList.contains('open')) renderPassportModal();
+        fetchCloudEventCounts();
+        showToast(getUI().toastCloudSaved);
+      });
+
+      document.getElementById('btn-cloud-clear').addEventListener('click', () => {
+        cloudCfg = { supabaseUrl: '', supabaseAnonKey: '', googleSheetsUrl: '' };
+        try { localStorage.removeItem('hush_cloud_cfg'); } catch (err) {}
+        document.getElementById('cfg-sb-url').value = '';
+        document.getElementById('cfg-sb-key').value = '';
+        document.getElementById('cfg-gs-url').value = '';
+        if (authModal.classList.contains('open')) renderPassportModal();
+        showToast(getUI().toastCloudCleared);
+      });
+
+      function copyTextFromId(elId) {
+        const text = document.getElementById(elId).textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(getUI().toastCopied)).catch(() => {});
+        }
+      }
+      document.getElementById('btn-copy-sql').addEventListener('click', () => copyTextFromId('snippet-sql'));
+      document.getElementById('btn-copy-gs').addEventListener('click', () => copyTextFromId('snippet-gs'));
 
       document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
@@ -4105,7 +5995,14 @@
           closeDrawer();
           matcherModal.classList.remove('open');
           infoModal.classList.remove('open');
-        } else if (e.key === 'ArrowRight') {
+          authModal.classList.remove('open');
+          crawlModal.classList.remove('open');
+          cloudModal.classList.remove('open');
+          return;
+        }
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        if (e.key === 'ArrowRight') {
           document.getElementById('btn-next-island').click();
         } else if (e.key === 'ArrowLeft') {
           document.getElementById('btn-prev-island').click();
@@ -4278,11 +6175,24 @@
           }
         });
 
+        // 9. Pub Crawl 3D track runner orbs & checkpoint beacons animation
+        if (crawlTrackCurve && crawlRunners.length > 0) {
+          crawlRunners.forEach((orb) => {
+            const u = (t * 0.22 + orb.userData.offset) % 1;
+            crawlTrackCurve.getPointAt(u, orb.position);
+          });
+          crawlBeacons.forEach((b) => {
+            b.position.y = b.userData.baseY + Math.sin(t * 2.8 + b.userData.phase) * 0.08;
+            b.userData.ring.rotation.y += dt * 1.8;
+          });
+        }
+
         renderer.render(scene, camera);
       }
 
       // Kick off
       applyLanguage(currentLang);
+      fetchCloudEventCounts();
       refreshVisualState();
       animate();
 
