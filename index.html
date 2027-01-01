@@ -1351,7 +1351,183 @@
       transform: translateX(-50%) translateY(0);
     }
 
+    /* Live Date/Time & Islander Stats Dock */
+    .brand-column {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      max-width: 440px;
+    }
+
+    .live-status-dock {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      background: var(--cream-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      padding: 7px 12px;
+      box-shadow: var(--shadow-pill);
+      font-size: 11.5px;
+      width: fit-content;
+      max-width: 100%;
+    }
+
+    .clock-block {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .clock-time {
+      font-family: 'Fredoka', ui-monospace, monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--terracotta);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .open-badge {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(109, 159, 113, 0.16);
+      color: #3B7342;
+      white-space: nowrap;
+    }
+
+    .open-badge.closed {
+      background: rgba(118, 100, 88, 0.14);
+      color: var(--ink-muted);
+    }
+
+    .dock-sep {
+      width: 1px;
+      height: 14px;
+      background: var(--border);
+    }
+
+    .stats-btn {
+      border: none;
+      background: rgba(217, 107, 56, 0.11);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .stats-btn:hover {
+      background: var(--terracotta);
+      color: #FFFBF4;
+    }
+
+    .stats-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .kpi-box {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(118, 100, 88, 0.13);
+      border-radius: 16px;
+      padding: 11px 10px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--terracotta);
+      line-height: 1.1;
+    }
+
+    .kpi-lbl {
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(118, 100, 88, 0.12);
+      border-radius: 14px;
+      padding: 9px 12px;
+      margin-bottom: 8px;
+    }
+
+    .roster-item.is-me {
+      background: #FFF4E2;
+      border-color: var(--terracotta);
+    }
+
+    /* 3D Floating Clay Figurine Mini Name Tags */
+    .figurine-tag {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 251, 244, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 3px 10px rgba(46, 35, 29, 0.14);
+      color: var(--ink);
+      font-size: 10.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: transform 0.18s ease, opacity 0.25s ease;
+    }
+
+    .figurine-tag:hover {
+      transform: translate(-50%, -115%) scale(1.08);
+      z-index: 35 !important;
+    }
+
+    .figurine-tag.is-me {
+      background: #2E231D;
+      color: #FFE4A3;
+      border-color: #FFD166;
+      padding: 3px 9px;
+      font-size: 11px;
+      box-shadow: 0 6px 16px rgba(46, 35, 29, 0.32);
+    }
+
     @media (max-width: 768px) {
+      .brand-column { max-width: calc(100vw - 32px); }
+      .live-status-dock {
+        padding: 5px 9px;
+        font-size: 10.5px;
+        gap: 6px;
+      }
+      .dock-sep { display: none; }
+      .stats-kpi-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+      .kpi-num { font-size: 18px; }
       .lang-pill .btn-pill {
         padding: 5px 8px;
         font-size: 11px;
@@ -1427,14 +1603,29 @@
 
   <!-- Top HUD -->
   <header class="hud-top">
-    <div class="brand-card">
-      <div class="brand-emblem">🥃</div>
-      <div class="brand-text">
-        <h1>
-          <span data-i18n="brandTitle">HUSH 微醺島</span>
-          <span class="brand-tag" data-i18n="brandTag">小聲點酒館・鹽埕</span>
-        </h1>
-        <p data-i18n="brandDesc">高雄五福四路 11 號｜12 座六角黏土小島 × 16 條微醺協作線</p>
+    <div class="brand-column">
+      <div class="brand-card">
+        <div class="brand-emblem">🥃</div>
+        <div class="brand-text">
+          <h1>
+            <span data-i18n="brandTitle">HUSH 微醺島</span>
+            <span class="brand-tag" data-i18n="brandTag">小聲點酒館・鹽埕</span>
+          </h1>
+          <p data-i18n="brandDesc">高雄五福四路 11 號｜12 座六角黏土小島 × 16 條微醺協作線</p>
+        </div>
+      </div>
+
+      <div class="live-status-dock">
+        <div class="clock-block">
+          <span>🗓️</span>
+          <span id="live-clock-date">2027/01/02</span>
+          <span class="clock-time" id="live-clock-time">00:00:00</span>
+          <span class="open-badge" id="bar-open-badge">🟢 營業中</span>
+        </div>
+        <span class="dock-sep"></span>
+        <button type="button" class="stats-btn" id="btn-islanders-stats" data-i18n-title="statsBtnTitle" title="查看登島者統計與島上小人偶名冊">
+          <span id="stats-pill-text">🧸 6 人偶在島 · 👥 128 登島</span>
+        </button>
       </div>
     </div>
 
@@ -1860,6 +2051,42 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
 }</div>
         <button type="button" class="btn-ghost" id="btn-copy-gs" style="margin-top:6px;padding:5px 10px;font-size:11.5px;" data-i18n="cloudCopy">📋 一鍵複製</button>
       </details>
+    </div>
+  </div>
+
+  <!-- Live Islanders Statistics & 3D Figurines Roster Modal -->
+  <div class="modal-backdrop" id="roster-modal">
+    <div class="modal-card modal-wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h2 data-i18n="rosterTitle">🧸 登島者統計與島上小人偶</h2>
+        <button class="drawer-close" id="roster-close">✕</button>
+      </div>
+      <p class="modal-sub" data-i18n="rosterSub">每位登島者都會在 3D 六角島上擁有專屬可愛黏土小人偶！點選「📍 飛去看看」就能馬上找到他在哪座島微醺。</p>
+
+      <div class="stats-kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-num" id="kpi-total-islanders">128</div>
+          <div class="kpi-lbl" data-i18n="kpiTotal">累計登島人數</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num" id="kpi-online-figurines">6</div>
+          <div class="kpi-lbl" data-i18n="kpiOnline">島上 3D 小人偶</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num" id="kpi-crawl-runners">35</div>
+          <div class="kpi-lbl" data-i18n="kpiRunners">路跑總報名數</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-wrap:wrap;">
+        <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;cursor:pointer;">
+          <input type="checkbox" id="toggle-figurine-tags" checked style="accent-color:var(--terracotta);" />
+          <span data-i18n="rosterShowTags">在 3D 地圖顯示小人偶名牌</span>
+        </label>
+        <button type="button" class="btn-primary" id="btn-roster-login-cta" style="padding:6px 12px;font-size:12px;" data-i18n="rosterMakeMine">🪪 建立我的專屬小人偶</button>
+      </div>
+
+      <div id="roster-list" style="max-height:300px;overflow-y:auto;"></div>
     </div>
   </div>
 
@@ -3388,6 +3615,93 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
     Object.keys(EXTRA_I18N).forEach((lang) => {
       Object.assign(I18N[lang].ui, EXTRA_I18N[lang].ui);
       I18N[lang].crawlEvents = EXTRA_I18N[lang].crawlEvents;
+    });
+
+    const EXTRA_I18N_V2 = {
+      'zh-TW': {
+        statsBtnTitle: '查看登島者統計與島上小人偶名冊',
+        rosterTitle: '🧸 登島者統計與島上小人偶',
+        rosterSub: '每位登島者都會在 3D 六角島上擁有專屬可愛黏土小人偶！點選「📍 飛去看看」就能馬上找到他在哪座島微醺。',
+        kpiTotal: '累計登島人數',
+        kpiOnline: '島上 3D 小人偶',
+        kpiRunners: '路跑總報名數',
+        rosterShowTags: '在 3D 地圖顯示小人偶名牌',
+        rosterMakeMine: '🪪 建立我的專屬小人偶',
+        rosterFindMe: '⭐ 飛去我的小人偶',
+        rosterLocate: '📍 飛去看看',
+        rosterYouBadge: '就是你',
+        rosterAtIsland: '目前在：',
+        barOpenNow: '🟢 微醺營業中',
+        barClosedWed: '🛌 週三公休',
+        barOpens19: '🌙 19:00 開門',
+        statsPillFmt: (online, total) => `🧸 ${online} 人偶在島 · 👥 ${total} 位登島`,
+        weekdays: ['日', '一', '二', '三', '四', '五', '六'],
+        toastFigurineSpawned: (name) => `🧸 你的專屬 3D 小人偶「${name}」已登陸小聲點！`
+      },
+      en: {
+        statsBtnTitle: 'View islander stats & 3D figurines roster',
+        rosterTitle: '🧸 Islander Stats & 3D Figurines',
+        rosterSub: 'Every islander gets their own adorable 3D clay figurine on the islands! Tap "Locate" to fly right over.',
+        kpiTotal: 'Total Islanders',
+        kpiOnline: '3D Figurines Live',
+        kpiRunners: 'Pub Crawl Runners',
+        rosterShowTags: 'Show figurine name tags on 3D map',
+        rosterMakeMine: '🪪 Create My 3D Figurine',
+        rosterFindMe: '⭐ Find My Figurine',
+        rosterLocate: '📍 Locate',
+        rosterYouBadge: 'YOU',
+        rosterAtIsland: 'Hanging out at: ',
+        barOpenNow: '🟢 Open Now',
+        barClosedWed: '🛌 Closed Wed',
+        barOpens19: '🌙 Opens 19:00',
+        statsPillFmt: (online, total) => `🧸 ${online} Live · 👥 ${total} Islanders`,
+        weekdays: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
+        toastFigurineSpawned: (name) => `🧸 Your 3D clay figurine "${name}" just landed on the island!`
+      },
+      ja: {
+        statsBtnTitle: '上陸者統計と3Dミニ人形一覧を見る',
+        rosterTitle: '🧸 上陸者統計＆島のミニ人形',
+        rosterSub: '上陸者ひとりひとりに可愛い3Dクレイ人形が登場！「📍 見に行く」で今いる島へひとっ飛び。',
+        kpiTotal: '累計上陸者数',
+        kpiOnline: '島の3Dミニ人形',
+        kpiRunners: 'ラン申込総数',
+        rosterShowTags: '3Dマップに人形のネームを表示',
+        rosterMakeMine: '🪪 自分の人形を作る',
+        rosterFindMe: '⭐ 自分の人形へ飛ぶ',
+        rosterLocate: '📍 見に行く',
+        rosterYouBadge: 'あなた',
+        rosterAtIsland: 'いま居る島：',
+        barOpenNow: '🟢 営業中',
+        barClosedWed: '🛌 水曜定休',
+        barOpens19: '🌙 19:00 開店',
+        statsPillFmt: (online, total) => `🧸 ${online} 体滞在中 · 👥 累計 ${total} 名`,
+        weekdays: ['日', '月', '火', '水', '木', '金', '土'],
+        toastFigurineSpawned: (name) => `🧸 あなたの3Dクレイ人形「${name}」が上陸しました！`
+      },
+      ko: {
+        statsBtnTitle: '입도자 통계 및 3D 클레이 인형 명단 보기',
+        rosterTitle: '🧸 입도자 통계 & 3D 클레이 인형',
+        rosterSub: '모든 입도자에게 귀여운 3D 클레이 인형이 생겨요! "📍 보러가기"를 누르면 어느 섬에 있는지 바로 날아갑니다.',
+        kpiTotal: '누적 입도자 수',
+        kpiOnline: '섬 위 3D 인형',
+        kpiRunners: '술런 총 신청자',
+        rosterShowTags: '3D 지도에 인형 이름표 표시',
+        rosterMakeMine: '🪪 내 전용 인형 만들기',
+        rosterFindMe: '⭐ 내 인형으로 이동',
+        rosterLocate: '📍 보러가기',
+        rosterYouBadge: '나',
+        rosterAtIsland: '현재 위치: ',
+        barOpenNow: '🟢 영업 중',
+        barClosedWed: '🛌 수요일 휴무',
+        barOpens19: '🌙 19:00 오픈',
+        statsPillFmt: (online, total) => `🧸 ${online}명 체류 중 · 👥 누적 ${total}명`,
+        weekdays: ['일', '월', '화', '수', '목', '금', '토'],
+        toastFigurineSpawned: (name) => `🧸 나만의 3D 클레이 인형 "${name}"이(가) 상륙했어요!`
+      }
+    };
+
+    Object.keys(EXTRA_I18N_V2).forEach((lang) => {
+      Object.assign(I18N[lang].ui, EXTRA_I18N_V2[lang]);
     });
 
     function getCrawlEventText(eventId) {
@@ -5019,6 +5333,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
 
         flyToIsland(islandId);
         moveMascotTo(islandId, true);
+        if (typeof moveMyFigurineTo === 'function') moveMyFigurineTo(islandId);
         refreshVisualState();
       }
 
@@ -5208,10 +5523,13 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         // Update cocktail matcher result
         computeRecipe();
 
-        // Update Auth HUD, Passport, Pub Crawl modals & 3D track banner
+        // Update Auth HUD, Passport, Pub Crawl modals, Live Clock, Stats & 3D track banner
         updateAuthHud();
+        updateLiveClock();
+        updateIslanderStats();
         if (authModal.classList.contains('open')) renderPassportModal();
         if (crawlModal.classList.contains('open')) renderCrawlModalCurrentView();
+        if (rosterModal.classList.contains('open')) renderRosterModal();
         if (activeCrawlTrackId) renderCrawlBanner(activeCrawlTrackId);
       }
 
@@ -5358,11 +5676,13 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
 
         let hopIdx = 0;
         moveMascotTo(ev.route[0], false);
+        moveMyFigurineTo(ev.route[0]);
         mascotBubble.textContent = getUI().mascotTrackLine;
         mascotBubble.classList.add('show');
         crawlMascotTimer = setInterval(() => {
           hopIdx = (hopIdx + 1) % ev.route.length;
           moveMascotTo(ev.route[hopIdx], false);
+          moveMyFigurineTo(ev.route[hopIdx]);
         }, 2200);
       }
 
@@ -5674,10 +5994,16 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           joinedAt: new Date().toISOString()
         };
         saveLocalStore();
+        upsertRosterProfile(currentUser);
+        syncIslanderFigurines();
         updateAuthHud();
+        updateIslanderStats();
         renderPassportModal();
-        showToast(getUI().toastLoggedIn);
+        showToast(getUI().toastFigurineSpawned(currentUser.nickname));
         syncIslanderToCloud(currentUser);
+        if (!pendingCrawlEventId) {
+          focusFigurine(currentUser.id);
+        }
 
         if (pendingCrawlEventId) {
           const evId = pendingCrawlEventId;
@@ -5690,7 +6016,9 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       document.getElementById('btn-logout').addEventListener('click', () => {
         currentUser = null;
         saveLocalStore();
+        syncIslanderFigurines();
         updateAuthHud();
+        updateIslanderStats();
         renderPassportModal();
         showToast(getUI().toastLoggedOut);
       });
@@ -5886,6 +6214,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         userRegs.push(reg);
         saveLocalStore();
         updateAuthHud();
+        updateIslanderStats();
         document.getElementById('crawl-note').value = '';
         openBibView(ev.id);
         if (activeCrawlTrackId === ev.id) renderCrawlBanner(ev.id);
@@ -5899,6 +6228,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         userRegs = userRegs.filter((r) => r.bibNo !== reg.bibNo);
         saveLocalStore();
         updateAuthHud();
+        updateIslanderStats();
         if (activeCrawlTrackId === reg.eventId) renderCrawlBanner(reg.eventId);
         showToast(getUI().toastRegCancelled);
         syncRegistrationToCloud(reg, 'cancel');
@@ -5962,6 +6292,457 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       document.getElementById('btn-copy-sql').addEventListener('click', () => copyTextFromId('snippet-sql'));
       document.getElementById('btn-copy-gs').addEventListener('click', () => copyTextFromId('snippet-gs'));
 
+      // ==================== LIVE CLOCK + ISLANDER STATS + 3D CLAY FIGURINES ====================
+      const SEED_ISLANDERS = [
+        { id: 'HUSH-0102', nickname: '小美', avatar: '🍸', vibe: 'explorer', islandId: 'bespoke' },
+        { id: 'HUSH-0108', nickname: '阿凱', avatar: '🍗', vibe: 'foodie', islandId: 'byof' },
+        { id: 'HUSH-0115', nickname: 'Yuki', avatar: '🫖', vibe: 'tea', islandId: 'vessels' },
+        { id: 'HUSH-0124', nickname: 'Mina', avatar: '🍊', vibe: 'tea', islandId: 'tea-fruit' },
+        { id: 'HUSH-0137', nickname: 'Leo', avatar: '🌊', vibe: 'explorer', islandId: 'love-river' },
+        { id: 'HUSH-0149', nickname: '阿志', avatar: '🥃', vibe: 'mocktail', islandId: 'cozy-lounge' }
+      ];
+
+      const AVATAR_STYLES = {
+        '🥃': { body: 0xD98245, hat: 0x7A4930, hair: 0x3D2B22, style: 'beret' },
+        '🍸': { body: 0xE67E8A, hat: 0x86C7B5, hair: 0x4A332A, style: 'glass' },
+        '🫖': { body: 0x7CB59E, hat: 0xE8C882, hair: 0x2F2623, style: 'cap' },
+        '🍊': { body: 0xF2A241, hat: 0x6AA862, hair: 0x4C3222, style: 'orange' },
+        '🍗': { body: 0xE5B84B, hat: 0xD95B38, hair: 0x382820, style: 'snack' },
+        '🌊': { body: 0x6B9FD0, hat: 0xFFF2D6, hair: 0x332A26, style: 'bucket' }
+      };
+
+      const BASE_HISTORICAL_ISLANDERS = 122;
+      let savedRoster = [];
+      let cloudIslanders = [];
+      try { savedRoster = JSON.parse(localStorage.getItem('hush_islanders_roster') || '[]'); } catch (e) {}
+
+      function upsertRosterProfile(profile) {
+        if (!profile || !profile.id) return;
+        const idx = savedRoster.findIndex((p) => p.id === profile.id || (p.email && profile.email && p.email === profile.email));
+        const rec = {
+          id: profile.id,
+          nickname: profile.nickname,
+          email: profile.email || '',
+          avatar: profile.avatar || '🥃',
+          vibe: profile.vibe || 'explorer',
+          islandId: selectedId || 'center'
+        };
+        if (idx >= 0) savedRoster[idx] = rec;
+        else savedRoster.push(rec);
+        try { localStorage.setItem('hush_islanders_roster', JSON.stringify(savedRoster)); } catch (e) {}
+      }
+
+      function getAllActiveIslanders() {
+        const map = new Map();
+        SEED_ISLANDERS.forEach((p) => map.set(p.id, { ...p }));
+        cloudIslanders.forEach((p) => map.set(p.id, { ...p }));
+        savedRoster.forEach((p) => map.set(p.id, { ...p }));
+        if (currentUser) {
+          map.set(currentUser.id, {
+            id: currentUser.id,
+            nickname: currentUser.nickname,
+            email: currentUser.email,
+            avatar: currentUser.avatar || '🥃',
+            vibe: currentUser.vibe || 'explorer',
+            islandId: selectedId || 'center'
+          });
+        }
+        return Array.from(map.values()).slice(0, 18); // Cap at 18 live 3D figurines for crisp 60fps
+      }
+
+      const islandersGroup = new THREE.Group();
+      scene.add(islandersGroup);
+      const islanderActors = new Map(); // id -> { profile, isMe, mesh, leftArm, rightArm, halo, tagEl, islandId, startPos, targetPos, hopT, offsetAngle, offsetRad, phase, nextWanderAt }
+      let showFigurineTags = true;
+
+      function createIslanderFigurine(profile, isMe) {
+        const st = AVATAR_STYLES[profile.avatar] || AVATAR_STYLES['🥃'];
+        const g = new THREE.Group();
+        const scale = isMe ? 0.94 : 0.78;
+        g.scale.set(scale, scale, scale);
+
+        // Chubby little clay shoes
+        const shoeMat = clayMat(0x4A3A32);
+        [-0.065, 0.065].forEach((sx) => {
+          const shoe = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 8), shoeMat);
+          shoe.scale.set(1.0, 0.65, 1.35);
+          shoe.position.set(sx, 0.04, 0.02);
+          shoe.castShadow = true;
+          g.add(shoe);
+        });
+
+        // Cute pastel clay torso
+        const torso = createCapsule(0.135, 0.34, clayMat(st.body));
+        torso.position.y = 0.24;
+        g.add(torso);
+
+        // Cute tiny arms that wave gently
+        const armMat = clayMat(st.body);
+        const leftArm = new THREE.Group();
+        leftArm.position.set(-0.145, 0.31, 0);
+        const lMesh = createCapsule(0.042, 0.16, armMat);
+        lMesh.position.set(-0.02, -0.05, 0.02);
+        lMesh.rotation.z = 0.42;
+        leftArm.add(lMesh);
+        g.add(leftArm);
+
+        const rightArm = new THREE.Group();
+        rightArm.position.set(0.145, 0.31, 0);
+        const rMesh = createCapsule(0.042, 0.16, armMat);
+        rMesh.position.set(0.02, -0.05, 0.02);
+        rMesh.rotation.z = -0.42;
+        rightArm.add(rMesh);
+        g.add(rightArm);
+
+        // Round clay head + rosy cheeks + glossy dot eyes
+        const head = new THREE.Mesh(new THREE.SphereGeometry(0.165, 16, 14), clayMat(0xFAD9BE));
+        head.position.y = 0.53;
+        head.castShadow = true;
+        g.add(head);
+
+        const eyeMat = clayMat(0x281E19, { roughness: 0.2, noBump: true });
+        [-0.052, 0.052].forEach((ex) => {
+          const eye = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), eyeMat);
+          eye.position.set(ex, 0.54, 0.148);
+          g.add(eye);
+        });
+        const blushMat = clayMat(0xF5989D, { roughness: 0.7, noBump: true });
+        [-0.095, 0.095].forEach((bx) => {
+          const blush = new THREE.Mesh(new THREE.SphereGeometry(0.026, 8, 8), blushMat);
+          blush.scale.set(1.2, 0.7, 0.5);
+          blush.position.set(bx, 0.50, 0.135);
+          g.add(blush);
+        });
+
+        // Hair cap
+        const hair = new THREE.Mesh(
+          new THREE.SphereGeometry(0.172, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.54),
+          clayMat(st.hair)
+        );
+        hair.position.y = 0.555;
+        hair.rotation.x = -0.22;
+        g.add(hair);
+
+        // Signature cute hat / accessory matching avatar
+        if (st.style === 'beret') {
+          const beret = new THREE.Mesh(new THREE.SphereGeometry(0.145, 12, 10), clayMat(st.hat));
+          beret.scale.set(1.15, 0.42, 1.15);
+          beret.position.set(0.03, 0.71, -0.02);
+          beret.rotation.z = -0.22;
+          beret.castShadow = true;
+          g.add(beret);
+        } else if (st.style === 'glass') {
+          const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.12, 0.032, 8, 16), clayMat(st.hat));
+          scarf.rotation.x = Math.PI / 2;
+          scarf.position.y = 0.39;
+          g.add(scarf);
+          const cup = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.09, 10), clayMat(0xFFF5E6, { roughness: 0.35 }));
+          cup.rotation.x = Math.PI;
+          cup.position.set(0.05, 0.02, 0.08);
+          rightArm.add(cup);
+        } else if (st.style === 'cap') {
+          const cap = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.12, 14), clayMat(st.hat));
+          cap.position.y = 0.72;
+          cap.castShadow = true;
+          g.add(cap);
+        } else if (st.style === 'orange') {
+          const bob = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), clayMat(0xF58A2C));
+          bob.position.y = 0.74;
+          g.add(bob);
+          const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), clayMat(st.hat));
+          leaf.scale.set(1.5, 0.5, 0.8);
+          leaf.position.set(0.05, 0.78, 0);
+          g.add(leaf);
+        } else if (st.style === 'snack') {
+          const bag = createRoundedBox(0.11, 0.13, 0.08, 0.02, clayMat(0xD8A878));
+          bag.position.set(0.04, -0.10, 0.06);
+          rightArm.add(bag);
+          const headband = new THREE.Mesh(new THREE.TorusGeometry(0.155, 0.024, 8, 16), clayMat(st.hat));
+          headband.rotation.x = Math.PI / 2.2;
+          headband.position.y = 0.63;
+          g.add(headband);
+        } else if (st.style === 'bucket') {
+          const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.22, 0.035, 16), clayMat(st.hat));
+          brim.position.y = 0.67;
+          g.add(brim);
+          const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.15, 0.10, 14), clayMat(st.hat));
+          crown.position.y = 0.73;
+          g.add(crown);
+        }
+
+        // Golden floating halo for the logged-in user's own clay figurine!
+        let halo = null;
+        if (isMe) {
+          halo = new THREE.Mesh(
+            new THREE.TorusGeometry(0.17, 0.024, 10, 22),
+            new THREE.MeshBasicMaterial({ color: 0xFFD166 })
+          );
+          halo.rotation.x = Math.PI / 2;
+          halo.position.y = 0.90;
+          g.add(halo);
+        }
+
+        return { mesh: g, leftArm, rightArm, halo };
+      }
+
+      function computeFigurineSpot(islandId, angle, rad) {
+        const entry = islandMap.get(islandId) || islandMap.get('center');
+        return new THREE.Vector3(
+          entry.worldPos.x + Math.cos(angle) * rad,
+          entry.root.position.y + 0.72,
+          entry.worldPos.z + Math.sin(angle) * rad
+        );
+      }
+
+      function syncIslanderFigurines() {
+        const list = getAllActiveIslanders();
+        const keepIds = new Set(list.map((p) => p.id));
+
+        // Remove stale figurines
+        islanderActors.forEach((actor, id) => {
+          if (!keepIds.has(id)) {
+            islandersGroup.remove(actor.mesh);
+            if (actor.tagEl && actor.tagEl.parentNode) actor.tagEl.parentNode.removeChild(actor.tagEl);
+            islanderActors.delete(id);
+          }
+        });
+
+        // Add or update figurines
+        list.forEach((p, idx) => {
+          const isMe = !!(currentUser && currentUser.id === p.id);
+          const existing = islanderActors.get(p.id);
+
+          if (existing && existing.profile.avatar === p.avatar && existing.isMe === isMe) {
+            existing.profile = p;
+            existing.tagEl.textContent = isMe ? `⭐ ${p.nickname}` : `${p.avatar} ${p.nickname}`;
+            return;
+          }
+
+          if (existing) {
+            islandersGroup.remove(existing.mesh);
+            if (existing.tagEl && existing.tagEl.parentNode) existing.tagEl.parentNode.removeChild(existing.tagEl);
+            islanderActors.delete(p.id);
+          }
+
+          const islandId = (p.islandId && islandMap.has(p.islandId))
+            ? p.islandId
+            : ISLANDS[idx % ISLANDS.length].id;
+          const angle = (idx * 2.15 + 1.1) % (Math.PI * 2);
+          const rad = isMe ? 0.78 : (0.82 + (idx % 3) * 0.14);
+          const pos = computeFigurineSpot(islandId, angle, rad);
+
+          const built = createIslanderFigurine(p, isMe);
+          built.mesh.position.copy(pos);
+          islandersGroup.add(built.mesh);
+
+          const tagEl = document.createElement('button');
+          tagEl.type = 'button';
+          tagEl.className = 'figurine-tag' + (isMe ? ' is-me' : '');
+          tagEl.textContent = isMe ? `⭐ ${p.nickname}` : `${p.avatar} ${p.nickname}`;
+          tagEl.addEventListener('click', (e) => {
+            e.stopPropagation();
+            focusFigurine(p.id);
+          });
+          labelsLayer.appendChild(tagEl);
+
+          islanderActors.set(p.id, {
+            profile: p,
+            isMe,
+            mesh: built.mesh,
+            leftArm: built.leftArm,
+            rightArm: built.rightArm,
+            halo: built.halo,
+            tagEl,
+            islandId,
+            startPos: pos.clone(),
+            targetPos: pos.clone(),
+            hopT: 1,
+            offsetAngle: angle,
+            offsetRad: rad,
+            phase: idx * 1.17,
+            nextWanderAt: 6 + idx * 2.7
+          });
+        });
+      }
+
+      function hopActorToIsland(actor, targetIslandId) {
+        if (!actor || !islandMap.has(targetIslandId)) return;
+        actor.startPos.copy(actor.mesh.position);
+        actor.islandId = targetIslandId;
+        actor.targetPos.copy(computeFigurineSpot(targetIslandId, actor.offsetAngle, actor.offsetRad));
+        actor.hopT = 0;
+      }
+
+      function moveMyFigurineTo(islandId) {
+        if (!currentUser) return;
+        const me = islanderActors.get(currentUser.id);
+        if (me) hopActorToIsland(me, islandId);
+      }
+
+      function focusFigurine(islanderId) {
+        const actor = islanderActors.get(islanderId);
+        if (!actor) return;
+        flyToIsland(actor.islandId);
+        // Cheerful little jump in place!
+        actor.startPos.copy(actor.mesh.position);
+        actor.targetPos.copy(computeFigurineSpot(actor.islandId, actor.offsetAngle, actor.offsetRad));
+        actor.hopT = 0;
+      }
+
+      // Live Clock & Smart Hush.Drinker Business Hours (Asia/Taipei)
+      function updateLiveClock() {
+        const now = new Date();
+        const ui = getUI();
+        const pad = (n) => String(n).padStart(2, '0');
+        // Display Kaohsiung / Taiwan local time (UTC+8) when possible, falling back to browser local
+        let y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate(), dow = now.getDay(), hh = now.getHours(), mm = now.getMinutes(), ss = now.getSeconds();
+        try {
+          const parts = new Intl.DateTimeFormat('en-US', {
+            timeZone: 'Asia/Taipei',
+            year: 'numeric', month: 'numeric', day: 'numeric',
+            weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
+          }).formatToParts(now);
+          const getP = (t) => parts.find((x) => x.type === t)?.value;
+          y = Number(getP('year'));
+          m = Number(getP('month'));
+          d = Number(getP('day'));
+          hh = Number(getP('hour')) % 24;
+          mm = Number(getP('minute'));
+          ss = Number(getP('second'));
+          const wdMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+          if (wdMap[getP('weekday')] !== undefined) dow = wdMap[getP('weekday')];
+        } catch (e) {}
+
+        const wd = ui.weekdays[dow];
+        let dateStr = `${y}/${pad(m)}/${pad(d)} (${wd})`;
+        if (currentLang === 'en') dateStr = `${wd}, ${y}-${pad(m)}-${pad(d)}`;
+        else if (currentLang === 'ja') dateStr = `${y}年${m}月${d}日(${wd})`;
+        else if (currentLang === 'ko') dateStr = `${y}.${pad(m)}.${pad(d)} (${wd})`;
+
+        document.getElementById('live-clock-date').textContent = dateStr;
+        document.getElementById('live-clock-time').textContent = `${pad(hh)}:${pad(mm)}:${pad(ss)}`;
+
+        // Hush.Drinker Hours: Sun-Thu 19:00-02:00, Fri-Sat 19:00-03:00, Closed Wed
+        const isAfterMidnightOpen =
+          (dow === 6 || dow === 0) ? (hh < 3) : // Sat/Sun early morning (Fri/Sat night)
+          (dow === 4) ? false : // Thu early morning (Wed night closed)
+          (hh < 2);
+        const isEveningOpen = (dow !== 3) && (hh >= 19);
+        const isOpen = isAfterMidnightOpen || isEveningOpen;
+
+        const badge = document.getElementById('bar-open-badge');
+        if (isOpen) {
+          badge.textContent = ui.barOpenNow;
+          badge.classList.remove('closed');
+        } else if (dow === 3) {
+          badge.textContent = ui.barClosedWed;
+          badge.classList.add('closed');
+        } else {
+          badge.textContent = ui.barOpens19;
+          badge.classList.add('closed');
+        }
+      }
+
+      function computeTotalStats() {
+        const onlineCount = islanderActors.size;
+        const uniqueExtra = new Set([...savedRoster.map((x) => x.id), ...cloudIslanders.map((x) => x.id)]);
+        if (currentUser) uniqueExtra.add(currentUser.id);
+        const totalIslanders = BASE_HISTORICAL_ISLANDERS + SEED_ISLANDERS.length + uniqueExtra.size;
+        const totalRunners = PUB_CRAWL_EVENTS.reduce((sum, ev) => sum + (ev.capacity - getEventRemainingSpots(ev)), 0);
+        return { onlineCount, totalIslanders, totalRunners };
+      }
+
+      function updateIslanderStats() {
+        const ui = getUI();
+        const { onlineCount, totalIslanders, totalRunners } = computeTotalStats();
+        document.getElementById('stats-pill-text').textContent = ui.statsPillFmt(onlineCount, totalIslanders);
+        document.getElementById('kpi-total-islanders').textContent = String(totalIslanders);
+        document.getElementById('kpi-online-figurines').textContent = String(onlineCount);
+        document.getElementById('kpi-crawl-runners').textContent = String(totalRunners);
+      }
+
+      const rosterModal = document.getElementById('roster-modal');
+
+      function renderRosterModal() {
+        updateIslanderStats();
+        const ui = getUI();
+        const ctaBtn = document.getElementById('btn-roster-login-cta');
+        ctaBtn.textContent = currentUser ? ui.rosterFindMe : ui.rosterMakeMine;
+
+        const listEl = document.getElementById('roster-list');
+        const actors = Array.from(islanderActors.values()).sort((a, b) => (b.isMe ? 1 : 0) - (a.isMe ? 1 : 0));
+        listEl.innerHTML = actors.map((a) => {
+          const isl = islandMap.get(a.islandId)?.data || ISLANDS[0];
+          const islTx = getIslandText(isl);
+          return `
+            <div class="roster-item ${a.isMe ? 'is-me' : ''}">
+              <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                <div style="font-size:22px;width:36px;height:36px;border-radius:11px;background:#FFF4E4;display:flex;align-items:center;justify-content:center;flex-shrink:0;">${a.profile.avatar}</div>
+                <div style="min-width:0;">
+                  <div style="font-size:13.5px;font-weight:900;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                    <span>${a.profile.nickname}</span>
+                    ${a.isMe ? `<span class="event-badge" style="background:var(--terracotta);color:#FFFBF4;">⭐ ${ui.rosterYouBadge}</span>` : ''}
+                  </div>
+                  <div style="font-size:11.5px;color:var(--ink-muted);">${getVibeLabel(a.profile.vibe)} · ${ui.rosterAtIsland}${isl.emoji} ${islTx.title}</div>
+                </div>
+              </div>
+              <button type="button" class="btn-ghost" style="padding:5px 10px;font-size:11.5px;flex-shrink:0;" data-locate-fig="${a.profile.id}">${ui.rosterLocate}</button>
+            </div>
+          `;
+        }).join('');
+
+        listEl.querySelectorAll('[data-locate-fig]').forEach((b) => {
+          b.addEventListener('click', () => {
+            rosterModal.classList.remove('open');
+            focusFigurine(b.dataset.locateFig);
+          });
+        });
+      }
+
+      async function fetchCloudIslanders() {
+        if (!cloudCfg.supabaseUrl || !cloudCfg.supabaseAnonKey) return;
+        try {
+          const res = await fetch(`${cloudCfg.supabaseUrl}/rest/v1/islanders?select=islander_id,nickname,avatar,vibe&limit=12`, {
+            headers: {
+              'apikey': cloudCfg.supabaseAnonKey,
+              'Authorization': `Bearer ${cloudCfg.supabaseAnonKey}`
+            }
+          });
+          if (!res.ok) return;
+          const rows = await res.json();
+          cloudIslanders = rows.map((r, i) => ({
+            id: r.islander_id,
+            nickname: r.nickname,
+            avatar: r.avatar || '🥃',
+            vibe: r.vibe || 'explorer',
+            islandId: ISLANDS[(i + 2) % ISLANDS.length].id
+          }));
+          syncIslanderFigurines();
+          updateIslanderStats();
+        } catch (e) {}
+      }
+
+      document.getElementById('btn-islanders-stats').addEventListener('click', () => {
+        renderRosterModal();
+        rosterModal.classList.add('open');
+      });
+      document.getElementById('roster-close').addEventListener('click', () => rosterModal.classList.remove('open'));
+      rosterModal.addEventListener('click', (e) => { if (e.target === rosterModal) rosterModal.classList.remove('open'); });
+      document.getElementById('toggle-figurine-tags').addEventListener('change', (e) => {
+        showFigurineTags = e.target.checked;
+      });
+      document.getElementById('btn-roster-login-cta').addEventListener('click', () => {
+        rosterModal.classList.remove('open');
+        if (currentUser) {
+          focusFigurine(currentUser.id);
+        } else {
+          renderPassportModal();
+          authModal.classList.add('open');
+        }
+      });
+
+      setInterval(updateLiveClock, 1000);
+
       document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
       });
@@ -5998,6 +6779,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           authModal.classList.remove('open');
           crawlModal.classList.remove('open');
           cloudModal.classList.remove('open');
+          rosterModal.classList.remove('open');
           return;
         }
         const tag = document.activeElement ? document.activeElement.tagName : '';
@@ -6187,12 +6969,61 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           });
         }
 
+        // 10. Cute 3D Clay Islander Figurines animation, gentle island hopping & mini name tags
+        islanderActors.forEach((actor) => {
+          if (actor.hopT < 1) {
+            actor.hopT = Math.min(1, actor.hopT + dt * 1.75);
+            const u = actor.hopT;
+            const ease = 1 - Math.pow(1 - u, 3);
+            actor.mesh.position.lerpVectors(actor.startPos, actor.targetPos, ease);
+            actor.mesh.position.y += Math.sin(u * Math.PI) * 1.15;
+          } else {
+            const host = islandMap.get(actor.islandId);
+            if (host) {
+              actor.mesh.position.y = host.root.position.y + 0.72 + Math.abs(Math.sin(t * 2.6 + actor.phase)) * 0.045;
+            }
+            // Non-user fellow figurines gently wander to another island occasionally
+            if (!actor.isMe && t > actor.nextWanderAt) {
+              actor.nextWanderAt = t + 11 + Math.random() * 10;
+              const nextIsl = ISLANDS[Math.floor(Math.random() * ISLANDS.length)];
+              hopActorToIsland(actor, nextIsl.id);
+            }
+          }
+          // Cute waving arms & facing camera gently
+          actor.mesh.lookAt(camera.position.x, actor.mesh.position.y, camera.position.z);
+          actor.leftArm.rotation.z = 0.25 + Math.sin(t * 3.8 + actor.phase) * 0.22;
+          actor.rightArm.rotation.z = -0.25 - Math.sin(t * 3.8 + actor.phase + 0.7) * 0.22;
+          if (actor.halo) {
+            actor.halo.rotation.z += dt * 1.5;
+            actor.halo.position.y = 0.90 + Math.sin(t * 3.2) * 0.03;
+          }
+
+          // Project mini name tag
+          const shouldShowTag = actor.isMe || showFigurineTags;
+          if (shouldShowTag) {
+            projVec.set(actor.mesh.position.x, actor.mesh.position.y + (actor.isMe ? 1.05 : 0.84), actor.mesh.position.z);
+            projVec.project(camera);
+            if (projVec.z < 1) {
+              actor.tagEl.style.left = `${(projVec.x * halfW + halfW).toFixed(1)}px`;
+              actor.tagEl.style.top = `${(-projVec.y * halfH + halfH).toFixed(1)}px`;
+              actor.tagEl.style.display = 'inline-flex';
+              actor.tagEl.style.zIndex = actor.isMe ? '32' : String(Math.max(6, Math.round((1 - projVec.z) * 80)));
+            } else {
+              actor.tagEl.style.display = 'none';
+            }
+          } else {
+            actor.tagEl.style.display = 'none';
+          }
+        });
+
         renderer.render(scene, camera);
       }
 
       // Kick off
+      syncIslanderFigurines();
       applyLanguage(currentLang);
       fetchCloudEventCounts();
+      fetchCloudIslanders();
       refreshVisualState();
       animate();
 
