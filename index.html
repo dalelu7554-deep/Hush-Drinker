@@ -1820,6 +1820,116 @@
       color: var(--terracotta) !important;
     }
 
+    /* Weekly Kaohsiung Events Push Hub & Floating Push Card */
+    .btn-events-hub {
+      background: linear-gradient(135deg, #4E89AE, #396D91);
+      color: #FFFBF4 !important;
+      border: 1.5px solid rgba(206, 234, 252, 0.85) !important;
+      box-shadow: 0 6px 18px rgba(57, 109, 145, 0.28);
+    }
+
+    .btn-events-hub:hover {
+      background: linear-gradient(135deg, #5A97BD, #43799E) !important;
+      transform: translateY(-1px);
+    }
+
+    .ev-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 10px 0 12px;
+    }
+
+    .ev-card {
+      background: #FFFFFF;
+      border: 1.5px solid rgba(118, 100, 88, 0.14);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
+      box-shadow: 0 3px 12px rgba(56, 36, 20, 0.04);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .ev-card:hover {
+      border-color: #4E89AE;
+      transform: translateY(-1px);
+    }
+
+    .ev-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .ev-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #E8F4FA;
+      color: #2E6A8F;
+      white-space: nowrap;
+    }
+
+    .ev-tag.hot {
+      background: #FFF0DC;
+      color: var(--terracotta);
+    }
+
+    .ev-title {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    .ev-meta {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+
+    .ev-after-tip {
+      margin-top: 6px;
+      padding: 6px 9px;
+      border-radius: 10px;
+      background: #FFF7EC;
+      font-size: 11.5px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Live Push Notification Banner (Top-Right Slide-In) */
+    .push-notif {
+      position: fixed;
+      top: 84px;
+      right: 16px;
+      width: 330px;
+      max-width: calc(100vw - 32px);
+      background: rgba(46, 35, 29, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #FFFBF4;
+      border: 1.5px solid rgba(156, 214, 245, 0.45);
+      border-radius: 18px;
+      padding: 12px 14px;
+      box-shadow: 0 18px 44px rgba(18, 12, 8, 0.34);
+      z-index: 88;
+      transform: translateX(calc(100% + 28px));
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .push-notif.show {
+      transform: translateX(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
     @media (max-width: 520px) {
       .social-links-grid, .landmark-grid {
         grid-template-columns: 1fr;
@@ -1967,6 +2077,10 @@
         <span class="pulse-dot"></span><span data-i18n="btnCrawl">🏃 酒精路跑</span>
       </button>
 
+      <button class="btn-pill btn-standalone btn-events-hub" id="btn-events-hub" data-i18n-title="btnEventsTitle" title="WeKenGo 每週高雄活動推播看板">
+        <span data-i18n="btnEvents">📣 週末活動推播</span>
+      </button>
+
       <button class="btn-pill btn-standalone" id="btn-auth" data-i18n-title="btnAuthTitle" title="登島者護照登入">
         <span id="btn-auth-label">🪪 登島登入</span>
       </button>
@@ -1982,6 +2096,19 @@
   </div>
 
   <div class="app-toast" id="app-toast"></div>
+
+  <!-- Live Kaohsiung Weekend Push Notification Card -->
+  <div class="push-notif" id="push-notif" role="status">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;">
+      <span style="font-size:11px;font-weight:800;color:#9CD6F5;" data-i18n="pushNotifBadge">📣 WeKenGo 高雄週末活動推播</span>
+      <button type="button" id="push-notif-close" style="background:none;border:none;color:#FFFBF4;cursor:pointer;font-size:14px;opacity:0.75;">✕</button>
+    </div>
+    <div style="font-size:13.5px;font-weight:900;margin-bottom:3px;" id="push-notif-title"></div>
+    <div style="font-size:12px;opacity:0.86;line-height:1.45;margin-bottom:8px;" id="push-notif-body"></div>
+    <div style="display:flex;gap:6px;justify-content:flex-end;">
+      <button type="button" class="stop-chip" id="push-notif-open" data-i18n="pushNotifOpen">查看全部本週活動 ↗</button>
+    </div>
+  </div>
 
   <!-- Bottom HUD -->
   <footer class="hud-bottom">
@@ -2474,6 +2601,34 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
     </div>
   </div>
 
+  <!-- Weekly Kaohsiung Weekend Events Push Hub Modal (WeKenGo) -->
+  <div class="modal-backdrop" id="events-modal">
+    <div class="modal-card modal-wide">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px;">
+        <h2 data-i18n="eventsHubTitle">📣 高雄週末活動推播島（WeKenGo）</h2>
+        <button class="drawer-close" id="events-close">✕</button>
+      </div>
+      <p class="modal-sub" data-i18n="eventsHubSub">同步整理高雄每週精選市集、展演與高流駁二快閃！逛完活動順路散步到五福四路 11 號小聲點喝一杯。</p>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;padding:10px 12px;border-radius:14px;background:#EEF6FB;border:1px solid rgba(78,137,174,0.22);">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-primary" id="btn-sub-push" style="padding:6px 12px;font-size:12px;background:linear-gradient(135deg,#4E89AE,#396D91);" data-i18n="eventsSubBtn">🔔 訂閱每週五活動推播</button>
+          <button type="button" class="btn-ghost" id="btn-test-push" style="padding:5px 10px;font-size:11.5px;" data-i18n="eventsTestPush">📣 試播一則推播</button>
+        </div>
+        <a href="https://wekengo.tw/city/kaohsiung/weekend" target="_blank" rel="noopener" class="btn-ghost" style="padding:5px 11px;font-size:11.5px;text-decoration:none;color:var(--terracotta);border-color:rgba(217,107,56,0.35);" data-i18n="eventsOpenWekengo">↗ WeKenGo 即時完整頁</a>
+      </div>
+
+      <div class="ev-tabs" id="ev-cat-tabs">
+        <button type="button" class="choice-chip selected" data-ev-cat="all" data-i18n="evCatAll">全部活動</button>
+        <button type="button" class="choice-chip" data-ev-cat="market" data-i18n="evCatMarket">🎪 週末市集</button>
+        <button type="button" class="choice-chip" data-ev-cat="expo" data-i18n="evCatExpo">🦖 展覽快閃</button>
+        <button type="button" class="choice-chip" data-ev-cat="harbor" data-i18n="evCatHarbor">🎵 港灣高流</button>
+      </div>
+
+      <div id="events-list-container" style="max-height:360px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
   <!-- Three.js r128 UMD with fallback CDN -->
   <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"
           onerror="this.onerror=null;this.src='https://unpkg.com/three@0.128.0/build/three.min.js'"></script>
@@ -2861,10 +3016,30 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           { title: '慢節奏深夜電影感', desc: '溫潤老宅與精心選樂讓人卸下防備，非常適合獨酌或跟懂你的朋友深聊到深夜。' }
         ],
         mascotLine: '喝完「小聲點」再去 1.5 公里外的「無聲的所在」，根本最浪漫跑吧片單 🎞️'
+      },
+      {
+        id: 'kh-events',
+        num: '19',
+        q: -1, r: 2,
+        pillar: 'H2',
+        emoji: '📣',
+        title: '高雄活動推播島',
+        subtitle: 'WeKenGo 每週高雄週末市集 × 展演',
+        clayColor: 0x7EB4D6,
+        rimColor: 0x5B91B5,
+        elevation: 0.30,
+        quote: '整合 WeKenGo 高雄週末活動情報！每週五推播駁二市集、高流海風小市與最新快閃展，白天玩高雄、晚上散步回小聲點乾杯。',
+        policies: [
+          { title: 'WeKenGo 每週高雄週末直連', desc: '整合 wekengo.tw/city/kaohsiung/weekend 每週活動整理，市集、快閃店與港灣展演一次掌握。' },
+          { title: '本週末鹽埕駁二熱點（1/2–1/3）', desc: '駁二大義《邊緣人市集》、蓬萊《弗金・森市集》、大勇《SPSTN 三波轉運站》與《Life with Pingu》快閃店！' },
+          { title: '高流海風小市與 1 月接力市集', desc: '1/9–1/17 高流海音館《海風小市》、1/22–1/31 誠品《貓步漫遊者》與雄店市集週週不斷電。' },
+          { title: '每週五微醺推播提醒', desc: '開啟「📣 週末活動推播」即可訂閱週五推播通知，並直接串聯「逛完市集→小聲點外食配特調」完美路線！' }
+        ],
+        mascotLine: '想知道這週末高雄有哪些市集跟展覽？點開「📣 週末活動推播」我馬上報給你！'
       }
     ];
 
-    // 22 Curated Collaboration Lines (協作線)
+    // 24 Curated Collaboration Lines (協作線)
     const COLLABS = [
       { from: 'center', to: 'bespoke', label: '吧台即興風味對談', desc: '坐在核心吧台與調酒師面對面聊口味，即時微調每一杯無酒單特調的酸甜與酒感。' },
       { from: 'center', to: 'vessels', label: '驚喜器皿出杯儀式', desc: '吧台後方藏著各式茶壺、酒甕與奇想酒杯，每次出杯都為整桌帶來驚呼與話題。' },
@@ -2887,7 +3062,9 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       { from: 'bar-nautilus', to: 'center', label: '精釀暖胃 → 客製調酒續攤', desc: '先在鸚鵡螺餐酒館大口吃漢堡配拉霸精釀，再走 4 分鐘到小聲點喝一杯茶香調酒收尾。' },
       { from: 'love-river', to: 'bar-lilgaz', label: '跨過高雄橋五福微醺軸線', desc: '沿五福路走過愛河夜景，不到 1 公里就能鑽進前金地下室名店 LIL GAZ 續杯！' },
       { from: 'bar-lilgaz', to: 'bar-thanga', label: '前金雙風格老宅跑吧', desc: '從地下 Speakeasy 散步到滿室台灣老窗花的窗吧，一次收藏高雄前金兩種經典魅力。' },
-      { from: 'bar-thanga', to: 'bar-voiceover', label: '老窗花 × 電影老宅深夜片單', desc: '沿中華路串起窗吧與無聲的所在，與鹽埕小聲點共構 2 公里內最迷人的高雄老宅酒吧網。' }
+      { from: 'bar-thanga', to: 'bar-voiceover', label: '老窗花 × 電影老宅深夜片單', desc: '沿中華路串起窗吧與無聲的所在，與鹽埕小聲點共構 2 公里內最迷人的高雄老宅酒吧網。' },
+      { from: 'kh-events', to: 'kpmc', label: '週末市集 × 高流港灣聯動', desc: '白天逛駁二市集與高流海風小市，傍晚直接接續高流港灣夜景與音樂展演。' },
+      { from: 'kh-events', to: 'center', label: '週末活動推播 → 深夜續攤基地', desc: '收到 WeKenGo 高雄週末活動推播後，逛完市集順手買鹽埕小吃走進五福四路 11 號小聲點乾杯！' }
     ];
 
     // ==================== MULTI-LANGUAGE I18N (zh-TW / en / ja / ko) ====================
@@ -4757,6 +4934,235 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       I18N[lang].landmarks = EXTRA_I18N_V6[lang].landmarks;
     });
 
+    // ==================== WEEKLY KAOHSIUNG EVENTS BROADCAST HUB (WEKENGO · 4 LANGS) ====================
+    const KAOHSIUNG_WEEKEND_EVENTS = [
+      { id: 'ev-edge', cat: 'market', hot: true, date: '1/1 – 1/3', islandJump: 'kpmc' },
+      { id: 'ev-fujin', cat: 'market', hot: true, date: '1/1 – 1/3', islandJump: 'kpmc' },
+      { id: 'ev-spstn', cat: 'market', hot: false, date: '1/1 – 1/3', islandJump: 'kpmc' },
+      { id: 'ev-pingu', cat: 'expo', hot: true, date: '~ 3/9', islandJump: 'kpmc' },
+      { id: 'ev-xmas-kpmc', cat: 'harbor', hot: true, date: '~ 1/3', islandJump: 'kpmc' },
+      { id: 'ev-berry', cat: 'market', hot: false, date: '1/1 – 1/3', islandJump: 'mrt-yancheng' },
+      { id: 'ev-seabreeze', cat: 'harbor', hot: true, date: '1/9–1/10, 1/16–1/17', islandJump: 'kpmc' },
+      { id: 'ev-catwalk', cat: 'market', hot: false, date: '1/22 – 1/31', islandJump: 'kpmc' }
+    ];
+
+    const EXTRA_I18N_V7 = {
+      'zh-TW': {
+        ui: {
+          brandDesc: '愛河全景 × 2km 真實酒吧 × 高雄週末活動推播｜19 座島 × 24 條協作線',
+          loaderSub: '19 座六角黏土小島 × 愛河水岸 × WeKenGo 高雄週末推播',
+          statIslands: '🏝️ <strong>19</strong> 座黏土六角島',
+          statHighlights: '📋 <strong>76</strong> 項酒館與城市亮點',
+          statCollabs: '🔗 <strong>24</strong> 條微醺協作線',
+          btnEvents: '📣 週末活動推播',
+          btnEventsTitle: 'WeKenGo 每週高雄活動推播看板',
+          pushNotifBadge: '📣 WeKenGo 高雄週末活動推播',
+          pushNotifOpen: '查看全部本週活動 ↗',
+          eventsHubTitle: '📣 高雄週末活動推播島（WeKenGo）',
+          eventsHubSub: '整理 wekengo.tw 每週高雄精選市集、展演與駁二高流快閃！逛完活動順路散步到五福四路 11 號小聲點喝一杯。',
+          eventsSubBtn: '🔔 訂閱每週五活動推播',
+          eventsSubbedBtn: '✅ 已訂閱每週五推播',
+          eventsTestPush: '📣 試播一則推播',
+          eventsOpenWekengo: '↗ WeKenGo 即時完整頁',
+          evCatAll: '全部活動',
+          evCatMarket: '🎪 週末市集',
+          evCatExpo: '🦖 展覽快閃',
+          evCatHarbor: '🎵 港灣高流',
+          evOpenHubCta: '📣 開啟高雄週末活動推播看板（WeKenGo）↗',
+          evGoWekengoBtn: '↗ 前往 WeKenGo 查看',
+          evHotBadge: '🔥 本週末熱映',
+          toastSubOn: '🔔 已開啟每週五 18:00 高雄週末活動推播提醒！',
+          toastSubOff: '🔕 已取消活動推播訂閱'
+        },
+        weeklyEvents: {
+          'ev-edge': { title: '駁二・邊緣人市集《DANCE 又何奈》', venue: '駁二藝術特區 大義區紅磚廊道（距小聲點步行 8 分）', tip: '🍸 逛完大義紅磚廊道手作與餐車，散步 8 分鐘回小聲點喝杯客製鮮果茶酒！' },
+          'ev-fujin': { title: '弗金・森市集《港都拾物》', venue: '駁二蓬萊區戶外廣場／鼓山周邊（步行約 9 分）', tip: '🍸 挖寶文創選物後順路買鹽埕小吃，拎進小聲點輕鬆聚會！' },
+          'ev-spstn': { title: 'SPSTN 三波轉運站《超吉站》市集', venue: '駁二大勇區藝術廣場（步行約 8 分）', tip: '🍸 傍晚一路從大勇廣場散步經真愛碼頭愛河橋，直達五福四路 11 號！' },
+          'ev-pingu': { title: 'Life with Pingu 企鵝家族快閃店', venue: '駁二大勇區 P3 倉庫（展至 3/9・步行 8 分）', tip: '🍸 拍完可愛 Pingu 打卡照，晚上來小聲點拍復古茶壺特調！' },
+          'ev-xmas-kpmc': { title: '2026 高流聖誕趴（延伸展期）', venue: '高雄流行音樂中心 珊瑚礁群・鯨魚堤岸（步行 6 分）', tip: '🍸 看完高流港灣燈海與聖誕裝置，過個馬路吹愛河晚風就能進店微醺！' },
+          'ev-berry': { title: '《莓好聲活節》元旦新年市集', venue: '衛武營榕樹廣場南側（橘線直達鹽埕埔 O2）', tip: '🍸 搭高雄捷運橘線一路坐回 O2 鹽埕埔站，請調酒師客製一杯當季草莓特調！' },
+          'ev-seabreeze': { title: '高流《海風小市》（眷人吉市主辦）', venue: '高流海音館廣場 14:00–20:00（步行 5 分）', tip: '🍸 1/9–1/10、1/16–1/17 週末限定！傍晚逛完海風小市 19:00 剛好銜接小聲點開門！' },
+          'ev-catwalk': { title: '誠品《貓步漫遊者》＆雄店週末市集', venue: '駁二大勇／蓬萊戶外廣場（1/22–1/31）', tip: '🍸 1 月下旬每週末駁二都有大型文創市集，結束後最佳鹽埕續攤基地！' }
+        }
+      },
+      en: {
+        ui: {
+          brandDesc: 'Love River × 2km Real Bars × Weekly Kaohsiung Events | 19 Islands × 24 Links',
+          loaderSub: '19 Clay Hex Islands × Love River × WeKenGo Kaohsiung Events',
+          statIslands: '🏝️ <strong>19</strong> Clay Hex Islands',
+          statHighlights: '📋 <strong>76</strong> Bar & City Highlights',
+          statCollabs: '🔗 <strong>24</strong> Synergy Lines',
+          btnEvents: '📣 Weekend Push',
+          btnEventsTitle: 'WeKenGo Weekly Kaohsiung Events Push Hub',
+          pushNotifBadge: '📣 WeKenGo Kaohsiung Weekend Push',
+          pushNotifOpen: 'View All Weekend Events ↗',
+          eventsHubTitle: '📣 Kaohsiung Weekend Events Hub (WeKenGo)',
+          eventsHubSub: 'Curated weekly Kaohsiung markets, pop-ups & harbor festivals from wekengo.tw—stroll over to Hush.Drinker afterward!',
+          eventsSubBtn: '🔔 Subscribe Friday Push Alerts',
+          eventsSubbedBtn: '✅ Subscribed to Friday Push',
+          eventsTestPush: '📣 Demo Push Alert',
+          eventsOpenWekengo: '↗ Live WeKenGo Page',
+          evCatAll: 'All Events',
+          evCatMarket: '🎪 Markets',
+          evCatExpo: '🦖 Pop-ups & Expos',
+          evCatHarbor: '🎵 Harbor & KPMC',
+          evOpenHubCta: '📣 Open Weekly Kaohsiung Events Hub (WeKenGo) ↗',
+          evGoWekengoBtn: '↗ View on WeKenGo',
+          evHotBadge: '🔥 This Weekend',
+          toastSubOn: '🔔 Subscribed to Friday 18:00 Kaohsiung weekend event alerts!',
+          toastSubOff: '🔕 Unsubscribed from weekend event alerts'
+        },
+        islands: {
+          'kh-events': {
+            title: 'Kaohsiung Events Island',
+            subtitle: 'WeKenGo Weekly Markets × Harbor Shows',
+            quote: 'Powered by WeKenGo’s weekly Kaohsiung weekend guide! Discover Pier-2 markets, KPMC pop-ups, and stroll right to Hush.Drinker after dark.',
+            policies: [
+              { title: 'Direct WeKenGo Weekly Feed Link', desc: 'Connects straight to wekengo.tw/city/kaohsiung/weekend for up-to-the-minute markets, expos, and live events.' },
+              { title: 'Pier-2 Weekend Markets (Jan 2–3)', desc: 'Edge Market at Dayi Brick Alley, Fujin Forest Market, SPSTN Market & Life with Pingu Pop-up all within an 8-min walk!' },
+              { title: 'KPMC Sea Breeze Market & Jan Series', desc: 'Sea Breeze Market at KPMC Plaza (Jan 9–10, 16–17) plus Eslite & XiongDian weekend markets all month long.' },
+              { title: 'Friday Evening Push Alerts', desc: 'Toggle "📣 Weekend Push" to subscribe to Friday event alerts and pair daytime exploring with Hush.Drinker nightcaps.' }
+            ],
+            mascotLine: 'Want to see what’s happening in Kaohsiung this weekend? Open "📣 Weekend Push"!'
+          }
+        },
+        collabs: [
+          { label: 'Markets × KPMC Harbor Flow', desc: 'Explore Pier-2 & KPMC Sea Breeze markets by afternoon, then enjoy waterfront concerts and harbor lights.' },
+          { label: 'Weekend Events → Hush Nightcap', desc: 'After checking WeKenGo’s weekend picks, grab local snacks and stroll straight to No. 11 Wufu 4th Rd!' }
+        ],
+        weeklyEvents: {
+          'ev-edge': { title: 'Pier-2 Edge Market: DANCE Night', venue: 'Pier-2 Dayi Brick Alley (8 min walk to Hush)', tip: '🍸 Browse indie crafts & food trucks, then stroll 8 mins to Hush.Drinker for a fresh tea cocktail!' },
+          'ev-fujin': { title: 'Fujin Forest Market: Harbor Finds', venue: 'Pier-2 Penglai Plaza / Gushan (9 min walk)', tip: '🍸 Pick up artisan finds and local Yancheng snacks to bring right into Hush.Drinker!' },
+          'ev-spstn': { title: 'SPSTN Transit Weekend Market', venue: 'Pier-2 Dayong Art Plaza (8 min walk)', tip: '🍸 Stroll from Dayong Plaza across Love Pier bridge straight to No. 11 Wufu 4th Rd!' },
+          'ev-pingu': { title: 'Life with Pingu Pop-Up Store', venue: 'Pier-2 Dayong Warehouse P3 (until Mar 9 · 8 min walk)', tip: '🍸 Snap cute Pingu photos by day, then toast with vintage teapot cocktails at Hush by night!' },
+          'ev-xmas-kpmc': { title: '2026 KPMC Harbor Holiday Lights', venue: 'KPMC Coral Reef & Whale Pier (6 min walk)', tip: '🍸 Enjoy glowing harbor art installations, then walk 6 mins along Love River to unwind.' },
+          'ev-berry': { title: 'Berry Sound New Year Market', venue: 'Weiwuying Banyan Plaza South (Direct MRT Orange Line)', tip: '🍸 Ride MRT Orange Line straight back to O2 Yanchengpu and order a custom strawberry cocktail!' },
+          'ev-seabreeze': { title: 'KPMC Sea Breeze Weekend Market', venue: 'KPMC Hi-Ing Plaza 14:00–20:00 (5 min walk)', tip: '🍸 Jan 9–10 & 16–17! Finishes right as Hush.Drinker opens at 19:00—just 5 mins away!' },
+          'ev-catwalk': { title: 'Eslite Catwalk & XiongDian Markets', venue: 'Pier-2 Dayong / Penglai Plazas (Jan 22–31)', tip: '🍸 Back-to-back late-January creative markets right in Yancheng’s backyard!' }
+        }
+      },
+      ja: {
+        ui: {
+          brandDesc: '愛河夜景 × 2km 実在バー × 高雄週末イベント配信｜19 島 × 24 連携線',
+          loaderSub: '19 の六角クレイ島 × 愛河 × WeKenGo 高雄週末イベント',
+          statIslands: '🏝️ <strong>19</strong> のクレイ六角島',
+          statHighlights: '📋 <strong>76</strong> の魅力ポイント',
+          statCollabs: '🔗 <strong>24</strong> 本の連携ライン',
+          btnEvents: '📣 週末イベント',
+          btnEventsTitle: 'WeKenGo 毎週高雄イベント配信ボード',
+          pushNotifBadge: '📣 WeKenGo 高雄週末イベント速報',
+          pushNotifOpen: '今週のイベント一覧を見る ↗',
+          eventsHubTitle: '📣 高雄週末イベント配信島（WeKenGo）',
+          eventsHubSub: 'wekengo.tw の毎週おすすめ高雄マルシェ・展示・駁二＆高流イベントを集約！帰りは徒歩で小聲點へ乾杯しに行こう。',
+          eventsSubBtn: '🔔 毎週金曜の通知を購読',
+          eventsSubbedBtn: '✅ 金曜イベント通知を購読中',
+          eventsTestPush: '📣 通知デモを再生',
+          eventsOpenWekengo: '↗ WeKenGo 最新ページ',
+          evCatAll: 'すべて',
+          evCatMarket: '🎪 週末マルシェ',
+          evCatExpo: '🦖 展示・ポップアップ',
+          evCatHarbor: '🎵 高流・港湾',
+          evOpenHubCta: '📣 高雄週末イベント配信ボードを開く（WeKenGo）↗',
+          evGoWekengoBtn: '↗ WeKenGo で詳細を見る',
+          evHotBadge: '🔥 今週末開催',
+          toastSubOn: '🔔 毎週金曜 18:00 の高雄週末イベント通知をONにしました！',
+          toastSubOff: '🔕 イベント通知の購読を解除しました'
+        },
+        islands: {
+          'kh-events': {
+            title: '高雄イベント配信島',
+            subtitle: 'WeKenGo 毎週マルシェ × 港湾イベント',
+            quote: 'WeKenGo の高雄週末イベント情報を島に集約！駁二マルシェや高流イベントを巡って、夜は小聲點で乾杯。',
+            policies: [
+              { title: 'WeKenGo 高雄週末ページ直結', desc: 'wekengo.tw/city/kaohsiung/weekend と連動し、毎週のマルシェ・展示・ポップアップをすぐ確認。' },
+              { title: '今週末の駁二注目市集（1/2–1/3）', desc: '大義区《辺縁人市集》、蓬莱区《弗金・森市集》、大勇区《SPSTN》と《Pingu》ポップアップが徒歩8分圏！' },
+              { title: '高流《海風小市》＆1月リレー開催', desc: '1/9–1/17 高流広場《海風小市》、1/22–1/31 誠品《猫歩漫遊者》＆雄店市集など毎週開催。' },
+              { title: '毎週金曜のほろ酔い配信通知', desc: '「📣 週末イベント」から金曜プッシュ通知を購読して、昼の観光から夜のバー巡りまで完璧プラン！' }
+            ],
+            mascotLine: '今週末の高雄マルシェや展示が気になる？「📣 週末イベント」を開いてみて！'
+          }
+        },
+        collabs: [
+          { label: '週末マルシェ × 高流ウォーターフロント', desc: '昼は駁二・高流の海風マルシェを散策し、夕暮れから港湾の音楽＆夜景へシームレス接続。' },
+          { label: '週末イベント → 小聲點アフター乾杯', desc: 'WeKenGo で見つけたイベントの帰りに塩埕グルメを買って五福四路 11 号で特製カクテル！' }
+        ],
+        weeklyEvents: {
+          'ev-edge': { title: '駁二・辺縁人市集《DANCE 又何奈》', venue: '駁二大義区レンガ回廊（小聲點から徒歩8分）', tip: '🍸 雑貨やキッチンカーを楽しんだ後、徒歩8分で小聲點のお茶カクテルへ！' },
+          'ev-fujin': { title: '弗金・森市集《港都拾物》', venue: '駁二蓬莱区広場／鼓山エリア（徒歩9分）', tip: '🍸 セレクト雑貨を探した帰りに塩埕グルメを買って持ち込み乾杯！' },
+          'ev-spstn': { title: 'SPSTN 三波転運站マルシェ', venue: '駁二大勇区アート広場（徒歩8分）', tip: '🍸 夕方は大勇広場から真愛碼頭を抜けて五福四路 11 号へお散歩！' },
+          'ev-pingu': { title: 'Life with Pingu ポップアップストア', venue: '駁二大勇区 P3 倉庫（3/9まで・徒歩8分）', tip: '🍸 可愛いピングーを満喫したら、夜は小聲點の茶壺カクテルでフォトジェニック乾杯！' },
+          'ev-xmas-kpmc': { title: '2026 高流クリスマス港湾ライト（延長）', venue: '高雄流行音楽中心 珊瑚礁群・鯨魚堤岸（徒歩6分）', tip: '🍸 港のイルミネーションを眺めたあと愛河の夜風に吹かれて徒歩6分！' },
+          'ev-berry': { title: '《莓好聲活節》ニューイヤー市集', venue: '衛武営ガジュマル広場南側（MRTオレンジ線直結）', tip: '🍸 オレンジ線で塩埕埔駅へ戻って、旬の苺カクテルをオーダーメイドしよう！' },
+          'ev-seabreeze': { title: '高流《海風小市》週末マルシェ', venue: '高流海音館広場 14:00–20:00（徒歩5分）', tip: '🍸 1/9–1/10・1/16–1/17開催！19:00の小聲點オープンにぴったりの徒歩5分！' },
+          'ev-catwalk': { title: '誠品《猫歩漫遊者》＆雄店マルシェ', venue: '駁二大勇／蓬莱広場（1/22–1/31）', tip: '🍸 1月後半の週末も駁二は大盛り上がり。歩き疲れたらソファ席でほろ酔い！' }
+        }
+      },
+      ko: {
+        ui: {
+          brandDesc: '아이허 파노라마 × 2km 실제 바 × 가오슝 주말 이벤트｜19 섬 × 24 연결선',
+          loaderSub: '19개 육각 클레이 섬 × 아이허 × WeKenGo 가오슝 주말 이벤트',
+          statIslands: '🏝️ <strong>19</strong>개 클레이 육각 섬',
+          statHighlights: '📋 <strong>76</strong>개 바 & 도시 하이라이트',
+          statCollabs: '🔗 <strong>24</strong>개 시너지 연결선',
+          btnEvents: '📣 주말 이벤트',
+          btnEventsTitle: 'WeKenGo 매주 가오슝 주말 이벤트 푸시 허브',
+          pushNotifBadge: '📣 WeKenGo 가오슝 주말 이벤트 푸시',
+          pushNotifOpen: '이번 주 전체 이벤트 보기 ↗',
+          eventsHubTitle: '📣 가오슝 주말 이벤트 푸시 섬 (WeKenGo)',
+          eventsHubSub: 'wekengo.tw의 매주 가오슝 마켓·전시·보얼/KPMC 팝업을 한눈에! 구경 후 우푸4로 11호 소성점에서 한잔하세요.',
+          eventsSubBtn: '🔔 매주 금요일 이벤트 푸시 구독',
+          eventsSubbedBtn: '✅ 금요일 이벤트 푸시 구독 중',
+          eventsTestPush: '📣 푸시 알림 체험',
+          eventsOpenWekengo: '↗ WeKenGo 실시간 페이지',
+          evCatAll: '전체',
+          evCatMarket: '🎪 주말 마켓',
+          evCatExpo: '🦖 전시·팝업',
+          evCatHarbor: '🎵 항구·KPMC',
+          evOpenHubCta: '📣 가오슝 주말 이벤트 푸시 보드 열기 (WeKenGo) ↗',
+          evGoWekengoBtn: '↗ WeKenGo에서 보기',
+          evHotBadge: '🔥 이번 주말 진행',
+          toastSubOn: '🔔 매주 금요일 18:00 가오슝 주말 이벤트 알림을 구독했어요!',
+          toastSubOff: '🔕 주말 이벤트 푸시 구독을 해제했습니다'
+        },
+        islands: {
+          'kh-events': {
+            title: '가오슝 이벤트 푸시 섬',
+            subtitle: 'WeKenGo 매주 주말 마켓 × 항구 전시',
+            quote: 'WeKenGo 가오슝 주말 이벤트 소식을 3D 섬으로! 낮에는 보얼 마켓과 KPMC 팝업을 즐기고 밤엔 소성점에서 건배해요.',
+            policies: [
+              { title: 'WeKenGo 가오슝 주말 직결', desc: 'wekengo.tw/city/kaohsiung/weekend와 연결되어 매주 최신 마켓·전시·페스티벌을 바로 확인합니다.' },
+              { title: '이번 주말 보얼 핫플 (1/2–1/3)', desc: '보얼 다이 지구 마켓, 푸진 숲 마켓, SPSTN 마켓 & Life with Pingu 팝업이 모두 도보 8분 거리!' },
+              { title: 'KPMC 바닷바람 마켓 & 1월 릴레이', desc: '1/9–1/17 KPMC 해풍 소시, 1/22–1/31 성품서점 마켓 & 슝뎬 마켓이 매주 주말 이어집니다.' },
+              { title: '매주 금요일 주말 이벤트 푸시', desc: '"📣 주말 이벤트"에서 금요일 푸시 알림을 구독하고 낮 구경 → 소성점 심야 한잔 동선을 완성하세요!' }
+            ],
+            mascotLine: '이번 주말 가오슝에 어떤 마켓과 전시가 열리는지 궁금하죠? "📣 주말 이벤트"를 열어보세요!'
+          }
+        },
+        collabs: [
+          { label: '주말 마켓 × KPMC 항구 코스', desc: '오후엔 보얼·KPMC 바닷바람 마켓을 둘러보고 저녁엔 항구 야경과 공연으로 자연스럽게 이어집니다.' },
+          { label: '주말 이벤트 → 소성점 심야 뒤풀이', desc: 'WeKenGo 추천 이벤트를 즐긴 뒤 옌청 야식을 포장해 우푸4로 11호 소성점에서 맞춤 칵테일 한 잔!' }
+        ],
+        weeklyEvents: {
+          'ev-edge': { title: '보얼 엣지 마켓 《DANCE》', venue: '보얼예술특구 다이 벽돌 회랑 (소성점 도보 8분)', tip: '🍸 감성 수공예와 푸드트럭 구경 후 도보 8분 소성점에서 과일·티 칵테일 한 잔!' },
+          'ev-fujin': { title: '푸진 포레스트 마켓 《항구 보물찾기》', venue: '보얼 펑라이 광장 / 구산 인근 (도보 9분)', tip: '🍸 소품 쇼핑 후 옌청 야식을 사 들고 소성점으로 편하게 입장하세요!' },
+          'ev-spstn': { title: 'SPSTN 주말 디자인 마켓', venue: '보얼 다융 예술광장 (도보 8분)', tip: '🍸 해 질 녘 다융 광장에서 진아이부두 다리를 건너 우푸4로 11호까지 산책!' },
+          'ev-pingu': { title: 'Life with Pingu 핑구 팝업스토어', venue: '보얼 다융 P3 창고 (~3/9 · 도보 8분)', tip: '🍸 귀여운 핑구 인증샷 찍고 밤에는 소성점 중식 찻주전자 칵테일로 2차 인증샷!' },
+          'ev-xmas-kpmc': { title: '2026 KPMC 항구 홀리데이 라이트 (연장)', venue: '가오슝 유행음악센터 산호초군·고래부두 (도보 6분)', tip: '🍸 반짝이는 항구 야경 감상 후 아이허 밤바람을 맞으며 도보 6분이면 도착!' },
+          'ev-berry': { title: '《베리 사운드》 새해 딸기 마켓', venue: '웨이우잉 반얀 광장 남측 (MRT 오렌지선 직통)', tip: '🍸 MRT 오렌지선으로 옌청푸역까지 한 번에 와서 제철 딸기 맞춤 칵테일을 주문해 보세요!' },
+          'ev-seabreeze': { title: 'KPMC 《바닷바람 소시》 주말 마켓', venue: 'KPMC 광장 14:00–20:00 (도보 5분)', tip: '🍸 1/9–1/10, 1/16–1/17 한정! 19:00 소성점 오픈 시간과 완벽하게 이어지는 도보 5분!' },
+          'ev-catwalk': { title: '성품서점 캣워크 & 슝뎬 주말 마켓', venue: '보얼 다융 / 펑라이 광장 (1/22–1/31)', tip: '🍸 1월 후반 매주 주말 열리는 대형 크리에이티브 마켓 후 최고의 2차 아지트!' }
+        }
+      }
+    };
+
+    Object.keys(EXTRA_I18N_V7).forEach((lang) => {
+      const pack = EXTRA_I18N_V7[lang];
+      Object.assign(I18N[lang].ui, pack.ui);
+      if (pack.islands && I18N[lang].islands) Object.assign(I18N[lang].islands, pack.islands);
+      if (pack.collabs && I18N[lang].collabs) I18N[lang].collabs.push(...pack.collabs);
+      I18N[lang].weeklyEvents = pack.weeklyEvents;
+    });
+
     function getFigureTypeLabel(figType) {
       const ui = getUI();
       const map = {
@@ -6251,6 +6657,67 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
             g.add(vCenter);
             break;
           }
+
+          case 'kh-events': {
+            // 📣 高雄週末活動推播島: Retro clay broadcast tower + giant megaphone + pulsing 3D broadcast signal rings + mini Pier-2 market booth!
+            const stage = createRoundedBox(1.56, 0.14, 1.18, 0.12, clayMat(0xF5E9D6));
+            g.add(stage);
+
+            // Cute clay broadcast billboard tower
+            const towerBase = createRoundedBox(0.92, 0.62, 0.24, 0.06, clayMat(0x3B5E7A));
+            towerBase.position.set(-0.14, 0.12, -0.32);
+            g.add(towerBase);
+            const screenGlow = createRoundedBox(0.76, 0.42, 0.06, 0.03, makeLampGlow(0xFFE08C));
+            screenGlow.position.set(-0.14, 0.22, -0.18);
+            g.add(screenGlow);
+
+            // Broadcast antenna mast + glowing top beacon + pulsing 3D signal rings!
+            const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.042, 0.88, 10), clayMat(0xFFF6EB));
+            mast.position.set(-0.14, 1.12, -0.32);
+            mast.castShadow = true;
+            g.add(mast);
+            const topOrb = new THREE.Mesh(new THREE.SphereGeometry(0.095, 12, 10), makeLampGlow(0xFF7B54));
+            topOrb.position.set(-0.14, 1.58, -0.32);
+            g.add(topOrb);
+
+            // 2 animated signal waves radiating from antenna!
+            [0, 1].forEach((wi) => {
+              const wave = new THREE.Mesh(
+                new THREE.TorusGeometry(0.26 + wi * 0.18, 0.024, 8, 22),
+                new THREE.MeshBasicMaterial({ color: 0xFFE08C, transparent: true, opacity: 0.78 - wi * 0.28 })
+              );
+              wave.rotation.x = Math.PI / 2;
+              wave.position.set(-0.14, 1.58, -0.32);
+              g.add(wave);
+              animatedProps.push({ obj: wave, type: 'pulseScale', phase: wi * 1.6 });
+            });
+
+            // Cute clay megaphone / festival speaker on right
+            const mega = new THREE.Mesh(new THREE.ConeGeometry(0.24, 0.46, 14), clayMat(0xE86A4A));
+            mega.rotation.z = -Math.PI / 2.4;
+            mega.position.set(0.56, 0.54, 0.18);
+            mega.castShadow = true;
+            g.add(mega);
+            const megaStand = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.05, 0.42, 8), clayMat(0x5E4A3E));
+            megaStand.position.set(0.46, 0.24, 0.18);
+            g.add(megaStand);
+
+            // Mini Pier-2 weekend market stall on front-left
+            const booth = createRoundedBox(0.56, 0.30, 0.38, 0.05, clayMat(0xFFF3DE));
+            booth.position.set(-0.34, 0.12, 0.36);
+            g.add(booth);
+            for (let i = 0; i < 3; i++) {
+              const aw = createRoundedBox(0.21, 0.08, 0.44, 0.02, clayMat(i % 2 === 0 ? 0xE87A4A : 0xFFFBF4));
+              aw.position.set(-0.55 + i * 0.21, 0.62, 0.38);
+              aw.rotation.x = 0.2;
+              g.add(aw);
+            }
+            const evPt = new THREE.PointLight(0xFFD680, TIME_PRESETS.day.lampInt, 5.2, 1.7);
+            evPt.position.set(-0.14, 1.4, -0.1);
+            g.add(evPt);
+            lampLights.push(evPt);
+            break;
+          }
         }
       }
 
@@ -6742,7 +7209,16 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
             </div>
             <p class="policy-desc">${pol.desc}</p>
           </div>
-        `).join('');
+        `).join('') + (islandId === 'kh-events' ? `
+          <button type="button" class="btn-primary" id="btn-drawer-open-events" style="width:100%;margin-top:4px;background:linear-gradient(135deg,#4E89AE,#396D91);">
+            ${ui.evOpenHubCta}
+          </button>
+        ` : '');
+
+        const openEvBtn = document.getElementById('btn-drawer-open-events');
+        if (openEvBtn) {
+          openEvBtn.addEventListener('click', () => openEventsHub());
+        }
 
         const related = COLLABS.map((c, idx) => ({ c, idx })).filter(({ c }) => c.from === islandId || c.to === islandId);
         drawerCollabCount.textContent = ui.drawerLinksUnit(related.length);
@@ -7002,6 +7478,8 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         if (activeCrawlTrackId) renderCrawlBanner(activeCrawlTrackId);
         if (typeof updateMusicUi === 'function') updateMusicUi();
         if (typeof renderInfoLandmarks === 'function') renderInfoLandmarks();
+        if (typeof renderEventsHub === 'function' && eventsModal.classList.contains('open')) renderEventsHub();
+        if (typeof updateEventsSubBtn === 'function') updateEventsSubBtn();
       }
 
       // ==================== 3D PUB CRAWL TRACK + AUTH + CLOUD SYNC ====================
@@ -8951,6 +9429,109 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
         }
       });
 
+      // ==================== WEEKLY KAOHSIUNG EVENTS PUSH HUB (WEKENGO) ====================
+      const eventsModal = document.getElementById('events-modal');
+      const pushNotif = document.getElementById('push-notif');
+      let activeEventCat = 'all';
+      let eventsSubscribed = false;
+      let pushNotifTimer = null;
+      let pushDemoCursor = 0;
+      try { eventsSubscribed = localStorage.getItem('hush_kh_events_sub') === '1'; } catch (e) {}
+
+      function updateEventsSubBtn() {
+        const ui = getUI();
+        const btn = document.getElementById('btn-sub-push');
+        if (!btn) return;
+        btn.textContent = eventsSubscribed ? ui.eventsSubbedBtn : ui.eventsSubBtn;
+      }
+
+      function renderEventsHub() {
+        const ui = getUI();
+        const evDict = (I18N[currentLang] && I18N[currentLang].weeklyEvents) || I18N['zh-TW'].weeklyEvents;
+        const list = KAOHSIUNG_WEEKEND_EVENTS.filter((e) => activeEventCat === 'all' || e.cat === activeEventCat);
+        const containerEl = document.getElementById('events-list-container');
+
+        containerEl.innerHTML = list.map((e) => {
+          const tx = evDict[e.id];
+          return `
+            <div class="ev-card">
+              <div class="ev-card-top">
+                <h3 class="ev-title">${tx.title}</h3>
+                <span class="ev-tag ${e.hot ? 'hot' : ''}">${e.hot ? ui.evHotBadge : e.date}</span>
+              </div>
+              <div class="ev-meta">
+                <div>🗓️ ${e.date}｜📍 ${tx.venue}</div>
+              </div>
+              <div class="ev-after-tip">${tx.tip}</div>
+              <div style="display:flex;justify-content:flex-end;gap:7px;margin-top:8px;flex-wrap:wrap;">
+                <a href="https://wekengo.tw/city/kaohsiung/weekend" target="_blank" rel="noopener" class="btn-ghost" style="padding:4px 10px;font-size:11px;text-decoration:none;">${ui.evGoWekengoBtn}</a>
+              </div>
+            </div>
+          `;
+        }).join('');
+        updateEventsSubBtn();
+      }
+
+      function openEventsHub() {
+        renderEventsHub();
+        eventsModal.classList.add('open');
+      }
+
+      function triggerWeekendPushDemo() {
+        const ev = KAOHSIUNG_WEEKEND_EVENTS[pushDemoCursor % KAOHSIUNG_WEEKEND_EVENTS.length];
+        pushDemoCursor++;
+        const evDict = (I18N[currentLang] && I18N[currentLang].weeklyEvents) || I18N['zh-TW'].weeklyEvents;
+        const tx = evDict[ev.id];
+        document.getElementById('push-notif-title').textContent = `${tx.title} (${ev.date})`;
+        document.getElementById('push-notif-body').textContent = `${tx.venue} · ${tx.tip}`;
+        pushNotif.classList.add('show');
+        clearTimeout(pushNotifTimer);
+        pushNotifTimer = setTimeout(() => pushNotif.classList.remove('show'), 6500);
+
+        // Optional real Web Notification API preview when user has granted permission
+        if (eventsSubscribed && 'Notification' in window && Notification.permission === 'granted') {
+          try {
+            new Notification(getUI().pushNotifBadge, { body: `${tx.title} (${ev.date}) — ${tx.venue}` });
+          } catch (err) {}
+        }
+      }
+
+      document.getElementById('btn-events-hub').addEventListener('click', openEventsHub);
+      document.getElementById('events-close').addEventListener('click', () => eventsModal.classList.remove('open'));
+      eventsModal.addEventListener('click', (e) => { if (e.target === eventsModal) eventsModal.classList.remove('open'); });
+      document.getElementById('push-notif-close').addEventListener('click', () => pushNotif.classList.remove('show'));
+      document.getElementById('push-notif-open').addEventListener('click', () => {
+        pushNotif.classList.remove('show');
+        openEventsHub();
+      });
+      document.getElementById('btn-test-push').addEventListener('click', () => {
+        eventsModal.classList.remove('open');
+        flyToIsland('kh-events');
+        triggerWeekendPushDemo();
+      });
+      document.getElementById('btn-sub-push').addEventListener('click', () => {
+        eventsSubscribed = !eventsSubscribed;
+        try { localStorage.setItem('hush_kh_events_sub', eventsSubscribed ? '1' : '0'); } catch (e) {}
+        updateEventsSubBtn();
+        if (eventsSubscribed) {
+          showToast(getUI().toastSubOn);
+          if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission().catch(() => {});
+          }
+          triggerWeekendPushDemo();
+        } else {
+          showToast(getUI().toastSubOff);
+        }
+      });
+      document.querySelectorAll('#ev-cat-tabs [data-ev-cat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#ev-cat-tabs [data-ev-cat]').forEach((b) => b.classList.remove('selected'));
+          btn.classList.add('selected');
+          activeEventCat = btn.dataset.evCat;
+          renderEventsHub();
+        });
+      });
+
       document.querySelectorAll('[data-lang]').forEach((btn) => {
         btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
       });
@@ -8989,6 +9570,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           cloudModal.classList.remove('open');
           rosterModal.classList.remove('open');
           musicPopover.classList.remove('open');
+          eventsModal.classList.remove('open');
           return;
         }
         const tag = document.activeElement ? document.activeElement.tagName : '';
@@ -9141,6 +9723,11 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
           else if (p.type === 'floatY') p.obj.position.y = Math.sin(t * p.speed) * p.amp;
           else if (p.type === 'bob') p.obj.position.y = 0.04 + Math.abs(Math.sin(t * p.speed)) * p.amp;
           else if (p.type === 'slideX') p.obj.position.x = -0.08 + Math.sin(t * p.speed) * p.amp;
+          else if (p.type === 'pulseScale') {
+            const s = 0.75 + ((t * 0.65 + p.phase) % 1) * 1.15;
+            p.obj.scale.set(s, s, 1);
+            p.obj.material.opacity = Math.max(0, 1 - ((t * 0.65 + p.phase) % 1));
+          }
         });
 
         // 7. Mascot hop & cocktail-shaker wave animation
