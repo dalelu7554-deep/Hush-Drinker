@@ -2139,8 +2139,8 @@
         <span data-i18n="btnEvents">📣 週末活動推播</span>
       </button>
 
-      <button class="btn-pill btn-standalone" id="btn-city-guide" data-i18n="btnCityGuide" data-i18n-title="btnCityGuideTitle" title="高雄前金・三民・前鎮 酒吧／餐廳／飯店指南">
-        🏙️ 三區食宿
+      <button class="btn-pill btn-standalone" id="btn-city-guide" data-i18n="btnCityGuide" data-i18n-title="btnCityGuideTitle" title="高雄鹽埕・前金・三民・前鎮 酒吧／餐廳／飯店指南">
+        🏙️ 四區食宿
       </button>
 
       <button class="btn-pill btn-standalone" id="btn-auth" data-i18n-title="btnAuthTitle" title="登島者護照登入">
@@ -2702,7 +2702,8 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       <p class="modal-sub" data-i18n="cityGuideSub">精選高雄市區「前金區・三民區・前鎮區」21 間真實人氣酒吧、必吃餐廳與質感飯店，住宿吃飯配鹽埕小聲點續攤一站搞定！</p>
 
       <div class="ev-tabs" id="cg-dist-tabs" style="margin-bottom:7px;">
-        <button type="button" class="choice-chip selected" data-cg-dist="all" data-i18n="cgDistAll">全部三區</button>
+        <button type="button" class="choice-chip selected" data-cg-dist="all" data-i18n="cgDistAll">全部四區</button>
+        <button type="button" class="choice-chip" data-cg-dist="yancheng" data-i18n="cgDistYancheng">🥃 鹽埕區</button>
         <button type="button" class="choice-chip" data-cg-dist="qianjin" data-i18n="cgDistQianjin">🏙️ 前金區</button>
         <button type="button" class="choice-chip" data-cg-dist="sanmin" data-i18n="cgDistSanmin">🚆 三民區</button>
         <button type="button" class="choice-chip" data-cg-dist="qianzhen" data-i18n="cgDistQianzhen">⚓ 前鎮區（亞灣）</button>
@@ -5559,6 +5560,18 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
 
     // ==================== KAOHSIUNG 3-DISTRICT (QIANJIN / SANMIN / QIANZHEN) GUIDE (4 LANGS) ====================
     const KAOHSIUNG_CITY_VENUES = [
+      // 鹽埕區 Yancheng (Home Turf!)
+      { id: 'v-hush-yc', dist: 'yancheng', cat: 'bar', islandId: 'center', mapQuery: 'Hush.Drinker 小聲點酒館 高雄市鹽埕區五福四路11號' },
+      { id: 'v-justin-yc', dist: 'yancheng', cat: 'bar', islandId: 'bar-justin', mapQuery: 'Just In 入吧 高雄市鹽埕區五福四路84號' },
+      { id: 'v-focus-yc', dist: 'yancheng', cat: 'bar', islandId: 'bar-focus', mapQuery: '藍世界啤酒屋 Focus PUB 高雄市鹽埕區五福四路88號' },
+      { id: 'v-nautilus-yc', dist: 'yancheng', cat: 'bar', islandId: 'bar-nautilus', mapQuery: '鸚鵡螺餐酒館 高雄市鹽埕區五福四路117號' },
+      { id: 'v-duckzhen', dist: 'yancheng', cat: 'dining', islandId: 'byof', mapQuery: '鴨肉珍 高雄市鹽埕區五福四路258號' },
+      { id: 'v-gangyuan', dist: 'yancheng', cat: 'dining', islandId: 'byof', mapQuery: '港園牛肉麵 高雄市鹽埕區大成街55號' },
+      { id: 'v-beigang', dist: 'yancheng', cat: 'dining', islandId: 'love-river', mapQuery: '北港蔡三代筒仔米糕 高雄市鹽埕區河西路167號' },
+      { id: 'v-shuangfei', dist: 'yancheng', cat: 'dining', islandId: 'mrt-yancheng', mapQuery: '雙妃奶茶 高雄市鹽埕區新樂街173號' },
+      { id: 'v-legend-pier2', dist: 'yancheng', cat: 'hotel', islandId: 'mrt-yancheng', mapQuery: '秝芯旅店 駁二館 高雄市鹽埕區五福四路67號' },
+      { id: 'v-chateau', dist: 'yancheng', cat: 'hotel', islandId: 'mrt-yancheng', mapQuery: '翰品酒店 高雄 高雄市鹽埕區大仁路43號' },
+      { id: 'v-citysuites', dist: 'yancheng', cat: 'hotel', islandId: 'kpmc', mapQuery: '城市商旅 高雄真愛館 高雄市鹽埕區大義街1號' },
       { id: 'v-pavo', dist: 'qianjin', cat: 'bar', islandId: 'dist-qianjin', mapQuery: 'PAVO Lounge Bistro 高雄市前金區成功一路266號' },
       { id: 'v-jianggu', dist: 'qianjin', cat: 'bar', islandId: 'dist-qianjin', mapQuery: '講古吧 高雄市前金區' },
       { id: 'v-lilgaz-cg', dist: 'qianjin', cat: 'bar', islandId: 'bar-lilgaz', mapQuery: 'LIL GAZ 高雄市前金區五福三路50號B1' },
@@ -5912,6 +5925,108 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       if (pack.islands && I18N[lang].islands) Object.assign(I18N[lang].islands, pack.islands);
       if (pack.collabs && I18N[lang].collabs) I18N[lang].collabs.push(...pack.collabs);
       I18N[lang].cityVenues = pack.cityVenues;
+    });
+
+    // ==================== YANCHENG HOME DISTRICT VENUES & 4-DISTRICT LABELS (4 LANGS) ====================
+    const EXTRA_I18N_V10 = {
+      'zh-TW': {
+        ui: {
+          btnCityGuide: '🏙️ 四區食宿',
+          btnCityGuideTitle: '高雄鹽埕・前金・三民・前鎮 酒吧／餐廳／飯店指南',
+          cityGuideTitle: '🏙️ 高雄四區熱門酒吧・餐廳・飯店指南',
+          cityGuideSub: '收錄鹽埕區大本營＋前金・三民・前鎮共 32 間真實人氣酒吧、米其林必比登老店與質感飯店，吃喝住一站搞定！',
+          cgDistAll: '全部四區',
+          cgDistYancheng: '🥃 鹽埕區'
+        },
+        cityVenues: {
+          'v-hush-yc': { name: 'Hush.Drinker 小聲點酒館（本島主場）', addr: '鹽埕區五福四路 11 號', desc: '愛河畔超溫馨無酒單客製調酒酒吧，中式茶壺特調、歡迎外食、全店禁菸！' },
+          'v-justin-yc': { name: 'Just In 入吧', addr: '鹽埕區五福四路 84 號', desc: '法式甜點店內的機關隱藏門 Speakeasy，遊戲能力值點酒配頂級甜點（步行 3 分）。' },
+          'v-focus-yc': { name: '藍世界啤酒屋 Focus PUB', addr: '鹽埕區五福四路 88 號', desc: '鹽埕 30 年傳奇美式復古酒吧，冰涼啤酒配熱騰騰煎餃、滷味與牛肉麵（步行 3 分）。' },
+          'v-nautilus-yc': { name: '鸚鵡螺餐酒館 Nautilus', addr: '鹽埕區五福四路 117 號', desc: '《海底兩萬哩》潛水艇工業風老宅餐酒館，十餘管拉霸精釀生啤配漢堡（步行 4 分）。' },
+          'v-duckzhen': { name: '鴨肉珍（總店）', addr: '鹽埕區五福四路 258 號', desc: '飄香逾 65 年米其林必比登老店！無骨鴨肉飯淋上銷魂肉燥配煙燻鴨肉切盤。' },
+          'v-gangyuan': { name: '港園牛肉麵', addr: '鹽埕區大成街 55 號', desc: '70 年老字號傳奇牛肉拌麵附清甜牛肉湯，就在小聲點轉角步行 2–3 分鐘！' },
+          'v-beigang': { name: '北港蔡三代筒仔米糕', addr: '鹽埕區河西路 167 號', desc: '愛河畔 1956 年米其林必比登小吃，招牌「一套」筒仔米糕配滑嫩蒸蛋湯必吃。' },
+          'v-shuangfei': { name: '雙妃奶茶', addr: '鹽埕區新樂街 173 號', desc: '鹽埕新樂街奶茶一級戰區經典老字號，順手買一杯再散步去愛河看夕陽。' },
+          'v-legend-pier2': { name: '秝芯旅店 駁二館', addr: '鹽埕區五福四路 67 號', desc: '就在五福四路上！距小聲點步行僅 2 分鐘，繽紛童趣設計旅店、喝完走路就回房。' },
+          'v-chateau': { name: '翰品酒店 高雄', addr: '鹽埕區大仁路 43 號', desc: '捷運鹽埕埔站步行 2 分鐘的口碑質感飯店，館內「港都茶樓」港式飲茶超人氣。' },
+          'v-citysuites': { name: '城市商旅 高雄真愛館', addr: '鹽埕區大義街 1 號', desc: '緊鄰駁二大義倉庫與高雄港灣，飽覽港景與高流夜景的旅人熱門首選。' }
+        }
+      },
+      en: {
+        ui: {
+          btnCityGuide: '🏙️ 4-District Guide',
+          btnCityGuideTitle: 'Yancheng, Qianjin, Sanmin & Qianzhen Bars, Dining & Hotels',
+          cityGuideTitle: '🏙️ Kaohsiung 4-District Bars, Dining & Hotels',
+          cityGuideSub: '32 verified bars, Michelin Bib Gourmand legends & top hotels across Yancheng, Qianjin, Sanmin & Qianzhen!',
+          cgDistAll: 'All 4 Districts',
+          cgDistYancheng: '🥃 Yancheng'
+        },
+        cityVenues: {
+          'v-hush-yc': { name: 'Hush.Drinker (Home Base)', addr: 'No. 11 Wufu 4th Rd, Yancheng', desc: 'Cozy no-menu bespoke cocktail bar steps from Love River—teapot pours, outside food welcome & smoke-free!' },
+          'v-justin-yc': { name: 'Just In Speakeasy', addr: 'No. 84 Wufu 4th Rd, Yancheng', desc: 'Secret door inside a French patisserie with RPG flavor-stat cocktails & desserts (3 min walk).' },
+          'v-focus-yc': { name: 'Focus PUB (藍世界)', addr: 'No. 88 Wufu 4th Rd, Yancheng', desc: '30-year Yancheng retro pub famous for cold beers, pan-fried dumplings & late-night beef noodles.' },
+          'v-nautilus-yc': { name: 'Nautilus Bistro (鸚鵡螺)', addr: 'No. 117 Wufu 4th Rd, Yancheng', desc: 'Submarine-themed heritage bistro with 10+ craft beer taps & juicy burgers (4 min walk).' },
+          'v-duckzhen': { name: 'Duck Zhen (鴨肉珍)', addr: 'No. 258 Wufu 4th Rd, Yancheng', desc: '65-year Michelin Bib Gourmand icon serving tender duck rice drenched in savory braised pork.' },
+          'v-gangyuan': { name: 'Gang Yuan Beef Noodles (港園)', addr: 'No. 55 Dacheng St, Yancheng', desc: '70-year legendary dry-tossed beef noodles with clear beef broth—just a 2–3 min walk from Hush!' },
+          'v-beigang': { name: 'Beigang Tsai 3rd-Gen Sticky Rice', addr: 'No. 167 Hexi Rd, Yancheng', desc: 'Love River Michelin Bib Gourmand classic since 1956—order the tube rice cake + steamed egg soup set.' },
+          'v-shuangfei': { name: 'Shuang Fei Milk Tea (雙妃奶茶)', addr: 'No. 173 Xinle St, Yancheng', desc: 'Beloved Yancheng Milk Tea Street classic for a sweet afternoon stroll.' },
+          'v-legend-pier2': { name: 'Legend Hotel Pier 2 (秝芯駁二館)', addr: 'No. 67 Wufu 4th Rd, Yancheng', desc: 'Playful boutique hotel literally on Wufu 4th Rd—a 2-minute walk home after drinks at Hush!' },
+          'v-chateau': { name: 'Chateau de Chine Kaohsiung (翰品)', addr: 'No. 43 Daren Rd, Yancheng', desc: 'Refined hotel 2 mins from MRT Yanchengpu, featuring the famed Harbor Dim Sum Tea House.' },
+          'v-citysuites': { name: 'City Suites Kaohsiung Chenai', addr: 'No. 1 Dayi St, Yancheng', desc: 'Modern harbor-view stay right next to Pier-2 Art Center and Kaohsiung Music Center.' }
+        }
+      },
+      ja: {
+        ui: {
+          btnCityGuide: '🏙️ 4区グルメ宿',
+          btnCityGuideTitle: '高雄・塩埕・前金・三民・前鎮 バー／レストラン／ホテルガイド',
+          cityGuideTitle: '🏙️ 高雄4区 人気バー・レストラン・ホテルガイド',
+          cityGuideSub: '本拠地の塩埕区＋前金・三民・前鎮の実在名店32軒を網羅！ミシュランビブグルマンから港湾ホテルまで完全ガイド。',
+          cgDistAll: '4区すべて',
+          cgDistYancheng: '🥃 塩埕区'
+        },
+        cityVenues: {
+          'v-hush-yc': { name: 'Hush.Drinker 小聲點酒館（本拠地）', addr: '塩埕区五福四路 11 号', desc: '愛河そばの温かいノーメニュー特調バー。茶壺カクテル・外食持込OK・完全禁煙！' },
+          'v-justin-yc': { name: 'Just In 入吧', addr: '塩埕区五福四路 84 号', desc: '洋菓子店の隠し扉スピークイージー。本格フランス菓子とカクテル（徒歩3分）。' },
+          'v-focus-yc': { name: '藍世界 Focus PUB', addr: '塩埕区五福四路 88 号', desc: '創業30年超の塩埕レジェンドパブ。ビール＆焼き餃子・牛肉麺が名物（徒歩3分）。' },
+          'v-nautilus-yc': { name: '鸚鵡螺餐酒館 Nautilus', addr: '塩埕区五福四路 117 号', desc: '潜水艦テーマのクラフトビール老宅ビストロ。10タップ以上の生ビール（徒歩4分）。' },
+          'v-duckzhen': { name: '鴨肉珍（本店）', addr: '塩埕区五福四路 258 号', desc: '創業65年超のミシュランビブグルマン名店！絶品鴨肉飯＆燻製鴨盛り合わせ。' },
+          'v-gangyuan': { name: '港園牛肉麵', addr: '塩埕区大成街 55 号', desc: '70年の歴史を誇る伝説の牛肉汁なし麺＆スープ。小聲點のすぐ角・徒歩2〜3分！' },
+          'v-beigang': { name: '北港蔡三代筒仔米糕', addr: '塩埕区河西路 167 号', desc: '愛河沿い1956年創業のビブグルマン名物！筒仔米糕＆ぷるぷる蒸蛋湯の定番セット。' },
+          'v-shuangfei': { name: '雙妃奶茶', addr: '塩埕区新楽街 173 号', desc: '塩埕ミルクティー通りの老舗人気店。お散歩のお供にぴったり。' },
+          'v-legend-pier2': { name: '秝芯旅店 駁二館', addr: '塩埕区五福四路 67 号', desc: '小聲點と同じ五福四路沿い・徒歩2分！飲んで歩いて帰れるポップなデザインホテル。' },
+          'v-chateau': { name: 'シャトー・ド・シン高雄（翰品酒店）', addr: '塩埕区大仁路 43 号', desc: 'MRT塩埕埔駅徒歩2分の名門ホテル。館内の飲茶「港都茶樓」も大人気。' },
+          'v-citysuites': { name: 'シティスイーツ高雄真愛館', addr: '塩埕区大義街 1 号', desc: '駁二芸術特区と高雄港のすぐそば！港湾ビューが魅力の観光拠点ホテル。' }
+        }
+      },
+      ko: {
+        ui: {
+          btnCityGuide: '🏙️ 4구 맛집·숙소',
+          btnCityGuideTitle: '가오슝 옌청·첸진·싼민·첸전 인기 바/레스토랑/호텔 가이드',
+          cityGuideTitle: '🏙️ 가오슝 4구 인기 바·레스토랑·호텔 가이드',
+          cityGuideSub: '본거지 옌청구 + 첸진·싼민·첸전 검증된 명소 32곳! 미슐랭 빕구르망 노포부터 항구 호텔까지 한눈에.',
+          cgDistAll: '전체 4개 구',
+          cgDistYancheng: '🥃 옌청구'
+        },
+        cityVenues: {
+          'v-hush-yc': { name: 'Hush.Drinker 소성점 주관 (본거지)', addr: '옌청구 우푸4로 11호', desc: '아이허 강변 따뜻한 노메뉴 맞춤 칵테일 바! 찻주전자 특조·외부음식 환영·실내 금연.' },
+          'v-justin-yc': { name: 'Just In 입바 (入吧)', addr: '옌청구 우푸4로 84호', desc: '프렌치 디저트 가게 비밀 문 스피크이지. 디저트와 맞춤 칵테일 (도보 3분).' },
+          'v-focus-yc': { name: '블루월드 Focus PUB', addr: '옌청구 우푸4로 88호', desc: '30년 역사의 옌청 레트로 펍. 시원한 맥주와 군만두·우육면 야식 (도보 3분).' },
+          'v-nautilus-yc': { name: '노틸러스 비스트로 (鸚鵡螺)', addr: '옌청구 우푸4로 117호', desc: '잠수함 테마 수제맥주 노택 비스트로. 10+ 생맥주 탭과 버거 (도보 4분).' },
+          'v-duckzhen': { name: '야러우전 본점 (鴨肉珍)', addr: '옌청구 우푸4로 258호', desc: '65년 전통 미슐랭 빕구르망! 부드러운 오리덮밥과 훈제 오리 플래터 필수.' },
+          'v-gangyuan': { name: '강위안 우육면 (港園牛肉麵)', addr: '옌청구 다청제 55호', desc: '70년 전설의 비빔 우육면 & 맑은 쇠고기 국물. 소성점 바로 코너 도보 2~3분!' },
+          'v-beigang': { name: '베이강 차이 3대 통자미가오', addr: '옌청구 허시로 167호', desc: '아이허 강변 1956년 미슐랭 빕구르망 노포! 대통 찰밥 + 부드러운 계란찜국 세트.' },
+          'v-shuangfei': { name: '솽페이 밀크티 (雙妃奶茶)', addr: '옌청구 신러제 173호', desc: '옌청 밀크티 거리의 원조 인기 맛집. 오후 산책길에 한 잔 필수!' },
+          'v-legend-pier2': { name: '레전드 호텔 피어2 (秝芯 駁二館)', addr: '옌청구 우푸4로 67호', desc: '소성점과 같은 우푸4로 도보 2분! 술 한잔 후 걸어서 귀가하기 딱 좋은 부티크 호텔.' },
+          'v-chateau': { name: '샤또 드 신 가오슝 (翰品酒店)', addr: '옌청구 다런로 43호', desc: 'MRT 옌청푸역 도보 2분! 관내 딤섬 맛집 "강두다루"로도 유명한 호텔.' },
+          'v-citysuites': { name: '시티 스위트 가오슝 진아이관', addr: '옌청구 다이졔 1호', desc: '보얼예술특구·가오슝 항구 초근접! 오션뷰와 항구 야경이 멋진 인기 숙소.' }
+        }
+      }
+    };
+
+    Object.keys(EXTRA_I18N_V10).forEach((lang) => {
+      const pack = EXTRA_I18N_V10[lang];
+      Object.assign(I18N[lang].ui, pack.ui);
+      Object.assign(I18N[lang].cityVenues, pack.cityVenues);
     });
 
     function getFigureTypeLabel(figType) {
@@ -10732,7 +10847,7 @@ create policy "public_all_regs" on pub_crawl_registrations for all using (true) 
       function renderCityGuide() {
         const ui = getUI();
         const dict = (I18N[currentLang] && I18N[currentLang].cityVenues) || I18N['zh-TW'].cityVenues;
-        const distLabels = { qianjin: ui.cgDistQianjin, sanmin: ui.cgDistSanmin, qianzhen: ui.cgDistQianzhen };
+        const distLabels = { yancheng: ui.cgDistYancheng, qianjin: ui.cgDistQianjin, sanmin: ui.cgDistSanmin, qianzhen: ui.cgDistQianzhen };
         const catLabels = { bar: ui.cgCatBar, dining: ui.cgCatDining, hotel: ui.cgCatHotel };
 
         document.querySelectorAll('#cg-dist-tabs [data-cg-dist]').forEach((b) => {
